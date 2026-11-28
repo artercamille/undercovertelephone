@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e11d48">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tablée">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Les Z'amours</title>
+<style>
+
+/* Tablée : un écran = un titre, une consigne, un bouton ; chaque jeu a sa couleur. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --ink: #111114;
+  --muted: #6e6e76;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --civil: #16a34a;
+  --under: #e11d48;
+  --white: #71717a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px;
+  padding-block: 26px 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.logo { text-align: center; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.logo i { font-style: normal; color: var(--accent); }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); margin-top: -10px; text-wrap: balance; }
+.label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pop { animation: pop .3s ease-out backwards; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.btn { width: 100%; min-height: 60px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; font-weight: 600; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn.alt, .btn.soft { background: var(--surface); color: var(--ink); }
+.btn:disabled { opacity: .35; }
+.link { color: var(--muted); font-weight: 500; font-size: .95rem; padding: 10px; }
+.links { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+
+.box { background: var(--surface); border-radius: 18px; padding: 2px 16px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 62px; }
+.line + .line { border-top: 1px solid var(--surface-2); }
+.line .name { flex: 1; font-weight: 600; }
+.line .name small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); font-size: 1.3rem; font-weight: 600; }
+.step button:active { transform: scale(.9); }
+.step span { min-width: 54px; text-align: center; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.big { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.big .step { gap: 20px; }
+.big .step button { width: 56px; height: 56px; font-size: 1.7rem; background: var(--surface); }
+.big .step span.count { font-size: 4.2rem; font-weight: 700; min-width: 90px; line-height: 1; }
+.chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.chip { font-size: .88rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--surface); }
+.chip.civil { color: var(--civil); } .chip.undercover { color: var(--under); } .chip.white { color: var(--white); }
+
+/* cartes */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  animation: pop .3s ease-out backwards; transition: transform .1s; }
+.card .q { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.card .num { font-size: .8rem; font-weight: 600; opacity: .8; }
+.card:active { transform: scale(.95); }
+.card.taken { background: var(--surface); color: var(--muted); pointer-events: none; font-weight: 600; font-size: .95rem; text-align: center; overflow-wrap: anywhere; gap: 8px; }
+
+/* qui es-tu */
+input[type=text] { width: 100%; min-height: 58px; border-radius: 16px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 1.2rem; font-weight: 600; padding: 0 18px; }
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+input::placeholder { color: var(--muted); font-weight: 500; }
+.list { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.list:empty { display: none; }
+.who { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 14px; text-align: left; }
+.who + .who { border-top: 1px solid var(--surface-2); }
+.who:active { background: var(--surface-2); }
+.who .t { flex: 1; min-width: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.who .t small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.who .go { color: var(--muted); font-size: 1.3rem; }
+.who.new { background: var(--accent); color: var(--accent-ink); }
+.who.new .t small, .who.new .go { color: var(--accent-ink); opacity: .85; }
+.who.sel { background: var(--ink); color: var(--bg); }
+.who.sel .t small, .who.sel .n { color: var(--bg); opacity: .7; }
+.who .n { width: 20px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.av { --c: var(--accent); width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.av.dead { filter: grayscale(1); opacity: .5; }
+.av.xl { width: 84px; height: 84px; font-size: 2.2rem; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-size: .95rem; text-wrap: balance; }
+
+/* révélations */
+.reveal { background: var(--surface); border-radius: 24px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  animation: pop .3s ease-out backwards; }
+.word { font-size: 2.9rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.role { font-size: 2.9rem; font-weight: 700; line-height: 1; }
+.role.civil { color: var(--civil); } .role.undercover { color: var(--under); } .role.white { color: var(--white); }
+.hint { color: var(--muted); font-size: .98rem; text-wrap: balance; }
+.reveal input[type=text] { text-align: center; }
+
+/* fin + stats */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair > div { background: var(--surface); border-radius: 18px; padding: 14px 10px; text-align: center; }
+.pair b { display: block; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; margin-top: 2px; }
+.res { display: flex; align-items: center; gap: 10px; min-height: 60px; font-variant-numeric: tabular-nums; }
+.res + .res { border-top: 1px solid var(--surface-2); }
+.res .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.res .t small { display: block; font-size: .8rem; font-weight: 600; }
+.res.dead .t > span { color: var(--muted); }
+.res .g { font-weight: 700; color: var(--civil); min-width: 34px; text-align: right; }
+.res .win { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.r.civil { color: var(--civil); } .r.undercover { color: var(--under); } .r.white { color: var(--white); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+.tile b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.bars { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.bar { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+.bar .tr { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; border-radius: 99px; }
+.bar em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.rank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank.top { color: var(--accent); }
+.statcard { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+@keyframes fade { from { opacity: 0 } }
+.sheet > div { width: min(100%, 440px); background: var(--bg); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto;
+  animation: up .25s ease-out;
+  padding: 24px max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+@keyframes up { from { transform: translateY(40px) } }
+.rules p { margin: 0 0 10px; }
+.rules b { font-weight: 700; }
+/* ---- couche "juste milieu" : relief, dégradés, motif sur les cartes */
+:root { --accent-2: #ff2e63; --glow: rgba(255, 90, 31, .35); --shadow: 0 1px 2px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.08); --panel: #ffffff; --bg-2: #fff1ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; } }
+:root[data-theme="dark"] { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--bg-2), var(--bg) 60%) fixed, var(--bg); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mark { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; transform: rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 26px var(--glow); }
+.mark svg { width: 46px; height: 46px; }
+.logo { font-size: 2.7rem; }
+.logo i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px var(--glow); }
+.btn.alt, .btn.soft { background: var(--panel); box-shadow: var(--shadow); }
+.btn:disabled { box-shadow: none; }
+.box, .list, .pair > div, .tile { background: var(--panel); box-shadow: var(--shadow); }
+.who + .who, .line + .line, .res + .res { border-top-color: var(--surface); }
+.step button { background: var(--surface); }
+.big .step button { background: var(--panel); box-shadow: var(--shadow); }
+.big .step span.count { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { background: var(--panel); box-shadow: var(--shadow); }
+.card { position: relative; overflow: hidden; border-radius: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px var(--glow); }
+.card::before { content: ""; position: absolute; inset: 6px; border-radius: 13px; border: 2px solid rgba(255,255,255,.35); pointer-events: none; }
+.card .q { width: 54%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2rem; }
+.card:nth-child(3n+1) { transform: rotate(-2deg); } .card:nth-child(3n) { transform: rotate(2deg); }
+.card:active { transform: scale(.94); }
+.card.taken { background: var(--panel); box-shadow: var(--shadow); transform: none; }
+.card.taken::before { border-color: var(--surface); }
+.av { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #ff2e63)); box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.who.new { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.who.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.who.sel .t small, .who.sel .n { color: #fff; }
+.reveal { background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-top: 0; animation: flipIn .5s cubic-bezier(.2,1.2,.4,1) backwards; }
+@keyframes flipIn { from { transform: perspective(900px) rotateY(70deg); opacity: 0 } }
+.reveal::before { content: ""; display: block; align-self: stretch; height: 92px; margin: 0 -20px 4px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.reveal .av.xl { margin-top: -66px; box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.civil { --band1: #22c55e; --band2: #0d9488; }
+.reveal.undercover { --band1: #f43f5e; --band2: #be123c; }
+.reveal.white { --band1: #a1a1aa; --band2: #52525b; }
+.reveal.wordcard .word { background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 60%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+.res .win { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile b { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.endhead { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: 24px; color: #fff; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2)));
+  box-shadow: var(--shadow); animation: pop .4s ease-out backwards; }
+.endhead.civils { --band1: #22c55e; --band2: #0d9488; } .endhead.imposteurs { --band1: #f43f5e; --band2: #be123c; } .endhead.white { --band1: #71717a; --band2: #3f3f46; }
+.endhead h2 { color: #fff; }
+.endhead .label { color: rgba(255,255,255,.85); }
+.sheet > div { background: var(--bg); }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Les Z'amours : rose → violet */
+:root { --accent: #e11d48; --accent-2: #9333ea; --glow: rgba(225, 29, 72, .28); --bg-2: #fdf2f6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #fb7185; --accent-2: #a855f7; --glow: rgba(251, 113, 133, .24); --bg-2: #1a1220; } }
+:root[data-theme="dark"] { --accent: #fb7185; --accent-2: #a855f7; --glow: rgba(251, 113, 133, .24); --bg-2: #1a1220; }
+
+.roundnum { margin-top: -62px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.place { --band1: var(--accent); --band2: var(--accent-2); }
+.turnhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbig { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tbig.low { color: var(--under); animation: pulse .5s infinite alternate; }
+.tbar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: -8px; }
+.tbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
+@keyframes pulse { to { transform: scale(1.12) } }
+.verdict { text-align: center; font-weight: 700; font-size: 1.15rem; padding: 12px; border-radius: 16px; animation: pop .35s ease-out; }
+.verdict.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; }
+.verdict.bad { background: color-mix(in srgb, #ef4444 16%, var(--panel)); color: var(--under); }
+.btn.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,.3); }
+.btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.duolist { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
+.duorow { display: flex; align-items: center; gap: 8px; }
+.duorow .x { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 1.2rem; flex: none; }
+.duotag { display: inline-flex; align-items: center; gap: 0; padding: 4px 14px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; min-width: 0; flex: 1; }
+.duotag .av { width: 32px; height: 32px; font-size: .9rem; box-shadow: 0 0 0 2px var(--panel); }
+.duotag .av + .av { margin-left: -8px; }
+.duotag > span:last-child { margin-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duotag b { color: var(--accent); }
+.reveal .duotag { flex: none; }
+.progress { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.progress .duotag { flex: 0 1 auto; }
+.pair { display: inline-flex; } .pair .av + .av { margin-left: -10px; } .pair .av { box-shadow: 0 0 0 2px var(--panel); }
+.qz { border-radius: 22px; padding: 18px; color: #fff; text-align: center; display: flex; flex-direction: column; gap: 6px;
+  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 40%), linear-gradient(150deg, var(--accent), var(--accent-2)); box-shadow: 0 14px 30px -10px var(--glow); animation: pop .35s ease-out; }
+.qz small { font-size: .8rem; font-weight: 700; opacity: .92; }
+.qz b { font-size: 1.3rem; line-height: 1.22; text-wrap: balance; }
+.qz.big b { font-size: 1.45rem; }
+.qz.fq { min-height: 170px; justify-content: center; } .qz.fq b { font-size: 1.7rem; }
+.choices { display: flex; flex-direction: column; gap: 9px; }
+.ch { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 16px; border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); text-align: left; font-weight: 600; font-size: 1.08rem; transition: transform .12s, opacity .25s, background .25s; }
+.ch:not(:disabled):active { transform: scale(.97); }
+.ch > span:not(.av) { flex: 1; }
+.ch .av { width: 36px; height: 36px; flex: none; }
+.ch em { font-style: normal; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.25); }
+.ch.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; animation: pop .35s ease-out; }
+.ch.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; }
+.ch.dim { opacity: .45; }
+.bigheart { font-size: 4.4rem; line-height: 1; color: var(--accent); margin-top: 18px; animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+.pendrow { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 1.05rem; }
+.pendrow span { color: var(--accent); font-weight: 700; }
+.pendrow i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--muted); font-style: normal; font-weight: 700; }
+.hearts { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.hearts i { position: absolute; left: var(--x); bottom: -40px; font-style: normal; font-size: calc(2rem * var(--s)); color: var(--accent); animation: rise 1.7s var(--d) ease-out forwards; opacity: 0; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-75vh) scale(1.1) rotate(15deg); } }
+
+/* ---- éléments communs aux nouveaux jeux */
+.endhead.main { --band1: var(--accent); --band2: var(--accent-2); }
+.reveal.main { --band1: var(--accent); --band2: var(--accent-2); }
+.place-name { font-size: 2.2rem; font-weight: 700; line-height: 1.08; text-wrap: balance; max-width: 100%; }
+.teambox { background: var(--panel); box-shadow: var(--shadow); border-radius: 20px; overflow: hidden; }
+.teamhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 1.1rem;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.teamhead small { font-weight: 600; opacity: .9; font-size: .85rem; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.pchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .98rem; }
+.pchip .av { width: 30px; height: 30px; font-size: .85rem; }
+.pchip i { font-style: normal; color: var(--muted); font-size: 1.2rem; margin-left: 2px; }
+.pchip.add { padding: 0 16px; min-height: 38px; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--surface-2); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.tdot { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .btn { font-size: 1.05rem; min-height: 56px; }
+.toggle { width: 100%; text-align: left; }
+.toggle .name { flex: 1; }
+.sw { width: 48px; height: 28px; border-radius: 99px; background: var(--surface-2); position: relative; transition: background .2s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.sw.on { background: var(--accent); } .sw.on::after { transform: translateX(20px); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--surface); border-radius: 14px; padding: 4px; }
+.seg button { min-height: 44px; border-radius: 11px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 12px var(--glow); }
+.rolebox { background: var(--surface); border-radius: 14px; padding: 10px 16px; font-weight: 600; }
+.rolebox small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.clock { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; }
+.clock b { font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clock.low b { background: none; color: var(--under); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .4 } }
+.clock .row { display: flex; gap: 8px; margin-top: 8px; }
+.clock .row button { padding: 8px 16px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .95rem; }
+
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.endhead.imp { --band1: #334155; --band2: #0f172a; }
+.who .ans { font-size: 1.1rem; max-width: 50%; text-align: right; overflow-wrap: anywhere; }
+.res .g { font-weight: 700; color: var(--civil); min-width: 30px; text-align: right; }
+.rules p { margin: 0 0 10px; }
+
+</style>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { overscroll-behavior: none; }
+body.full { overflow: hidden; }
+.backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
+</style>
+<style id="polish">
+/* finition commune : fond d'ambiance, profondeur, transitions */
+:root { --line: rgba(20, 20, 30, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line: rgba(255, 255, 255, .07); } }
+:root[data-theme="dark"] { --line: rgba(255, 255, 255, .07); }
+body::before { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 38% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(50% 36% at 100% 6%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+  animation: aurad 26s ease-in-out infinite alternate; }
+@keyframes aurad { to { transform: translate(4%, 3%) scale(1.06); } }
+#app.enter { animation: scrin .34s cubic-bezier(.2, 1, .3, 1); }
+@keyframes scrin { from { opacity: 0; translate: 0 16px; } }
+h2 { letter-spacing: -.01em; }
+.logo { letter-spacing: -.02em; }
+.brand .mark { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px var(--glow), 0 6px 12px -6px var(--glow);
+  animation: markin .7s cubic-bezier(.2, 1.4, .3, 1) backwards, markbob 4.5s 1s ease-in-out infinite alternate; }
+.brand .mark::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 55%); }
+@keyframes markin { from { scale: .5; opacity: 0; } }
+@keyframes markbob { to { translate: 0 -6px; } }
+.btn { position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 14px 26px -12px var(--glow), 0 5px 12px -6px var(--glow);
+  transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), box-shadow .2s, opacity .2s, filter .2s; }
+.btn:active { transform: translateY(2px) scale(.985); }
+.btn:not(.alt):not(.soft):not(:disabled)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%); transform: translateX(-120%); animation: btnshine 5s 1.4s ease-in-out infinite; }
+@keyframes btnshine { 30%, 100% { transform: translateX(120%); } }
+.btn.alt, .btn.soft { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:disabled { filter: grayscale(.55); opacity: .42; box-shadow: none; }
+.box, .list, .teambox, .reveal, .tile, .pair > div { border: 1px solid var(--line); }
+.endhead { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px var(--glow); }
+.endhead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 48%); }
+.pchip { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1); }
+.pchip:active { transform: scale(.93); }
+.step button { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+input[type=text]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sheet { background: rgba(8, 8, 14, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet > div { border-radius: 30px 30px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, .4); animation: sheetup .42s cubic-bezier(.2, 1.15, .3, 1); }
+.sheet > div::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: -4px 0 0; }
+@keyframes sheetup { from { transform: translateY(100%); } }
+html #xq { background: color-mix(in srgb, var(--panel, var(--surface, #fff)) 78%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .14s; }
+html #xq:active { transform: scale(.92); }
+html #xq.sure { border-color: transparent; }
+.brand { position: relative; overflow: hidden; isolation: isolate; padding: 24px 16px 22px; border-radius: 28px; color: #fff; gap: 10px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(155deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .08), 0 22px 38px -20px var(--glow), 0 8px 18px -10px var(--glow);
+  animation: heroin .6s cubic-bezier(.2, 1.1, .3, 1) backwards; }
+.brand::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 50%); }
+@keyframes heroin { from { scale: .94; opacity: 0; } }
+.brand .mark { background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 12px 22px -10px rgba(0, 0, 0, .3); }
+.brand .mark::after { display: none; }
+.brand .logo { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .12); }
+.brand .logo i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(255, 255, 255, .94); }
+.brand .wm { position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; opacity: .16; transform: rotate(-14deg); z-index: -1; pointer-events: none; }
+.brand .wm.wl { right: auto; left: -40px; top: -46px; bottom: auto; width: 120px; height: 120px; opacity: .1; transform: rotate(16deg); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+.brand { view-transition-name: hero; }
+.vt .brand, .vt .brand .mark { animation: none; }
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .brand { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(in oklch 155deg, var(--accent), var(--accent-2)); }
+}
+.reveal .av.xl { position: relative; }
+.reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
+  animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sheet"></div>
+<script>
+// ---------- outils communs à tous les jeux Tablée
+const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions"];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.random() * n | 0;
+function knownNames(own) {
+  const set = new Set(Object.keys(own || {}));
+  for (const k of NAME_KEYS) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  return [...set];
+}
+// liste « qui es-tu ? » : prénoms connus filtrés + « nouveau joueur »
+function nameList(q, exclude, people, act) {
+  const f = fold(q), all = knownNames(people), used = new Set(exclude);
+  const list = all.filter(n => !used.has(n) && fold(n).includes(f)).sort((a, b) => ((people[b] || {}).last || 0) - ((people[a] || {}).last || 0) || a.localeCompare(b)).slice(0, 30);
+  const exact = all.some(n => fold(n) === f) || [...used].some(n => fold(n) === f);
+  let h = list.map(n => `<button class="who" data-a="${act}" data-v="${esc(n)}">${av(n)}<span class="t">${esc(n)}</span><span class="go">＋</span></button>`).join("");
+  if (q.trim() && !exact) h = `<button class="who new" data-a="${act}" data-v="${esc(q.trim().slice(0, 16))}">${av(q.trim())}<span class="t">${esc(q.trim())}<small>Nouveau joueur</small></span><span class="go">＋</span></button>` + h;
+  return h || `<div class="empty">Écris un prénom, le jeu s'en souviendra.</div>`;
+}
+const exactName = (v, people) => knownNames(people).find(n => fold(n) === fold(v)) || v.slice(0, 16);
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let c = document.getElementById("fx"); if (!c) { c = document.createElement("canvas"); c.id = "fx"; document.body.appendChild(c); }
+  const x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: BODY[Math.random() * BODY.length | 0] }));
+  const t0 = performance.now(), W = innerWidth, H = innerHeight;
+  (function f(t) {
+    if (innerWidth !== W || innerHeight !== H) { c.width = c.width; return; }
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+let wakeLock = null;
+async function wake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wake(); });
+const step = (act, val, cls = "") => `<div class="step"><button data-a="${act}" data-v="-1" aria-label="Moins">−</button><span class="${cls}">${val}</span><button data-a="${act}" data-v="1" aria-label="Plus">+</button></div>`;
+
+// [question des joueurs, question piège] : les réponses doivent se ressembler pour que l'imposteur puisse se cacher
+const QM = [[0, "Ton repas de rêve ?", "Le repas de rêve de {n} ?", ["Pizza", "Sushis", "Raclette", "Burger"]], [0, "Tes vacances idéales ?", "Les vacances idéales de {n} ?", ["Plage et farniente", "Montagne", "Grande ville", "Road trip"]], [0, "Le matin, tu es plutôt…", "Le matin, {n} est plutôt…", ["En forme direct", "Grognon", "Zombie jusqu'au café", "Je repousse le réveil 5 fois"]], [0, "Ton super-pouvoir rêvé ?", "Le super-pouvoir rêvé de {n} ?", ["Voler", "Être invisible", "Lire dans les pensées", "Se téléporter"]], [0, "Ta saison préférée ?", "La saison préférée de {n} ?", ["Le printemps", "L'été", "L'automne", "L'hiver"]], [0, "Si tu gagnais au loto, tu achèterais d'abord…", "Si {n} gagnait au loto, il achèterait d'abord…", ["Une maison", "Une voiture de rêve", "Un tour du monde", "Rien, je place tout"]], [0, "Ton plus gros défaut, d'après toi ?", "Le plus gros défaut de {n}, d'après {n} ?", ["Têtu", "Râleur", "Toujours en retard", "Bordélique"]], [0, "Ta plus grande qualité, d'après toi ?", "La plus grande qualité de {n}, d'après {n} ?", ["Drôle", "Généreux", "Loyal", "Patient"]], [0, "Ton plat de fast-food préféré ?", "Le fast-food préféré de {n} ?", ["McDo", "Burger King", "KFC", "Le kebab du coin"]], [0, "Un dimanche parfait, c'est…", "Un dimanche parfait pour {n}, c'est…", ["Grasse mat' et canapé", "Balade dehors", "Repas en famille", "Sport"]], [0, "Ta boisson en soirée ?", "La boisson de {n} en soirée ?", ["Bière", "Vin", "Cocktail", "Soft"]], [0, "Si tu étais un animal ?", "Si {n} était un animal ?", ["Un chat", "Un chien", "Un lion", "Un paresseux"]], [0, "Ce qui te fait le plus peur ?", "Ce qui fait le plus peur à {n} ?", ["Les araignées", "Le vide", "Le noir", "Parler en public"]], [0, "Ta série de soirée idéale ?", "La série de soirée idéale de {n} ?", ["Une comédie", "Un thriller", "Une téléréalité", "Un docu"]], [0, "Ton dessert préféré ?", "Le dessert préféré de {n} ?", ["Fondant au chocolat", "Tiramisu", "Glace", "Tarte aux fraises"]], [0, "Ton rêve de métier quand tu étais petit ?", "Le rêve de métier de {n} quand il était petit ?", ["Sportif pro", "Vétérinaire", "Pompier ou policier", "Star de la chanson"]], [0, "En vacances, tu ramènes…", "En vacances, {n} ramène…", ["Des magnets", "Des photos par milliers", "Des spécialités à manger", "Rien du tout"]], [0, "Le cadeau qui te ferait le plus plaisir ?", "Le cadeau qui ferait le plus plaisir à {n} ?", ["Un voyage", "Un objet tech", "Des vêtements", "Un repas au resto"]], [0, "Tu te ressources comment ?", "{n} se ressource comment ?", ["Seul au calme", "Avec des potes", "En faisant du sport", "Devant un écran"]], [0, "Ta pire corvée ?", "La pire corvée de {n} ?", ["La vaisselle", "Le repassage", "Les courses", "Le ménage"]], [0, "Ton petit-déj idéal ?", "Le petit-déj idéal de {n} ?", ["Sucré", "Salé", "Juste un café", "Je ne mange pas le matin"]], [0, "Pour une soirée, tu préfères…", "Pour une soirée, {n} préfère…", ["Une grosse fête", "Un resto", "Un film à la maison", "Un bar tranquille"]], [0, "Ton genre de musique de cœur ?", "Le genre de musique de cœur de {n} ?", ["Rap", "Pop", "Rock", "Électro"]], [0, "Si tu partais vivre ailleurs ?", "Si {n} partait vivre ailleurs ?", ["Aux États-Unis", "Au Japon", "En Espagne ou en Italie", "Je ne bouge pas"]], [0, "Ta réaction quand tu as très faim ?", "La réaction de {n} quand il a très faim ?", ["Je deviens méchant", "Je ne pense qu'à ça", "Je grignote n'importe quoi", "Ça va, je tiens"]], [0, "Ton parfum de glace ?", "Le parfum de glace de {n} ?", ["Chocolat", "Vanille", "Fraise", "Pistache"]], [0, "Tu es plutôt…", "{n} est plutôt…", ["Couche-tôt", "Couche-tard", "Ça dépend des jours", "Je dors partout"]], [0, "En voiture, tu es…", "En voiture, {n} est…", ["Le DJ", "Celui qui dort", "Celui qui râle", "Le copilote GPS"]], [0, "Ta façon de dépenser ton argent ?", "La façon de dépenser de {n} ?", ["Je craque vite", "J'économise tout", "Je dépense pour les autres", "Je compte au centime"]], [0, "Ton film d'animation préféré parmi ceux-là ?", "Le film d'animation préféré de {n} parmi ceux-là ?", ["Le Roi Lion", "Shrek", "Toy Story", "La Reine des neiges"]], [0, "Ton sport préféré à regarder ?", "Le sport préféré de {n} à regarder ?", ["Football", "Tennis", "Rugby", "Aucun"]], [0, "Quand tu es malade, tu es…", "Quand {n} est malade, il est…", ["Un bébé", "Un héros silencieux", "Insupportable", "Toujours au boulot"]], [0, "Ton pire cauchemar en vacances ?", "Le pire cauchemar de {n} en vacances ?", ["La pluie", "Les moustiques", "Les bagages perdus", "Pas de wifi"]], [0, "Le réseau social où tu passes le plus de temps ?", "Le réseau social où {n} passe le plus de temps ?", ["Instagram", "TikTok", "Snapchat", "YouTube"]], [0, "Ta pizza ?", "La pizza de {n} ?", ["Margherita", "4 fromages", "Reine", "Avec de l'ananas"]], [0, "Ta destination de rêve ?", "La destination de rêve de {n} ?", ["Les Maldives", "New York", "Le Japon", "L'Islande"]], [0, "Tu choisis quel pouvoir de temps ?", "{n} choisit quel pouvoir de temps ?", ["Revenir dans le passé", "Voir le futur", "Arrêter le temps", "Revivre une journée"]], [0, "Si tu devais manger un seul plat toute ta vie ?", "Si {n} devait manger un seul plat toute sa vie ?", ["Des pâtes", "Du riz", "Des frites", "De la pizza"]], [0, "Ta réaction face à une araignée ?", "La réaction de {n} face à une araignée ?", ["Je crie", "Je l'écrase", "Je la mets dehors", "J'appelle quelqu'un"]], [0, "Le jeu de société où tu es le plus mauvais perdant ?", "Le jeu où {n} est le plus mauvais perdant ?", ["Monopoly", "Uno", "Les cartes", "Je ne perds jamais"]], [0, "Ce que tu emportes sur une île déserte ?", "Ce que {n} emporte sur une île déserte ?", ["Un couteau", "Son téléphone", "Un livre", "De la nourriture"]], [0, "Ton week-end idéal ?", "Le week-end idéal de {n} ?", ["Ne rien faire", "Partir à l'aventure", "Voir du monde", "Faire du sport"]], [0, "Tu chantes sous la douche ?", "{n} chante sous la douche ?", ["Tout le temps", "Parfois", "Jamais", "Je fais des concerts"]], [0, "La plus longue durée sans ton téléphone ?", "La plus longue durée sans téléphone pour {n} ?", ["Moins d'une heure", "Une demi-journée", "Une journée", "Plusieurs jours"]], [0, "Tu ranges ta chambre…", "{n} range sa chambre…", ["Tous les jours", "Une fois par semaine", "Quand quelqu'un vient", "Jamais"]], [0, "Ton pire défaut en cuisine ?", "Le pire défaut de {n} en cuisine ?", ["Je brûle tout", "Je ne sais rien faire", "Je mets trop de sel", "Je laisse tout en bazar"]], [0, "Avec 100 € à dépenser aujourd'hui ?", "Avec 100 € à dépenser aujourd'hui, {n} achète…", ["Des fringues", "Un bon resto", "Un jeu vidéo", "Je les garde"]], [0, "Ce qui t'énerve le plus chez les gens ?", "Ce qui énerve le plus {n} chez les gens ?", ["Le retard", "Le manque de politesse", "Ceux qui mâchent fort", "Les menteurs"]], [0, "Ta place préférée au cinéma ?", "La place préférée de {n} au cinéma ?", ["Tout devant", "Au milieu", "Tout au fond", "Au bord pour sortir"]], [0, "Ton moment préféré de la journée ?", "Le moment préféré de {n} dans la journée ?", ["Le matin", "Le midi", "L'apéro", "La nuit"]], [0, "Pour toi, la meilleure fête de l'année ?", "Pour {n}, la meilleure fête de l'année ?", ["Noël", "Le Nouvel An", "Son anniversaire", "Halloween"]], [0, "Ta réaction quand on te réveille ?", "La réaction de {n} quand on le réveille ?", ["Je grogne", "Je me rendors", "Je me lève direct", "Je deviens méchant"]], [0, "Ton style vestimentaire ?", "Le style vestimentaire de {n} ?", ["Sport", "Chic", "Décontracté", "N'importe quoi"]], [0, "Le dernier truc que tu regardes avant de dormir ?", "Le dernier truc que {n} regarde avant de dormir ?", ["Son téléphone", "La télé", "Un livre", "Ses paupières"]], [0, "Ton excuse classique pour annuler ?", "L'excuse classique de {n} pour annuler ?", ["Je suis crevé", "J'ai un empêchement", "Je suis malade", "Je n'annule jamais"]], [0, "Quel âge tu te donnes dans ta tête ?", "Quel âge {n} se donne dans sa tête ?", ["12 ans", "18 ans", "30 ans", "60 ans"]], [0, "Ton genre de film au cinéma ?", "Le genre de film de {n} au cinéma ?", ["Action", "Horreur", "Comédie", "Romance"]], [0, "Ta plus grosse addiction ?", "La plus grosse addiction de {n} ?", ["Le téléphone", "Le sucre", "Le café", "Les séries"]], [0, "Le métier que tu ne pourrais jamais faire ?", "Le métier que {n} ne pourrait jamais faire ?", ["Chirurgien", "Prof", "Commercial", "Policier"]], [0, "Si tu étais un fruit ?", "Si {n} était un fruit ?", ["Une fraise", "Une banane", "Un citron", "Une pastèque"]], [0, "Qui de vous deux est le plus têtu ?", "Selon {n}, qui de vous deux est le plus têtu ?", "@"], [0, "Qui de vous deux est le plus drôle ?", "Selon {n}, qui de vous deux est le plus drôle ?", "@"], [0, "Qui de vous deux est le plus en retard ?", "Selon {n}, qui de vous deux est le plus en retard ?", "@"], [0, "Qui de vous deux dépense le plus ?", "Selon {n}, qui de vous deux dépense le plus ?", "@"], [0, "Qui de vous deux est le plus bordélique ?", "Selon {n}, qui de vous deux est le plus bordélique ?", "@"], [0, "Qui de vous deux cuisine le mieux ?", "Selon {n}, qui de vous deux cuisine le mieux ?", "@"], [0, "Qui de vous deux est le plus râleur ?", "Selon {n}, qui de vous deux est le plus râleur ?", "@"], [0, "Qui de vous deux est le plus sportif ?", "Selon {n}, qui de vous deux est le plus sportif ?", "@"], [0, "Qui de vous deux est le plus mauvais perdant ?", "Selon {n}, qui de vous deux est le plus mauvais perdant ?", "@"], [0, "Qui de vous deux passe le plus de temps sur son téléphone ?", "Selon {n}, qui de vous deux passe le plus de temps sur son téléphone ?", "@"], [0, "Qui de vous deux pleure devant les films ?", "Selon {n}, qui de vous deux pleure devant les films ?", "@"], [0, "Qui de vous deux survivrait le plus longtemps sur une île déserte ?", "Selon {n}, qui survivrait le plus longtemps sur une île déserte ?", "@"], [0, "Qui de vous deux a le plus mauvais sens de l'orientation ?", "Selon {n}, qui a le plus mauvais sens de l'orientation ?", "@"], [0, "Qui de vous deux danse le mieux ?", "Selon {n}, qui de vous deux danse le mieux ?", "@"], [0, "Qui de vous deux est le plus gourmand ?", "Selon {n}, qui de vous deux est le plus gourmand ?", "@"], [0, "Qui de vous deux ment le moins bien ?", "Selon {n}, qui de vous deux ment le moins bien ?", "@"], [0, "Qui de vous deux deviendrait célèbre en premier ?", "Selon {n}, qui deviendrait célèbre en premier ?", "@"], [0, "Qui de vous deux est le plus froussard ?", "Selon {n}, qui de vous deux est le plus froussard ?", "@"], [0, "Qui de vous deux s'énerve le plus vite ?", "Selon {n}, qui s'énerve le plus vite ?", "@"], [0, "Qui de vous deux a le plus de mauvaise foi ?", "Selon {n}, qui a le plus de mauvaise foi ?", "@"], [0, "Qui de vous deux chante le plus faux ?", "Selon {n}, qui chante le plus faux ?", "@"], [0, "Qui de vous deux oublie le plus les anniversaires ?", "Selon {n}, qui oublie le plus les anniversaires ?", "@"], [0, "Qui de vous deux conduit le mieux ?", "Selon {n}, qui conduit le mieux ?", "@"], [0, "Qui de vous deux fait le plus de bêtises en soirée ?", "Selon {n}, qui fait le plus de bêtises en soirée ?", "@"], [0, "Qui de vous deux est le plus généreux ?", "Selon {n}, qui de vous deux est le plus généreux ?", "@"], [0, "Qui de vous deux est le plus maniaque ?", "Selon {n}, qui de vous deux est le plus maniaque ?", "@"], [1, "Votre premier rendez-vous, c'était…", "Selon {n}, votre premier rendez-vous, c'était…", ["Un verre", "Un resto", "Un ciné", "Une soirée chez des potes"]], [1, "Qui a fait le premier pas ?", "Selon {n}, qui a fait le premier pas ?", "@"], [1, "Qui dit « je t'aime » le plus souvent ?", "Selon {n}, qui dit « je t'aime » le plus souvent ?", "@"], [1, "Qui est le plus jaloux ?", "Selon {n}, qui est le plus jaloux ?", "@"], [1, "Qui s'excuse en premier après une dispute ?", "Selon {n}, qui s'excuse en premier après une dispute ?", "@"], [1, "Qui prend le plus de place dans le lit ?", "Selon {n}, qui prend le plus de place dans le lit ?", "@"], [1, "Qui est le plus romantique ?", "Selon {n}, qui est le plus romantique ?", "@"], [1, "Qui a craqué en premier ?", "Selon {n}, qui a craqué en premier ?", "@"], [1, "Qui choisit le film le soir ?", "Selon {n}, qui choisit le film le soir ?", "@"], [1, "Qui ronfle le plus ?", "Selon {n}, qui ronfle le plus ?", "@"], [1, "Qui a le plus de mal à se lever le matin ?", "Selon {n}, qui a le plus de mal à se lever ?", "@"], [1, "Qui pique les vêtements de l'autre ?", "Selon {n}, qui pique les vêtements de l'autre ?", "@"], [1, "Votre sujet de dispute numéro 1 ?", "Selon {n}, votre sujet de dispute numéro 1 ?", ["Le ménage", "Le téléphone", "Les retards", "La famille"]], [1, "Le surnom que tu donnes le plus à l'autre ?", "Le surnom que {n} donne le plus à l'autre ?", ["Son prénom", "Mon cœur ou bébé", "Un surnom rigolo", "Un diminutif"]], [1, "Ce que tu as remarqué en premier chez l'autre ?", "Ce que {n} a remarqué en premier chez l'autre ?", ["Son sourire", "Ses yeux", "Son style", "Son humour"]], [1, "Votre soirée en amoureux idéale ?", "La soirée en amoureux idéale selon {n} ?", ["Resto chic", "Plateau-télé", "Week-end surprise", "Balade au coucher du soleil"]], [1, "Qui cède le premier quand vous n'êtes pas d'accord ?", "Selon {n}, qui cède le premier ?", "@"], [1, "Vivre ensemble, pour toi, c'est…", "Pour {n}, vivre ensemble, c'est…", ["Déjà fait", "Bientôt", "Dans longtemps", "Jamais de la vie"]], [1, "Le cadeau le plus raté que l'autre t'a fait ?", "Selon {n}, le cadeau le plus raté de l'autre ?", ["Un vêtement", "Un objet déco", "Un truc pratique", "Jamais raté"]], [1, "Qui est le plus câlin ?", "Selon {n}, qui est le plus câlin ?", "@"], [1, "Qui envoie le plus de messages dans la journée ?", "Selon {n}, qui envoie le plus de messages ?", "@"], [1, "Qui fait le plus de cadeaux ?", "Selon {n}, qui fait le plus de cadeaux ?", "@"]];   // [couple?, question au joueur, question au devineur, choix | "@"]
+const QF = [[0, "Qui de vous deux est le plus bavard ?"], [0, "Qui de vous deux est le plus fêtard ?"], [0, "Qui de vous deux est le plus patient ?"], [0, "Qui de vous deux est le plus distrait ?"], [0, "Qui de vous deux mange le plus ?"], [0, "Qui de vous deux est le plus susceptible ?"], [0, "Qui de vous deux rit le plus fort ?"], [0, "Qui de vous deux est le plus organisé ?"], [0, "Qui de vous deux a le plus d'humour ?"], [0, "Qui de vous deux est le plus timide ?"], [0, "Qui de vous deux est le plus courageux ?"], [0, "Qui de vous deux est le plus paresseux ?"], [0, "Qui de vous deux fait le plus de selfies ?"], [0, "Qui de vous deux est le plus sensible ?"], [0, "Qui de vous deux est le plus curieux ?"], [0, "Qui de vous deux est le plus maladroit ?"], [0, "Qui de vous deux est le meilleur menteur ?"], [0, "Qui de vous deux est le plus dépensier ?"], [0, "Qui de vous deux est le plus intelligent ?"], [0, "Qui de vous deux est le plus coquet ?"], [0, "Qui de vous deux met le plus de temps à se préparer ?"], [0, "Qui de vous deux est le plus rancunier ?"], [0, "Qui de vous deux est le plus optimiste ?"], [0, "Qui de vous deux est le plus compétitif ?"], [0, "Qui de vous deux tient le mieux l'alcool ?"], [0, "Qui de vous deux a le plus de mémoire ?"], [0, "Qui de vous deux est le plus aventurier ?"], [0, "Qui de vous deux est le plus gentil ?"], [0, "Qui de vous deux est le plus geek ?"], [0, "Qui de vous deux est le plus frileux ?"], [0, "Qui de vous deux est le plus ponctuel ?"], [0, "Qui de vous deux est le plus dramatique ?"], [0, "Qui de vous deux a le plus de potes ?"], [0, "Qui de vous deux serait le meilleur parent ?"], [0, "Qui de vous deux ferait le meilleur président ?"], [0, "Qui de vous deux tomberait dans le panneau d'une arnaque ?"], [0, "Qui de vous deux finirait en prison pour une bêtise ?"], [0, "Qui de vous deux gagnerait à un jeu télé ?"], [0, "Qui de vous deux est le plus fan de son téléphone ?"], [0, "Qui de vous deux a la plus belle écriture ?"], [0, "Qui de vous deux prend les meilleures photos ?"], [0, "Qui de vous deux s'endort le premier en soirée ?"], [0, "Qui de vous deux est le plus bricoleur ?"], [0, "Qui de vous deux est le plus superstitieux ?"], [0, "Qui de vous deux est le plus nostalgique ?"], [0, "Qui de vous deux se perd le plus souvent ?"], [0, "Qui de vous deux casse le plus de choses ?"], [0, "Qui de vous deux a le plus de goût pour la déco ?"], [0, "Qui de vous deux donne les meilleurs conseils ?"], [0, "Qui de vous deux fait le plus de bruit en mangeant ?"], [0, "Qui de vous deux est le plus accro au sucre ?"], [0, "Qui de vous deux est le plus hypocondriaque ?"], [0, "Qui de vous deux raconte le mieux les histoires ?"], [0, "Qui de vous deux a le plus mauvais goût musical ?"], [0, "Qui de vous deux pourrait vivre sans internet ?"], [0, "Qui de vous deux est le plus calme ?"], [0, "Qui de vous deux a le plus de répartie ?"], [0, "Qui de vous deux est le plus impulsif ?"], [0, "Qui de vous deux est le plus têtu ?"], [0, "Qui de vous deux ferait le meilleur prof ?"], [0, "Qui de vous deux est le plus doué pour les jeux vidéo ?"], [0, "Qui de vous deux se vexe pour rien ?"], [0, "Qui de vous deux est le plus flemmard le dimanche ?"], [0, "Qui de vous deux est le plus généreux au resto ?"], [0, "Qui de vous deux est le plus perfectionniste ?"], [1, "Qui de vous deux a dit « je t'aime » en premier ?"], [1, "Qui de vous deux est le plus jaloux ?"], [1, "Qui de vous deux boude le plus longtemps ?"], [1, "Qui de vous deux vole la couverture la nuit ?"], [1, "Qui de vous deux prépare les surprises ?"], [1, "Qui de vous deux fait les courses ?"], [1, "Qui de vous deux a le plus d'ex ?"], [1, "Qui de vous deux décide où on part en vacances ?"], [1, "Qui de vous deux s'endort devant le film ?"], [1, "Qui de vous deux a eu le coup de foudre en premier ?"], [1, "Qui de vous deux fait le plus la vaisselle ?"], [1, "Qui de vous deux oublie les dates importantes ?"], [1, "Qui de vous deux est le plus fleur bleue ?"], [1, "Qui de vous deux a la famille la plus envahissante ?"]];   // [couple?, « Qui de vous deux… »]
+const KEY = "tablee_zamours";
+const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 35c-6-5-11-9-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 6-5 10-11 15z" fill="#fff" opacity=".55"/><path d="M31 40c-6-5-11-9-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 6-5 10-11 15z" fill="#fff"/></svg>`;
+const PTS = [10, 20], FIN_SECS = 60, FIN_PTS = 10;
+
+let S = { screen: "home", duos: [], perDuo: 3, couple: true, sound: true, people: {}, recent: [], recentF: [], game: null };
+function load() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
+  S.duos = S.duos.filter(x => x && x.length === 2);
+  if (!S.game) { if (S.screen !== "home") S.screen = "home"; return; }
+  if (S.screen === "fPlay") { const g = S.game; g.left = Math.max(0, Math.ceil((g.end - Date.now()) / 1000)); S.screen = "fPause"; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, wins: 0, ok: 0, asked: 0, last: 0 }); }
+const players = () => S.duos.flat();
+
+// ---------- sons
+let AC = null;
+function ac() { if (!S.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, t0, d, type = "sine", v = .16) {
+  const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const SFX = {
+  yes: () => [659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .09, .5, "triangle", .18)),
+  no: () => { tone(311, 0, .35, "sawtooth", .1); tone(233, .22, .55, "sawtooth", .1); },
+  tap: () => tone(880, 0, .08, "triangle", .1),
+  tick: () => tone(1200, 0, .05, "square", .05),
+  end: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .5, "triangle", .18)),
+};
+
+// ---------- tirage
+function pick(list, key, okFn) {
+  const all = list.map((q, i) => i).filter(i => okFn(list[i])); let p = all.filter(i => !S[key].includes(i));
+  if (!p.length) { S[key] = []; p = all; }
+  const i = p[rnd(p.length)]; S[key] = [...S[key], i].slice(-Math.floor(all.length * .8)); return i;
+}
+const okQ = q => S.couple || !q[0];
+const pickM = () => pick(QM, "recent", okQ);
+const pickF = () => pick(QF, "recentF", okQ);
+
+// ---------- partie
+function newGame() {
+  S.game = { manche: 0, qi: 0, di: 0, score: S.duos.map(() => 0), ok: S.duos.map(() => [0, 0]), asked: S.duos.map(() => [0, 0]), fin: S.duos.map(() => 0),
+    q: null, secret: null, guess: null, fd: 0, fq: null, fdone: 0, end: 0, left: 0, ended: false };
+  go("mIntro");
+}
+const duo = () => S.duos[S.game.di];
+const who = () => { const g = S.game, d = duo(); return { ans: d[g.manche], gue: d[1 - g.manche] }; };
+const opts = q => q[3] === "@" ? duo().slice() : q[3];
+function startTurn() { const g = S.game; g.q = pickM(); g.secret = null; g.guess = null; go("pass"); }
+function nextTurn() {
+  const g = S.game;
+  g.di++;
+  if (g.di >= S.duos.length) { g.di = 0; g.qi++; }
+  if (g.qi >= S.perDuo) { g.qi = 0; g.di = 0; g.manche++; go(g.manche >= 2 ? "fIntro" : "mScores"); return; }
+  startTurn();
+}
+function judge(i) {
+  const g = S.game, d = g.di; if (g.guess !== null) return;
+  g.guess = i; g.asked[d][g.manche]++;
+  if (i === g.secret) { g.ok[d][g.manche]++; g.score[d] += PTS[g.manche]; SFX.yes(); buzz([30, 40, 30]); hearts(); }
+  else { SFX.no(); buzz([120, 60, 120]); }
+  save(); render();
+}
+// finale : 60 secondes de « Qui de vous deux ? », les deux montrent du doigt en même temps
+function finStart() { const g = S.game; g.fq = pickF(); g.end = Date.now() + (g.left || FIN_SECS) * 1000; g.left = 0; buzz(30); go("fPlay"); }
+function finMark(ok) {
+  const g = S.game; if (S.screen !== "fPlay") return;
+  if (ok) { g.fin[g.fd]++; g.score[g.fd] += FIN_PTS; SFX.yes(); buzz(30); } else { SFX.no(); buzz(20); }
+  g.fq = pickF(); save(); render();
+}
+function finStop() { const g = S.game; if (!["fPlay", "fPause"].includes(S.screen)) return; buzz([200, 80, 200]); SFX.end(); go("fDone"); }
+function finNext() { const g = S.game; g.fd++; if (g.fd >= S.duos.length) return finish(); go("fIntro"); }
+function finish() {
+  const g = S.game, best = Math.max(...g.score), now = Date.now();
+  S.duos.forEach((d, k) => d.forEach(nm => { const p = person(nm); p.games++; p.last = now; if (g.score[k] === best && S.duos.length > 1) p.wins++;
+    p.ok += g.ok[k][0] + g.ok[k][1]; p.asked += g.asked[k][0] + g.asked[k][1]; }));
+  g.ended = true; go("end"); confetti(); SFX.end();
+}
+function verdict(k) {
+  const g = S.game, ok = g.ok[k][0] + g.ok[k][1], n = g.asked[k][0] + g.asked[k][1], r = n ? ok / n : 0;
+  return r >= .8 ? ["Fusionnels", "Vous partagez le même cerveau."] : r >= .6 ? ["Complices", "Vous vous connaissez par cœur… ou presque."]
+    : r >= .4 ? ["Ça se travaille", "Il va falloir discuter un peu plus."] : ["Vous vous connaissez ?", "Rencontrés hier soir, c'est ça ?"];
+}
+function hearts() {
+  const o = document.createElement("div"); o.className = "hearts";
+  o.innerHTML = [...Array(14)].map((_, i) => `<i style="--x:${rnd(100)}%;--d:${(rnd(50) / 100).toFixed(2)}s;--s:${(0.8 + rnd(10) / 10).toFixed(1)}">♥</i>`).join("");
+  document.body.appendChild(o); setTimeout(() => o.remove(), 1900);
+}
+
+// ---------- écrans
+const app = document.getElementById("app"), sheet = document.getElementById("sheet");
+function go(s) { S.screen = s; save(); render(); scrollTo(0, 0); }
+const sw = on => `<i class="sw ${on ? "on" : ""}"></i>`;
+const duoTag = d => `<span class="duotag">${av(d[0])}${av(d[1])}<span>${esc(d[0])} <b>&</b> ${esc(d[1])}</span></span>`;
+const scoreList = () => { const g = S.game; return `<div class="box">${S.duos.map((d, k) => [d, k]).sort((a, b) => g.score[b[1]] - g.score[a[1]]).map(([d, k]) =>
+  `<div class="res"><span class="pair">${av(d[0])}${av(d[1])}</span><span class="t"><span>${esc(d[0])} & ${esc(d[1])}</span><small style="color:var(--muted)">${plural(g.ok[k][0] + g.ok[k][1], "accord")}${g.fin[k] ? ` · ${g.fin[k]} en finale` : ""}</small></span><span class="tot">${g.score[k]}</span></div>`).join("")}</div>`; };
+function render() {
+  const g = S.game; let h = "";
+  switch (S.screen) {
+    case "home": {
+      const ok = S.duos.length >= 1;
+      h = `<a class="backmenu" href="../">‹ Menu</a><div class="brand"><span class="mark">${MARK}</span><div class="logo">Les <i>Z'amours</i></div></div>
+        <div class="sub" style="margin-top:0">En couple ou entre meilleurs potes : l'un répond en secret, l'autre doit deviner sa réponse devant tout le monde. Le duo qui se connaît le mieux gagne !</div>
+        <div class="teambox"><div class="teamhead"><span>Les duos</span><small>${S.duos.length} / 6</small></div>
+          <div class="duolist">${S.duos.map((d, k) => `<div class="duorow">${duoTag(d)}<button class="x" data-a="rmDuo" data-v="${k}" aria-label="Retirer ce duo">×</button></div>`).join("")}
+          ${S.duos.length < 6 ? `<button class="pchip add" data-a="addDuo">+ Ajouter un duo</button>` : ""}</div></div>
+        <div class="box">
+          <div class="line"><div class="name">Questions par manche<small>Pour chaque duo, dans chacune des 2 manches</small></div>${step("perDuo", S.perDuo)}</div>
+          <button class="line toggle" data-a="couple"><span class="name">Questions de couple<small>${S.couple ? "Premier rendez-vous, jalousie, disputes…" : "Coupées : parfait entre potes"}</small></span>${sw(S.couple)}</button>
+          <button class="line toggle" data-a="sound"><span class="name">Sons<small>Accords et ratés</small></span>${sw(S.sound)}</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Ajoute au moins un duo"}</button>
+        <div class="links"><button class="link" data-a="board">Scores</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+    case "mIntro": case "mScores": {
+      const m = g.manche;
+      h = `${S.screen === "mScores" ? `<div class="label" style="text-align:center">Après la manche 1</div>${scoreList()}` : ""}<div class="spacer"></div>
+        <div class="reveal place"><div class="roundnum">${m + 1}</div><div class="label">Manche ${m + 1} sur 2</div><div class="place-name">${PTS[m]} points l'accord</div>
+          <div class="hint">${m ? "On inverse les rôles : celui qui devinait répond maintenant en secret." : "Dans chaque duo, l'un répond en secret sur le téléphone. Puis l'autre doit deviner sa réponse, devant tout le monde."}</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="startM">C'est parti</button>`;
+      break;
+    }
+    case "pass": {
+      const w = who();
+      h = `<div class="progress">${duoTag(duo())}<span class="label">Question ${g.qi + 1} / ${S.perDuo}</span></div><div class="spacer"></div>
+        <div class="reveal">${av(w.ans, "xl")}<div class="label">Réponse secrète</div><div class="place-name">${esc(w.ans)}</div>
+          <div class="hint">Prends le téléphone. ${esc(w.gue)} ne doit pas voir l'écran !</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="see">Je suis ${esc(w.ans)}</button>`;
+      break;
+    }
+    case "secret": {
+      const w = who(), q = QM[g.q], o = opts(q);
+      h = `<div class="label" style="text-align:center">${esc(w.ans)}, réponds pour toi</div>
+        <div class="qz"><b>${esc(q[1])}</b></div>
+        <div class="choices">${o.map((t, i) => `<button class="ch" data-a="secret" data-v="${i}">${q[3] === "@" ? av(t) : ""}<span>${esc(t === w.ans && q[3] === "@" ? `${t} (moi)` : t)}</span></button>`).join("")}</div>
+        <div class="spacer"></div>
+        <div class="links"><button class="link" data-a="reroll">Autre question</button></div>`;
+      break;
+    }
+    case "hand": {
+      const w = who();
+      h = `<div class="spacer"></div><div class="reveal"><div class="bigheart">♥</div><div class="place-name">C'est noté !</div>
+          <div class="hint">Montre l'écran à tout le monde. ${esc(w.gue)} va devoir deviner ta réponse.</div></div>
+        <div class="spacer"></div><button class="btn" data-a="toGuess">On y va</button>`;
+      break;
+    }
+    case "guess": {
+      const w = who(), q = QM[g.q], o = opts(q), done = g.guess !== null, hit = done && g.guess === g.secret;
+      h = `<div class="progress">${duoTag(duo())}<span class="label">${PTS[g.manche]} pts</span></div>
+        <div class="qz big"><small>${esc(w.gue)}, qu'a répondu ${esc(w.ans)} ?</small><b>${esc(q[2].replace(/\{n\}/g, w.ans))}</b></div>
+        <div class="choices">${o.map((t, i) => `<button class="ch ${done ? i === g.secret ? "good" : i === g.guess ? "bad" : "dim" : ""}" data-a="guess" data-v="${i}" ${done ? "disabled" : ""}>${q[3] === "@" ? av(t) : ""}<span>${esc(t)}</span>${done && i === g.secret ? `<em>${esc(w.ans)}</em>` : ""}</button>`).join("")}</div>
+        ${done ? `<div class="verdict ${hit ? "good" : "bad"}">${hit ? `Accord parfait ! +${PTS[g.manche]}` : "Raté !"}</div>` : `<div class="hint" style="text-align:center">${esc(w.gue)} répond à voix haute, puis touche sa réponse.</div>`}
+        <div class="spacer"></div>
+        ${done ? `<button class="btn" data-a="nextT">Suivant</button>` : ""}`;
+      break;
+    }
+    case "fIntro": {
+      const d = S.duos[g.fd];
+      h = `${g.fd === 0 ? `<div class="label" style="text-align:center">Avant la finale</div>${scoreList()}` : ""}<div class="spacer"></div>
+        <div class="reveal place"><div class="roundnum">♥</div><div class="label">La finale${S.duos.length > 1 ? ` · duo ${g.fd + 1} sur ${S.duos.length}` : ""}</div><div class="place-name">Qui de vous deux ?</div>
+          ${duoTag(d)}
+          <div class="hint">${FIN_SECS} secondes. Quelqu'un lit la question, et à « 3 », vous montrez du doigt la même personne en même temps. Chaque accord rapporte ${FIN_PTS} points.</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="finGo">Lancer les ${FIN_SECS} secondes</button>`;
+      break;
+    }
+    case "fPlay": {
+      const ms = Math.max(0, g.end - Date.now());
+      h = `<div class="turnhead"><span class="label">${esc(S.duos[g.fd][0])} & ${esc(S.duos[g.fd][1])}</span><span class="tbig" id="t">${Math.ceil(ms / 1000)}</span><span class="label">${g.fin[g.fd]} ♥</span></div>
+        <div class="tbar"><i id="tb"></i></div>
+        <div class="spacer"></div>
+        <div class="qz big fq"><b>${esc(QF[g.fq][1])}</b></div>
+        <div class="hint" style="text-align:center">1, 2, 3… montrez du doigt !</div>
+        <div class="spacer"></div>
+        <div class="two"><button class="btn bad" data-a="finNo">✕ Pas pareil</button><button class="btn good" data-a="finYes">♥ Accord</button></div>`;
+      break;
+    }
+    case "fPause": {
+      h = `<div class="spacer"></div><div class="reveal place"><div class="label">La finale</div><div class="place-name">Pause</div><div class="hint">L'appli a été fermée : il reste ${g.left} s.</div></div><div class="spacer"></div>
+        <button class="btn" data-a="${g.left > 0 ? "finGo" : "finStop"}">${g.left > 0 ? "Reprendre" : "Continuer"}</button>`;
+      break;
+    }
+    case "fDone": {
+      const d = S.duos[g.fd], n = g.fin[g.fd];
+      h = `<div class="endhead main"><div class="label">Fin du chrono</div><h2>${plural(n, "accord")} en ${FIN_SECS} s</h2><div class="label">${esc(d[0])} & ${esc(d[1])} · +${n * FIN_PTS} points</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="finNext">${g.fd + 1 < S.duos.length ? `Duo suivant : ${esc(S.duos[g.fd + 1][0])} & ${esc(S.duos[g.fd + 1][1])}` : "Voir les résultats"}</button>`;
+      break;
+    }
+    case "end": {
+      const best = Math.max(...g.score), wk = g.score.indexOf(best), tie = g.score.filter(x => x === best).length > 1;
+      const [vt, vs] = verdict(wk);
+      h = `<div class="endhead main"><div class="label">Fin de la partie</div>
+          <h2>${S.duos.length === 1 ? `${best} points` : tie ? "Égalité au sommet !" : `${esc(S.duos[wk][0])} & ${esc(S.duos[wk][1])} gagnent !`}</h2>
+          <div class="label">${vt} · ${vs}</div></div>
+        ${scoreList()}
+        <div class="box">${S.duos.map((d, k) => `<div class="res"><span class="pair">${av(d[0])}${av(d[1])}</span><span class="t"><span>${verdict(k)[0]}</span><small style="color:var(--muted)">${esc(d[0])} & ${esc(d[1])} · ${pct(g.ok[k][0] + g.ok[k][1], g.asked[k][0] + g.asked[k][1])} % d'accords</small></span></div>`).join("")}</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play">Rejouer</button>
+        <div class="links"><button class="link" data-a="board">Scores</button><button class="link" data-a="home">Accueil</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+  }
+  app.innerHTML = h;
+  if (S.screen === "fPlay") tick();
+}
+
+let addQ = "", pend = null;
+function openSheet(kind) {
+  if (!kind) { sheet.innerHTML = ""; pend = null; return; }
+  if (kind === "rules") { sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true"><h2>Les règles</h2><div class="rules">
+    <p>On joue par <b>duos</b> : en couple ou entre meilleurs potes. Un seul duo suffit !</p>
+    <p><b>Manche 1</b> : dans chaque duo, l'un prend le téléphone et répond <b>en secret</b> à une question sur lui. Puis on montre l'écran à tout le monde : l'autre doit <b>deviner sa réponse</b>. Même réponse = un accord, et <b>10 points</b>.</p>
+    <p><b>Manche 2</b> : on inverse les rôles, et chaque accord vaut <b>20 points</b>.</p>
+    <p><b>La finale</b> : chaque duo a <b>${FIN_SECS} secondes</b> de « Qui de vous deux ? ». Quelqu'un lit la question, et à « 3 », les deux montrent du doigt la même personne. Chaque accord rapporte ${FIN_PTS} points.</p>
+    <p>Le duo qui a le plus de points gagne. Sans les questions de couple, le jeu marche aussi entre potes.</p></div><button class="btn" data-a="close">Compris</button></div></div>`; return; }
+  if (kind === "board") { const list = Object.entries(S.people).filter(([, p]) => p.games).sort((a, b) => pct(b[1].ok, b[1].asked) - pct(a[1].ok, a[1].asked) || b[1].wins - a[1].wins);
+    sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true"><h2>Scores</h2><div class="box">${list.map(([n, p]) => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(p.wins, "victoire")} sur ${plural(p.games, "partie")} · ${plural(p.ok, "accord")}</small></span><span class="tot">${pct(p.ok, p.asked)}%</span></div>`).join("") || `<div class="empty">Pas encore de partie.</div>`}</div>
+    <button class="btn" data-a="close">OK</button></div></div>`; return; }
+  sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true"><h2>${pend ? `Avec qui joue ${esc(pend)} ?` : "Nouveau duo : premier joueur"}</h2>
+    ${pend ? `<div class="pendrow">${av(pend)}<b>${esc(pend)}</b><span>&</span><i>?</i></div>` : ""}
+    <input id="aq" type="text" maxlength="16" placeholder="Cherche ou écris un prénom" value="${esc(addQ)}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <div class="list" id="al">${nameList(addQ, [...players(), pend].filter(Boolean), S.people, "addName")}</div><button class="btn alt" data-a="close">Annuler</button></div></div>`;
+  const aq = document.getElementById("aq");
+  aq.oninput = () => { addQ = aq.value; document.getElementById("al").innerHTML = nameList(addQ, [...players(), pend].filter(Boolean), S.people, "addName"); };
+  aq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (aq.value.trim()) addName(exactName(aq.value.trim(), S.people)); } };
+  aq.focus();
+}
+function addName(n) {
+  if (players().includes(n) || n === pend) return; person(n).last = Date.now(); addQ = "";
+  if (!pend) { pend = n; openSheet("add"); return; }
+  S.duos.push([pend, n]); pend = null; save(); render(); openSheet(null); buzz(20);
+}
+const A = {
+  addDuo: () => { addQ = ""; pend = null; openSheet("add"); }, addName: v => addName(v),
+  rmDuo: v => { S.duos.splice(+v, 1); save(); render(); },
+  perDuo: d => { S.perDuo = Math.max(1, Math.min(8, S.perDuo + +d)); save(); render(); },
+  couple: () => { S.couple = !S.couple; save(); render(); },
+  sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.tap(); },
+  play: () => { if (!S.duos.length) return; wake(); ac(); newGame(); },
+  startM: () => startTurn(),
+  see: () => { buzz(20); go("secret"); },
+  reroll: () => { S.game.q = pickM(); buzz(10); save(); render(); },
+  secret: v => { S.game.secret = +v; SFX.tap(); buzz(25); go("hand"); },
+  toGuess: () => go("guess"),
+  guess: v => judge(+v),
+  nextT: () => nextTurn(),
+  finGo: () => finStart(),
+  finYes: () => finMark(true), finNo: () => finMark(false),
+  finStop: () => finStop(), finNext: () => finNext(),
+  home: () => { if (S.game && S.game.ended) S.game = null; go("home"); },
+  board: () => openSheet("board"),
+  rules: () => openSheet("rules"), close: () => openSheet(null),
+  bg: (v, e) => { if (e.target.classList.contains("sheet")) openSheet(null); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+let lastSec = -1;
+function tick() {
+  const g = S.game; if (!g || S.screen !== "fPlay") return;
+  const ms = Math.max(0, g.end - Date.now()), sec = Math.ceil(ms / 1000), t = document.getElementById("t"), tb = document.getElementById("tb");
+  if (t) { t.textContent = sec; t.classList.toggle("low", sec <= 5); }
+  if (tb) tb.style.width = (100 * ms / (FIN_SECS * 1000)) + "%";
+  if (sec !== lastSec && sec <= 5 && sec > 0) { buzz(15); SFX.tick(); }
+  lastSec = sec;
+  if (ms <= 0) finStop();
+}
+setInterval(tick, 100);
+load(); render();
+
+
+
+</script>
+<script>
+// une seule appli : un seul service worker à la racine
+if ("serviceWorker" in navigator) addEventListener("load", async () => {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope !== new URL("../", location).href) r.unregister(); } catch (e) {}
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+});
+</script>
+<!-- xq: bouton quitter commun -->
+<button id="xq" type="button" aria-label="Quitter la partie" hidden>✕</button>
+<style>
+#xq { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); color: var(--ink, #111); font: 600 1rem Fredoka, system-ui, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+#xq.sure { background: #ef4444; color: #fff; font-size: .9rem; }
+#xq[hidden] { display: none; }
+</style>
+<script>
+(() => {
+  const b = document.getElementById("xq"), app = document.getElementById("app");
+  const SKIP = ["home", "board", "stats", "rules", "playing", "count"];
+  let t;
+  const reset = () => { b.classList.remove("sure"); b.textContent = "✕"; };
+  function upd() {
+    const sc = typeof S !== "undefined" ? S.screen : "home";
+    const has = app.querySelector('[data-a="quit"], [data-a="home"], a[href="../"]');
+    b.hidden = SKIP.includes(sc) || !!has;
+    if (b.hidden) reset();
+  }
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Quitter la partie ?"; clearTimeout(t); t = setTimeout(reset, 3000); return; }
+    try { S.game = null; S.screen = "home"; save(); } catch (e) {}
+    location.reload();
+  });
+  new MutationObserver(upd).observe(app, { childList: true, subtree: true });
+  upd();
+})();
+</script>
+<script id="polish-js">
+(() => {
+  const app = document.getElementById("app"); if (!app) return;
+  const key = () => { try { const g = S.game; return S.screen + "|" + (g ? (g.turn ?? g.round ?? "") + "/" + (g.deal ?? g.gi ?? "") : ""); } catch (e) { return null; } };
+  const deco = () => { const b = app.querySelector(".brand"); if (!b || b.querySelector(".wm")) return; const s = b.querySelector(".mark svg"); if (!s) return;
+    for (const c of ["wm", "wm wl"]) { const x = s.cloneNode(true); x.setAttribute("class", c); x.setAttribute("aria-hidden", "true"); b.prepend(x); } };
+  let last = key(); deco();
+  new MutationObserver(() => { deco(); const k = key(); if (k === null || k === last) return; last = k;
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }).observe(app, { childList: true });
+  app.addEventListener("animationend", e => { if (e.target === app) app.classList.remove("enter"); });
+})();
+addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
+addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+</script>
+</body>
+</html>

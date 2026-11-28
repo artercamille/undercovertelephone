@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tablée">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Qui veut gagner des millions ?</title>
+<style>
+
+/* Tablée : un écran = un titre, une consigne, un bouton ; chaque jeu a sa couleur. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --ink: #111114;
+  --muted: #6e6e76;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --civil: #16a34a;
+  --under: #e11d48;
+  --white: #71717a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px;
+  padding-block: 26px 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.logo { text-align: center; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.logo i { font-style: normal; color: var(--accent); }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); margin-top: -10px; text-wrap: balance; }
+.label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pop { animation: pop .3s ease-out backwards; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.btn { width: 100%; min-height: 60px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; font-weight: 600; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn.alt, .btn.soft { background: var(--surface); color: var(--ink); }
+.btn:disabled { opacity: .35; }
+.link { color: var(--muted); font-weight: 500; font-size: .95rem; padding: 10px; }
+.links { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+
+.box { background: var(--surface); border-radius: 18px; padding: 2px 16px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 62px; }
+.line + .line { border-top: 1px solid var(--surface-2); }
+.line .name { flex: 1; font-weight: 600; }
+.line .name small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); font-size: 1.3rem; font-weight: 600; }
+.step button:active { transform: scale(.9); }
+.step span { min-width: 54px; text-align: center; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.big { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.big .step { gap: 20px; }
+.big .step button { width: 56px; height: 56px; font-size: 1.7rem; background: var(--surface); }
+.big .step span.count { font-size: 4.2rem; font-weight: 700; min-width: 90px; line-height: 1; }
+.chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.chip { font-size: .88rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--surface); }
+.chip.civil { color: var(--civil); } .chip.undercover { color: var(--under); } .chip.white { color: var(--white); }
+
+/* cartes */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  animation: pop .3s ease-out backwards; transition: transform .1s; }
+.card .q { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.card .num { font-size: .8rem; font-weight: 600; opacity: .8; }
+.card:active { transform: scale(.95); }
+.card.taken { background: var(--surface); color: var(--muted); pointer-events: none; font-weight: 600; font-size: .95rem; text-align: center; overflow-wrap: anywhere; gap: 8px; }
+
+/* qui es-tu */
+input[type=text] { width: 100%; min-height: 58px; border-radius: 16px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 1.2rem; font-weight: 600; padding: 0 18px; }
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+input::placeholder { color: var(--muted); font-weight: 500; }
+.list { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.list:empty { display: none; }
+.who { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 14px; text-align: left; }
+.who + .who { border-top: 1px solid var(--surface-2); }
+.who:active { background: var(--surface-2); }
+.who .t { flex: 1; min-width: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.who .t small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.who .go { color: var(--muted); font-size: 1.3rem; }
+.who.new { background: var(--accent); color: var(--accent-ink); }
+.who.new .t small, .who.new .go { color: var(--accent-ink); opacity: .85; }
+.who.sel { background: var(--ink); color: var(--bg); }
+.who.sel .t small, .who.sel .n { color: var(--bg); opacity: .7; }
+.who .n { width: 20px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.av { --c: var(--accent); width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.av.dead { filter: grayscale(1); opacity: .5; }
+.av.xl { width: 84px; height: 84px; font-size: 2.2rem; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-size: .95rem; text-wrap: balance; }
+
+/* révélations */
+.reveal { background: var(--surface); border-radius: 24px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  animation: pop .3s ease-out backwards; }
+.word { font-size: 2.9rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.role { font-size: 2.9rem; font-weight: 700; line-height: 1; }
+.role.civil { color: var(--civil); } .role.undercover { color: var(--under); } .role.white { color: var(--white); }
+.hint { color: var(--muted); font-size: .98rem; text-wrap: balance; }
+.reveal input[type=text] { text-align: center; }
+
+/* fin + stats */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair > div { background: var(--surface); border-radius: 18px; padding: 14px 10px; text-align: center; }
+.pair b { display: block; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; margin-top: 2px; }
+.res { display: flex; align-items: center; gap: 10px; min-height: 60px; font-variant-numeric: tabular-nums; }
+.res + .res { border-top: 1px solid var(--surface-2); }
+.res .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.res .t small { display: block; font-size: .8rem; font-weight: 600; }
+.res.dead .t > span { color: var(--muted); }
+.res .g { font-weight: 700; color: var(--civil); min-width: 34px; text-align: right; }
+.res .win { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.r.civil { color: var(--civil); } .r.undercover { color: var(--under); } .r.white { color: var(--white); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+.tile b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.bars { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.bar { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+.bar .tr { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; border-radius: 99px; }
+.bar em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.rank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank.top { color: var(--accent); }
+.statcard { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+@keyframes fade { from { opacity: 0 } }
+.sheet > div { width: min(100%, 440px); background: var(--bg); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto;
+  animation: up .25s ease-out;
+  padding: 24px max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+@keyframes up { from { transform: translateY(40px) } }
+.rules p { margin: 0 0 10px; }
+.rules b { font-weight: 700; }
+/* ---- couche "juste milieu" : relief, dégradés, motif sur les cartes */
+:root { --accent-2: #ff2e63; --glow: rgba(255, 90, 31, .35); --shadow: 0 1px 2px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.08); --panel: #ffffff; --bg-2: #fff1ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; } }
+:root[data-theme="dark"] { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--bg-2), var(--bg) 60%) fixed, var(--bg); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mark { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; transform: rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 26px var(--glow); }
+.mark svg { width: 46px; height: 46px; }
+.logo { font-size: 2.7rem; }
+.logo i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px var(--glow); }
+.btn.alt, .btn.soft { background: var(--panel); box-shadow: var(--shadow); }
+.btn:disabled { box-shadow: none; }
+.box, .list, .pair > div, .tile { background: var(--panel); box-shadow: var(--shadow); }
+.who + .who, .line + .line, .res + .res { border-top-color: var(--surface); }
+.step button { background: var(--surface); }
+.big .step button { background: var(--panel); box-shadow: var(--shadow); }
+.big .step span.count { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { background: var(--panel); box-shadow: var(--shadow); }
+.card { position: relative; overflow: hidden; border-radius: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px var(--glow); }
+.card::before { content: ""; position: absolute; inset: 6px; border-radius: 13px; border: 2px solid rgba(255,255,255,.35); pointer-events: none; }
+.card .q { width: 54%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2rem; }
+.card:nth-child(3n+1) { transform: rotate(-2deg); } .card:nth-child(3n) { transform: rotate(2deg); }
+.card:active { transform: scale(.94); }
+.card.taken { background: var(--panel); box-shadow: var(--shadow); transform: none; }
+.card.taken::before { border-color: var(--surface); }
+.av { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #ff2e63)); box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.who.new { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.who.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.who.sel .t small, .who.sel .n { color: #fff; }
+.reveal { background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-top: 0; animation: flipIn .5s cubic-bezier(.2,1.2,.4,1) backwards; }
+@keyframes flipIn { from { transform: perspective(900px) rotateY(70deg); opacity: 0 } }
+.reveal::before { content: ""; display: block; align-self: stretch; height: 92px; margin: 0 -20px 4px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.reveal .av.xl { margin-top: -66px; box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.civil { --band1: #22c55e; --band2: #0d9488; }
+.reveal.undercover { --band1: #f43f5e; --band2: #be123c; }
+.reveal.white { --band1: #a1a1aa; --band2: #52525b; }
+.reveal.wordcard .word { background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 60%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+.res .win { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile b { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.endhead { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: 24px; color: #fff; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2)));
+  box-shadow: var(--shadow); animation: pop .4s ease-out backwards; }
+.endhead.civils { --band1: #22c55e; --band2: #0d9488; } .endhead.imposteurs { --band1: #f43f5e; --band2: #be123c; } .endhead.white { --band1: #71717a; --band2: #3f3f46; }
+.endhead h2 { color: #fff; }
+.endhead .label { color: rgba(255,255,255,.85); }
+.sheet > div { background: var(--bg); }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Qui veut gagner des millions : violet → nuit */
+:root { --accent: #6d28d9; --accent-2: #1e1b4b; --glow: rgba(109, 40, 217, .3); --bg-2: #f4f2fd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #8b5cf6; --accent-2: #3730a3; --glow: rgba(139, 92, 246, .26); --bg-2: #100f1f; } }
+:root[data-theme="dark"] { --accent: #8b5cf6; --accent-2: #3730a3; --glow: rgba(139, 92, 246, .26); --bg-2: #100f1f; }
+
+.roundnum { margin-top: -62px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.place { --band1: var(--accent); --band2: var(--accent-2); }
+.turnhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbig { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tbig.low { color: var(--under); animation: pulse .5s infinite alternate; }
+.tbar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: -8px; }
+.tbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
+@keyframes pulse { to { transform: scale(1.12) } }
+.verdict { text-align: center; font-weight: 700; font-size: 1.15rem; padding: 12px; border-radius: 16px; animation: pop .35s ease-out; }
+.verdict.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; }
+.verdict.bad { background: color-mix(in srgb, #ef4444 16%, var(--panel)); color: var(--under); }
+.btn.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,.3); }
+.btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.endhead.lose { --band1: #64748b; --band2: #334155; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pillq { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pillamt { padding: 6px 16px; border-radius: 99px; color: #422006; font-size: 1.2rem; font-variant-numeric: tabular-nums;
+  background: linear-gradient(160deg, #fde68a, #f59e0b 60%, #b45309); box-shadow: 0 6px 16px rgba(217, 119, 6, .35), inset 0 1px 0 rgba(255,255,255,.6); }
+.jokers { display: flex; justify-content: center; gap: 12px; }
+.jk { width: 74px; height: 50px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; color: #fff;
+  background: radial-gradient(circle at 50% 30%, #4338ca, #1e1b4b); box-shadow: inset 0 0 0 2px #a5b4fc, 0 6px 14px rgba(30, 27, 75, .35); transition: transform .12s; }
+.jk:not(:disabled):active { transform: scale(.93); }
+.jk b { font-size: 1rem; } .jk small { font-size: .62rem; font-weight: 600; opacity: .8; margin-top: 2px; }
+.jk.used { opacity: .3; position: relative; }
+.jk.used::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 3px; border-radius: 3px; background: #ef4444; transform: rotate(-25deg); }
+.jk:disabled:not(.used) { opacity: .7; }
+/* le plateau : bleu nuit, losanges argentés, sélection orange, bonne réponse verte */
+.qbox, .ans { --edge: linear-gradient(90deg, #64748b, #e2e8f0 50%, #64748b); }
+.qbox { position: relative; padding: 22px 20px; border-radius: 20px; text-align: center; color: #fff; min-height: 110px; display: grid; place-items: center;
+  background: radial-gradient(130% 120% at 50% 0%, #312e81, #0b0a2a 75%); box-shadow: inset 0 0 0 2px rgba(203, 213, 225, .65), 0 14px 30px rgba(15, 12, 60, .35); }
+.qbox b { font-size: 1.28rem; line-height: 1.25; text-wrap: balance; }
+.answers { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.ans { position: relative; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 26px; text-align: left; color: #fff; font-weight: 600; font-size: 1.05rem;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  background: linear-gradient(#cbd5e1, #cbd5e1); transition: transform .12s; isolation: isolate; }
+.ans::before { content: ""; position: absolute; inset: 2px; z-index: -1; clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
+  background: linear-gradient(180deg, #2b2775, #13113d); transition: background .25s; }
+.ans:not(:disabled):active { transform: scale(.98); }
+.ans i { font-style: normal; font-weight: 700; color: #fbbf24; }
+.ans span { flex: 1; }
+.ans.sel::before { background: linear-gradient(180deg, #fbbf24, #d97706); }
+.ans.sel { color: #1c1917; } .ans.sel i { color: #fff; }
+.ans.lock::before { animation: mBlink .62s ease-in-out infinite; }
+@keyframes mBlink { 50% { filter: brightness(1.25); } }
+.ans.right::before { background: linear-gradient(180deg, #4ade80, #15803d); animation: mFlash .3s 3; }
+.ans.right { color: #fff; } .ans.right i { color: #fff; }
+.ans.right.soft::before { animation: none; opacity: .85; }
+.ans.wrong::before { background: linear-gradient(180deg, #f87171, #b91c1c); }
+.ans.gone { opacity: .35; }
+.ans:disabled:not(.sel):not(.right):not(.wrong):not(.gone) { opacity: .85; }
+@keyframes mFlash { 50% { filter: brightness(1.6); } }
+.final { display: flex; flex-direction: column; gap: 10px; animation: pop .3s ease-out; }
+.say { text-align: center; font-weight: 700; font-size: 1.15rem; }
+.say.pulse { font-size: 2rem; letter-spacing: .3em; animation: pulse .6s infinite alternate; }
+.verdict:not(.good):not(.bad) { background: var(--surface); }
+.ladder { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 20px; background: radial-gradient(130% 120% at 50% 0%, #312e81, #0b0a2a 75%); box-shadow: inset 0 0 0 2px rgba(203, 213, 225, .5); }
+.rung { display: flex; align-items: center; gap: 10px; padding: 3px 14px; border-radius: 99px; color: #fbbf24; font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.rung span { min-width: 44px; white-space: nowrap; opacity: .8; }
+.rung b { flex: 1; text-align: right; white-space: nowrap; }
+.rung.safe { color: #fff; }
+.rung.won span::after { content: " ◆"; font-size: .6rem; vertical-align: middle; color: #fbbf24; }
+.rung.cur { background: linear-gradient(90deg, #fbbf24, #d97706); color: #1c1917; animation: pop .4s ease-out; }
+.rung.cur span::after { color: #1c1917; }
+.callwho { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.1rem; }
+.callt { text-align: center; font-size: 5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
+.callt.low { color: var(--under); animation: pulse .5s infinite alternate; }
+.pick { justify-content: center; padding: 0; }
+.audbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ab { min-height: 84px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: #fff; background: linear-gradient(180deg, #2b2775, #13113d); box-shadow: inset 0 0 0 2px #cbd5e1; }
+.ab i { font-style: normal; font-size: 1.5rem; font-weight: 700; color: #fbbf24; } .ab b { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.ab:active { transform: scale(.96); } .ab:disabled { opacity: .3; }
+.bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; height: 230px; padding: 14px; border-radius: 20px; background: radial-gradient(130% 120% at 50% 0%, #312e81, #0b0a2a 75%); }
+.bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; color: #fff; }
+.bar i { width: 100%; height: 0; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #fbbf24, #d97706); transition: height 1s cubic-bezier(.2, .9, .3, 1); }
+.bar i.go { height: var(--p); }
+.bar b { font-variant-numeric: tabular-nums; } .bar span { font-weight: 700; color: #fbbf24; }
+.bar.gone { opacity: .3; }
+.res .tot { min-width: 70px; font-size: 1.05rem; }
+
+/* ---- éléments communs aux nouveaux jeux */
+.endhead.main { --band1: var(--accent); --band2: var(--accent-2); }
+.reveal.main { --band1: var(--accent); --band2: var(--accent-2); }
+.place-name { font-size: 2.2rem; font-weight: 700; line-height: 1.08; text-wrap: balance; max-width: 100%; }
+.teambox { background: var(--panel); box-shadow: var(--shadow); border-radius: 20px; overflow: hidden; }
+.teamhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 1.1rem;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.teamhead small { font-weight: 600; opacity: .9; font-size: .85rem; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.pchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .98rem; }
+.pchip .av { width: 30px; height: 30px; font-size: .85rem; }
+.pchip i { font-style: normal; color: var(--muted); font-size: 1.2rem; margin-left: 2px; }
+.pchip.add { padding: 0 16px; min-height: 38px; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--surface-2); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.tdot { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .btn { font-size: 1.05rem; min-height: 56px; }
+.toggle { width: 100%; text-align: left; }
+.toggle .name { flex: 1; }
+.sw { width: 48px; height: 28px; border-radius: 99px; background: var(--surface-2); position: relative; transition: background .2s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.sw.on { background: var(--accent); } .sw.on::after { transform: translateX(20px); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--surface); border-radius: 14px; padding: 4px; }
+.seg button { min-height: 44px; border-radius: 11px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 12px var(--glow); }
+.rolebox { background: var(--surface); border-radius: 14px; padding: 10px 16px; font-weight: 600; }
+.rolebox small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.clock { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; }
+.clock b { font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clock.low b { background: none; color: var(--under); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .4 } }
+.clock .row { display: flex; gap: 8px; margin-top: 8px; }
+.clock .row button { padding: 8px 16px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .95rem; }
+
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.endhead.imp { --band1: #334155; --band2: #0f172a; }
+.who .ans { font-size: 1.1rem; max-width: 50%; text-align: right; overflow-wrap: anywhere; }
+.res .g { font-weight: 700; color: var(--civil); min-width: 30px; text-align: right; }
+.rules p { margin: 0 0 10px; }
+
+</style>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { overscroll-behavior: none; }
+body.full { overflow: hidden; }
+.backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
+</style>
+<style id="polish">
+/* finition commune : fond d'ambiance, profondeur, transitions */
+:root { --line: rgba(20, 20, 30, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line: rgba(255, 255, 255, .07); } }
+:root[data-theme="dark"] { --line: rgba(255, 255, 255, .07); }
+body::before { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 38% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(50% 36% at 100% 6%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+  animation: aurad 26s ease-in-out infinite alternate; }
+@keyframes aurad { to { transform: translate(4%, 3%) scale(1.06); } }
+#app.enter { animation: scrin .34s cubic-bezier(.2, 1, .3, 1); }
+@keyframes scrin { from { opacity: 0; translate: 0 16px; } }
+h2 { letter-spacing: -.01em; }
+.logo { letter-spacing: -.02em; }
+.brand .mark { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px var(--glow), 0 6px 12px -6px var(--glow);
+  animation: markin .7s cubic-bezier(.2, 1.4, .3, 1) backwards, markbob 4.5s 1s ease-in-out infinite alternate; }
+.brand .mark::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 55%); }
+@keyframes markin { from { scale: .5; opacity: 0; } }
+@keyframes markbob { to { translate: 0 -6px; } }
+.btn { position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 14px 26px -12px var(--glow), 0 5px 12px -6px var(--glow);
+  transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), box-shadow .2s, opacity .2s, filter .2s; }
+.btn:active { transform: translateY(2px) scale(.985); }
+.btn:not(.alt):not(.soft):not(:disabled)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%); transform: translateX(-120%); animation: btnshine 5s 1.4s ease-in-out infinite; }
+@keyframes btnshine { 30%, 100% { transform: translateX(120%); } }
+.btn.alt, .btn.soft { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:disabled { filter: grayscale(.55); opacity: .42; box-shadow: none; }
+.box, .list, .teambox, .reveal, .tile, .pair > div { border: 1px solid var(--line); }
+.endhead { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px var(--glow); }
+.endhead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 48%); }
+.pchip { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1); }
+.pchip:active { transform: scale(.93); }
+.step button { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+input[type=text]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sheet { background: rgba(8, 8, 14, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet > div { border-radius: 30px 30px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, .4); animation: sheetup .42s cubic-bezier(.2, 1.15, .3, 1); }
+.sheet > div::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: -4px 0 0; }
+@keyframes sheetup { from { transform: translateY(100%); } }
+html #xq { background: color-mix(in srgb, var(--panel, var(--surface, #fff)) 78%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .14s; }
+html #xq:active { transform: scale(.92); }
+html #xq.sure { border-color: transparent; }
+.brand { position: relative; overflow: hidden; isolation: isolate; padding: 24px 16px 22px; border-radius: 28px; color: #fff; gap: 10px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(155deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .08), 0 22px 38px -20px var(--glow), 0 8px 18px -10px var(--glow);
+  animation: heroin .6s cubic-bezier(.2, 1.1, .3, 1) backwards; }
+.brand::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 50%); }
+@keyframes heroin { from { scale: .94; opacity: 0; } }
+.brand .mark { background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 12px 22px -10px rgba(0, 0, 0, .3); }
+.brand .mark::after { display: none; }
+.brand .logo { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .12); }
+.brand .logo i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(255, 255, 255, .94); }
+.brand .wm { position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; opacity: .16; transform: rotate(-14deg); z-index: -1; pointer-events: none; }
+.brand .wm.wl { right: auto; left: -40px; top: -46px; bottom: auto; width: 120px; height: 120px; opacity: .1; transform: rotate(16deg); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+.brand { view-transition-name: hero; }
+.vt .brand, .vt .brand .mark { animation: none; }
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .brand { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(in oklch 155deg, var(--accent), var(--accent-2)); }
+}
+.reveal .av.xl { position: relative; }
+.reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
+  animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sheet"></div>
+<script>
+// ---------- outils communs à tous les jeux Tablée
+const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions"];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.random() * n | 0;
+function knownNames(own) {
+  const set = new Set(Object.keys(own || {}));
+  for (const k of NAME_KEYS) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  return [...set];
+}
+// liste « qui es-tu ? » : prénoms connus filtrés + « nouveau joueur »
+function nameList(q, exclude, people, act) {
+  const f = fold(q), all = knownNames(people), used = new Set(exclude);
+  const list = all.filter(n => !used.has(n) && fold(n).includes(f)).sort((a, b) => ((people[b] || {}).last || 0) - ((people[a] || {}).last || 0) || a.localeCompare(b)).slice(0, 30);
+  const exact = all.some(n => fold(n) === f) || [...used].some(n => fold(n) === f);
+  let h = list.map(n => `<button class="who" data-a="${act}" data-v="${esc(n)}">${av(n)}<span class="t">${esc(n)}</span><span class="go">＋</span></button>`).join("");
+  if (q.trim() && !exact) h = `<button class="who new" data-a="${act}" data-v="${esc(q.trim().slice(0, 16))}">${av(q.trim())}<span class="t">${esc(q.trim())}<small>Nouveau joueur</small></span><span class="go">＋</span></button>` + h;
+  return h || `<div class="empty">Écris un prénom, le jeu s'en souviendra.</div>`;
+}
+const exactName = (v, people) => knownNames(people).find(n => fold(n) === fold(v)) || v.slice(0, 16);
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let c = document.getElementById("fx"); if (!c) { c = document.createElement("canvas"); c.id = "fx"; document.body.appendChild(c); }
+  const x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: BODY[Math.random() * BODY.length | 0] }));
+  const t0 = performance.now(), W = innerWidth, H = innerHeight;
+  (function f(t) {
+    if (innerWidth !== W || innerHeight !== H) { c.width = c.width; return; }
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+let wakeLock = null;
+async function wake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wake(); });
+const step = (act, val, cls = "") => `<div class="step"><button data-a="${act}" data-v="-1" aria-label="Moins">−</button><span class="${cls}">${val}</span><button data-a="${act}" data-v="1" aria-label="Plus">+</button></div>`;
+
+// [question des joueurs, question piège] : les réponses doivent se ressembler pour que l'imposteur puisse se cacher
+const Q = [[1, "Quel animal fait « meuh » ?", "La vache", "Le mouton", "Le cochon", "La poule"], [1, "Combien de jours compte une semaine ?", "7", "5", "6", "10"], [1, "Dans le conte, qui perd sa pantoufle de verre ?", "Cendrillon", "Blanche-Neige", "Raiponce", "La Belle au bois dormant"], [1, "Que dit-on, le plus souvent, en décrochant le téléphone ?", "Allô", "Bingo", "Banco", "Bravo"], [1, "Quel fruit est jaune et courbé ?", "La banane", "La fraise", "La cerise", "Le kiwi"], [1, "Quel est le contraire de « chaud » ?", "Froid", "Tiède", "Brûlant", "Doux"], [1, "Que fabriquent les abeilles ?", "Du miel", "Du lait", "De la confiture", "Du sirop"], [1, "Quelle saison vient juste après l'été ?", "L'automne", "Le printemps", "L'hiver", "La mousson"], [1, "Par où le Père Noël est-il censé passer ?", "La cheminée", "La fenêtre", "Le garage", "La cave"], [1, "Que mange-t-on traditionnellement à la Chandeleur ?", "Des crêpes", "Des gaufres", "La galette des rois", "Des œufs en chocolat"], [1, "Quel instrument a des touches noires et blanches ?", "Le piano", "La guitare", "La trompette", "Le violon"], [1, "Combien de roues a un vélo classique ?", "2", "3", "4", "1"], [1, "Que fabrique un boulanger ?", "Du pain", "Des chaussures", "Des meubles", "Des bijoux"], [1, "Quel animal est surnommé « le roi des animaux » ?", "Le lion", "L'éléphant", "Le tigre", "Le gorille"], [1, "Quelle couleur obtient-on en mélangeant du bleu et du jaune ?", "Vert", "Violet", "Orange", "Marron"], [1, "Comment appelle-t-on le petit du chat ?", "Le chaton", "Le chiot", "Le poulain", "L'agneau"], [1, "Combien y a-t-il de mois dans une année ?", "12", "10", "11", "13"], [1, "Quel personnage vit dans un ananas au fond de la mer ?", "Bob l'éponge", "Nemo", "Ariel", "Popeye"], [1, "Quel objet sert à donner l'heure ?", "Une montre", "Une boussole", "Un thermomètre", "Une balance"], [1, "Quel est le pluriel de « cheval » ?", "Chevaux", "Chevals", "Chevaus", "Chevales"], [1, "Combien font 10 + 10 ?", "20", "100", "1 010", "30"], [1, "Avec quoi frappe-t-on la balle au tennis ?", "Une raquette", "Une crosse", "Une batte", "Un club"], [1, "Quel jouet de « Toy Story » dit « Vers l'infini et au-delà ! » ?", "Buzz l'Éclair", "Woody", "Monsieur Patate", "Rex"], [1, "Que colle-t-on sur une lettre pour l'envoyer par la poste ?", "Un timbre", "Un ticket", "Une gommette", "Un post-it"], [1, "Quel animal porte sa coquille sur son dos ?", "L'escargot", "La grenouille", "Le lapin", "La souris"], [1, "Dans quel pays se trouve la tour Eiffel ?", "La France", "L'Italie", "L'Espagne", "La Belgique"], [1, "Que dit-on poliment quand quelqu'un éternue ?", "À tes souhaits", "Bon appétit", "Bonne nuit", "Joyeux Noël"], [1, "Quel légume fait pleurer quand on l'épluche ?", "L'oignon", "La carotte", "La courgette", "Le poireau"], [1, "Comment s'appelle le chien de Tintin ?", "Milou", "Idéfix", "Snoopy", "Rantanplan"], [1, "Quel est le fruit du pommier ?", "La pomme", "La poire", "La prune", "La pêche"], [1, "Où range-t-on les glaces pour qu'elles ne fondent pas ?", "Au congélateur", "Au four", "Dans le placard", "Au micro-ondes"], [1, "Quel est le premier jour de la semaine en France ?", "Le lundi", "Le dimanche", "Le samedi", "Le mardi"], [1, "Combien de pattes a un chien ?", "4", "2", "6", "8"], [1, "Quelle couleur est le ciel par beau temps ?", "Bleu", "Vert", "Rouge", "Violet"], [1, "De quelle couleur est le feu qui oblige à s'arrêter ?", "Rouge", "Vert", "Bleu", "Blanc"], [1, "Que met-on dans une tirelire ?", "De l'argent", "Des bonbons", "Des clés", "Des photos"], [1, "Quel est le meilleur ami d'Astérix ?", "Obélix", "Panoramix", "Abraracourcix", "Assurancetourix"], [1, "Combien de bougies faut-il sur le gâteau d'un enfant de 5 ans ?", "5", "4", "6", "10"], [1, "Comment s'appelle la souris la plus célèbre de Disney ?", "Mickey", "Minnie", "Jerry", "Speedy"], [1, "Quel sport se joue avec un ballon rond et des buts, à 11 contre 11 ?", "Le football", "Le rugby", "Le basket", "Le volley"], [2, "Quelle est la capitale de l'Italie ?", "Rome", "Milan", "Venise", "Naples"], [2, "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?", "11", "10", "9", "12"], [2, "Qui a peint « La Joconde » ?", "Léonard de Vinci", "Michel-Ange", "Pablo Picasso", "Vincent van Gogh"], [2, "Quelle planète est surnommée « la planète rouge » ?", "Mars", "Vénus", "Jupiter", "Saturne"], [2, "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?", "1969", "1959", "1975", "1981"], [2, "Quel est le plus grand océan du monde ?", "L'océan Pacifique", "L'océan Atlantique", "L'océan Indien", "L'océan Arctique"], [2, "Combien de côtés a un hexagone ?", "6", "5", "7", "8"], [2, "Qui a écrit « Les Misérables » ?", "Victor Hugo", "Émile Zola", "Molière", "Honoré de Balzac"], [2, "Quelle est la monnaie du Royaume-Uni ?", "La livre sterling", "L'euro", "Le dollar", "Le franc"], [2, "Quel animal est l'emblème de la France ?", "Le coq", "L'aigle", "Le lion", "L'ours"], [2, "Dans quelle ville se trouve le Colisée ?", "Rome", "Athènes", "Paris", "Madrid"], [2, "Quelle est la formule chimique de l'eau ?", "H₂O", "CO₂", "O₂", "NaCl"], [2, "Combien de secondes y a-t-il dans une heure ?", "3 600", "360", "6 000", "1 000"], [2, "Quel pays a la forme d'une botte ?", "L'Italie", "La Grèce", "Le Portugal", "La Croatie"], [2, "Quel est le plus long fleuve de France ?", "La Loire", "La Seine", "Le Rhône", "La Garonne"], [2, "Combien de joueurs compte une équipe de rugby à XV sur le terrain ?", "15", "13", "11", "7"], [2, "Quelle est la capitale de l'Espagne ?", "Madrid", "Barcelone", "Séville", "Valence"], [2, "Sur quelle surface se joue le tournoi de Roland-Garros ?", "La terre battue", "Le gazon", "Le dur", "La moquette"], [2, "Quel organe pompe le sang dans notre corps ?", "Le cœur", "Le foie", "Les poumons", "Les reins"], [2, "Combien de pattes a un insecte ?", "6", "8", "4", "10"], [2, "Quelle langue parle-t-on au Brésil ?", "Le portugais", "L'espagnol", "Le brésilien", "L'italien"], [2, "Quel est l'hymne national de la France ?", "La Marseillaise", "Le Chant des partisans", "L'Internationale", "La Madelon"], [2, "Combien de cordes a une guitare classique ?", "6", "4", "5", "12"], [2, "Quel est le plus grand animal du monde ?", "La baleine bleue", "L'éléphant d'Afrique", "Le requin-baleine", "La girafe"], [2, "Quelle est la capitale de la Belgique ?", "Bruxelles", "Anvers", "Liège", "Bruges"], [2, "Quel super-héros est surnommé « l'Homme d'acier » ?", "Superman", "Batman", "Iron Man", "Thor"], [2, "Combien d'années dure un siècle ?", "100", "10", "1 000", "50"], [2, "De quoi se nourrit principalement le panda géant ?", "De bambou", "D'eucalyptus", "De riz", "De poisson"], [2, "À quelle température l'eau bout-elle au niveau de la mer ?", "100 °C", "90 °C", "120 °C", "80 °C"], [2, "Quel est le plus haut sommet des Alpes ?", "Le mont Blanc", "Le Cervin", "Le mont Rose", "La Barre des Écrins"], [2, "Qui a écrit « Le Petit Prince » ?", "Antoine de Saint-Exupéry", "Jules Verne", "Victor Hugo", "Marcel Pagnol"], [2, "Combien de cases compte un échiquier ?", "64", "32", "81", "100"], [2, "Dans quel pays se trouvent les pyramides de Gizeh ?", "L'Égypte", "Le Mexique", "Le Soudan", "La Jordanie"], [2, "Quel est le contraire d'un « synonyme » ?", "Un antonyme", "Un homonyme", "Un pseudonyme", "Un acronyme"], [2, "Quel sport pratique Teddy Riner ?", "Le judo", "La lutte", "La boxe", "Le karaté"], [2, "Quelle est la capitale du Portugal ?", "Lisbonne", "Porto", "Coimbra", "Faro"], [2, "Dans quel sport peut-on réaliser un « smash » et un « ace » ?", "Le tennis", "Le golf", "Le football", "La natation"], [2, "Quel est le féminin de « canard » ?", "La cane", "La canarde", "La canette", "La poule"], [2, "Combien de minutes dure un match de football (hors prolongations) ?", "90", "80", "100", "120"], [2, "Quelle ville est la capitale de l'Allemagne ?", "Berlin", "Munich", "Francfort", "Hambourg"], [3, "Quel métal est liquide à température ambiante ?", "Le mercure", "Le plomb", "L'étain", "Le zinc"], [3, "Quelle est la capitale du Canada ?", "Ottawa", "Toronto", "Montréal", "Vancouver"], [3, "Quelle est la capitale de l'Australie ?", "Canberra", "Sydney", "Melbourne", "Perth"], [3, "En quelle année le mur de Berlin est-il tombé ?", "1989", "1991", "1985", "1979"], [3, "Qui a composé « Les Quatre Saisons » ?", "Antonio Vivaldi", "Wolfgang Amadeus Mozart", "Jean-Sébastien Bach", "Ludwig van Beethoven"], [3, "Combien d'os compte le squelette d'un adulte ?", "206", "186", "226", "306"], [3, "Quel est le plus petit pays du monde ?", "Le Vatican", "Monaco", "Saint-Marin", "Le Liechtenstein"], [3, "Quel est le symbole chimique de l'or ?", "Au", "Or", "Ag", "Go"], [3, "Qui a peint « La Nuit étoilée » ?", "Vincent van Gogh", "Claude Monet", "Paul Gauguin", "Edvard Munch"], [3, "Quelle langue compte le plus de locuteurs natifs au monde ?", "Le chinois mandarin", "L'anglais", "L'espagnol", "L'hindi"], [3, "Combien de joueurs une équipe de volley-ball aligne-t-elle sur le terrain ?", "6", "5", "7", "4"], [3, "Quel pays a remporté la Coupe du monde de football 2018 ?", "La France", "La Croatie", "La Belgique", "L'Allemagne"], [3, "Qui a été le premier président de la Ve République ?", "Charles de Gaulle", "Georges Pompidou", "Vincent Auriol", "René Coty"], [3, "Quelle est la plus grande planète du système solaire ?", "Jupiter", "Saturne", "Neptune", "Uranus"], [3, "Quelle romancière a créé le détective Hercule Poirot ?", "Agatha Christie", "Mary Shelley", "Jane Austen", "Virginia Woolf"], [3, "En quelle année a commencé la Révolution française ?", "1789", "1793", "1776", "1815"], [3, "Quel est le plus long fleuve d'Europe ?", "La Volga", "Le Danube", "Le Rhin", "Le Dniepr"], [3, "Quelle est la monnaie du Japon ?", "Le yen", "Le yuan", "Le won", "Le baht"], [3, "Qui a écrit « Roméo et Juliette » ?", "William Shakespeare", "Molière", "Jean Racine", "Pierre Corneille"], [3, "Quelle vitamine notre peau fabrique-t-elle grâce au soleil ?", "La vitamine D", "La vitamine C", "La vitamine A", "La vitamine B12"], [3, "Combien de temps met la lumière du Soleil pour atteindre la Terre, environ ?", "8 minutes", "8 secondes", "8 heures", "1 seconde"], [3, "Quel pays a offert la statue de la Liberté aux États-Unis ?", "La France", "Le Royaume-Uni", "L'Espagne", "Les Pays-Bas"], [3, "Qui a réalisé le film « Titanic » sorti en 1997 ?", "James Cameron", "Steven Spielberg", "Ridley Scott", "Christopher Nolan"], [3, "Quel est l'animal terrestre le plus rapide ?", "Le guépard", "Le lion", "L'antilope", "Le lévrier"], [3, "De quel pays la peintre Frida Kahlo était-elle originaire ?", "Le Mexique", "L'Espagne", "Le Brésil", "Cuba"], [3, "Combien de cœurs possède une pieuvre ?", "3", "1", "2", "8"], [3, "Quel élément chimique a pour symbole Fe ?", "Le fer", "Le fluor", "Le francium", "Le phosphore"], [3, "Quel peintre est célèbre pour sa série des « Nymphéas » ?", "Claude Monet", "Auguste Renoir", "Édouard Manet", "Edgar Degas"], [3, "Dans quelle ville se trouve la Sagrada Família ?", "Barcelone", "Madrid", "Séville", "Valence"], [3, "Qui a découvert la pénicilline ?", "Alexander Fleming", "Louis Pasteur", "Marie Curie", "Robert Koch"], [3, "Combien de touches compte un piano classique ?", "88", "76", "92", "100"], [3, "Quelle ville est surnommée « la Ville rose » ?", "Toulouse", "Lyon", "Marseille", "Nantes"], [3, "Comment s'appelle le sous-marin du capitaine Nemo ?", "Le Nautilus", "Le Titanic", "Le Black Pearl", "L'Enterprise"], [3, "Combien de pays membres compte l'Union européenne en 2026 ?", "27", "25", "28", "30"], [3, "Dans quel sport utilise-t-on un volant ?", "Le badminton", "Le squash", "Le tennis de table", "Le padel"], [3, "Quel est le plus grand désert chaud du monde ?", "Le Sahara", "Le Gobi", "Le Kalahari", "L'Atacama"], [3, "Qui a peint « Guernica » ?", "Pablo Picasso", "Salvador Dalí", "Joan Miró", "Francisco de Goya"], [3, "Quelle ville a accueilli les Jeux olympiques d'été de 2012 ?", "Londres", "Pékin", "Rio de Janeiro", "Athènes"], [3, "Qui a été le premier homme à aller dans l'espace ?", "Youri Gagarine", "Neil Armstrong", "Alexeï Leonov", "John Glenn"], [3, "Combien de cartes compte un jeu de tarot ?", "78", "52", "64", "72"], [3, "En quelle année l'euro est-il arrivé dans nos porte-monnaie ?", "2002", "1999", "2000", "2005"], [4, "Quel est l'os le plus long du corps humain ?", "Le fémur", "Le tibia", "L'humérus", "Le péroné"], [4, "Quel est le symbole chimique du potassium ?", "K", "P", "Po", "Pt"], [4, "En quelle année Napoléon Bonaparte a-t-il été sacré empereur ?", "1804", "1799", "1815", "1810"], [4, "Quelle est la capitale de la Nouvelle-Zélande ?", "Wellington", "Auckland", "Christchurch", "Queenstown"], [4, "Qui a écrit « Germinal » ?", "Émile Zola", "Gustave Flaubert", "Guy de Maupassant", "Honoré de Balzac"], [4, "Quel pays est le plus peuplé du monde depuis 2023 ?", "L'Inde", "La Chine", "Les États-Unis", "L'Indonésie"], [4, "Combien de symphonies Beethoven a-t-il composées ?", "9", "7", "12", "5"], [4, "Quelle est la capitale de la Turquie ?", "Ankara", "Istanbul", "Izmir", "Antalya"], [4, "Quel est le plus haut sommet d'Afrique ?", "Le Kilimandjaro", "Le mont Kenya", "Le Toubkal", "Le Ruwenzori"], [4, "Qui a peint le plafond de la chapelle Sixtine ?", "Michel-Ange", "Raphaël", "Léonard de Vinci", "Sandro Botticelli"], [4, "En quelle année le Titanic a-t-il coulé ?", "1912", "1905", "1918", "1923"], [4, "Quel est le plus grand pays d'Afrique par la superficie ?", "L'Algérie", "La République démocratique du Congo", "Le Soudan", "La Libye"], [4, "Quelle planète tourne le plus lentement sur elle-même ?", "Vénus", "Mercure", "Mars", "Neptune"], [4, "Qui a énoncé la loi de la gravitation universelle en 1687 ?", "Isaac Newton", "Galilée", "Johannes Kepler", "Nicolas Copernic"], [4, "Dans quelle ville se trouve le musée du Prado ?", "Madrid", "Barcelone", "Lisbonne", "Rome"], [4, "Qui a écrit « Cent ans de solitude » ?", "Gabriel García Márquez", "Pablo Neruda", "Jorge Luis Borges", "Mario Vargas Llosa"], [4, "Quelle est la plus grande île du monde ?", "Le Groenland", "Madagascar", "Bornéo", "La Nouvelle-Guinée"], [4, "Combien de Coupes du monde de football masculines la France a-t-elle gagnées ?", "2", "1", "3", "4"], [4, "Quel gaz est le plus abondant dans l'air que nous respirons ?", "L'azote", "L'oxygène", "Le dioxyde de carbone", "L'argon"], [4, "Quelle est la capitale du Maroc ?", "Rabat", "Casablanca", "Marrakech", "Fès"], [4, "Qui a composé l'opéra « La Flûte enchantée » ?", "Wolfgang Amadeus Mozart", "Giuseppe Verdi", "Richard Wagner", "Gioachino Rossini"], [4, "En quelle année a eu lieu la bataille de Marignan ?", "1515", "1415", "1615", "1492"], [4, "Quel est le plus petit os du corps humain ?", "L'étrier", "Le marteau", "L'enclume", "Le coccyx"], [4, "Dans quel pays se trouve le Machu Picchu ?", "Le Pérou", "La Bolivie", "Le Chili", "L'Équateur"], [4, "Quel savant a donné son nom à l'unité de force ?", "Isaac Newton", "James Joule", "James Watt", "Blaise Pascal"], [4, "De quel pays vient la marque automobile Volvo ?", "La Suède", "La Norvège", "Le Danemark", "La Finlande"], [4, "Quelle est la capitale de l'Écosse ?", "Édimbourg", "Glasgow", "Aberdeen", "Inverness"], [4, "Qui a écrit « L'Étranger » ?", "Albert Camus", "Jean-Paul Sartre", "André Gide", "Boris Vian"], [4, "Combien de joueurs une équipe de handball aligne-t-elle sur le terrain, gardien compris ?", "7", "6", "5", "8"], [4, "Quel pays a pour capitale Oslo ?", "La Norvège", "La Suède", "La Finlande", "Le Danemark"], [4, "Quel souverain a régné le plus longtemps sur le Royaume-Uni ?", "Élisabeth II", "La reine Victoria", "George III", "Élisabeth Ire"], [4, "Dans quelle ville Mozart est-il né ?", "Salzbourg", "Vienne", "Munich", "Prague"], [4, "Combien de dents compte un adulte, dents de sagesse comprises ?", "32", "28", "30", "36"], [4, "Quel roi de France était surnommé « le Bien-Aimé » ?", "Louis XV", "Louis XIV", "Louis XVI", "Henri IV"], [4, "Quel est le plus grand lac d'Afrique ?", "Le lac Victoria", "Le lac Tanganyika", "Le lac Malawi", "Le lac Tchad"], [4, "Quelle est l'unité de mesure de la résistance électrique ?", "L'ohm", "Le volt", "L'ampère", "Le watt"], [4, "Quel navigateur a dirigé la première expédition autour du monde, partie en 1519 ?", "Fernand de Magellan", "Vasco de Gama", "Christophe Colomb", "Jacques Cartier"], [4, "Quelle ville est la capitale fédérale de la Suisse ?", "Berne", "Zurich", "Genève", "Lausanne"], [4, "Combien de chromosomes compte une cellule humaine ordinaire ?", "46", "23", "44", "48"], [4, "Qui a écrit « À la recherche du temps perdu » ?", "Marcel Proust", "André Gide", "Gustave Flaubert", "Stendhal"], [4, "Qui a composé « Le Boléro » ?", "Maurice Ravel", "Claude Debussy", "Erik Satie", "Georges Bizet"], [4, "Quel roi de France a été assassiné par Ravaillac ?", "Henri IV", "Henri III", "Louis XIII", "François Ier"], [4, "Quel est le plus grand organe du corps humain ?", "La peau", "Le foie", "Les poumons", "L'intestin grêle"], [4, "Combien de secondes compte une journée ?", "86 400", "36 000", "64 800", "84 600"], [4, "Qui a peint « La Liberté guidant le peuple » ?", "Eugène Delacroix", "Jacques-Louis David", "Gustave Courbet", "Théodore Géricault"], [4, "Quel savant grec se serait écrié « Eurêka ! » dans son bain ?", "Archimède", "Pythagore", "Euclide", "Thalès"], [4, "Qui a peint « Le Cri » ?", "Edvard Munch", "Gustav Klimt", "Egon Schiele", "Wassily Kandinsky"], [4, "Quelle est la capitale de l'Islande ?", "Reykjavik", "Oslo", "Helsinki", "Nuuk"], [5, "Quel est l'élément chimique le plus abondant dans l'univers ?", "L'hydrogène", "L'hélium", "L'oxygène", "Le carbone"], [5, "En quelle année la déclaration d'indépendance des États-Unis a-t-elle été signée ?", "1776", "1783", "1789", "1765"], [5, "Quelle est la capitale du Kazakhstan ?", "Astana", "Almaty", "Bichkek", "Tachkent"], [5, "Quelle est la capitale de la Birmanie ?", "Naypyidaw", "Rangoun", "Mandalay", "Bangkok"], [5, "Combien de temps Neptune met-elle, environ, pour faire le tour du Soleil ?", "165 ans", "84 ans", "29 ans", "248 ans"], [5, "En quelle année l'ONU a-t-elle été fondée ?", "1945", "1919", "1948", "1950"], [5, "Quel est le plus grand satellite naturel de Saturne ?", "Titan", "Europe", "Ganymède", "Encelade"], [5, "Quel est le plus haut volcan du système solaire ?", "Olympus Mons", "Le Mauna Kea", "Le Kilimandjaro", "Maxwell Montes"], [5, "Qui a écrit « Le Rouge et le Noir » ?", "Stendhal", "Honoré de Balzac", "Gustave Flaubert", "Émile Zola"], [5, "En quelle année a été votée la loi de séparation des Églises et de l'État en France ?", "1905", "1789", "1881", "1946"], [5, "Quel pays compte le plus de fuseaux horaires, territoires d'outre-mer compris ?", "La France", "La Russie", "Les États-Unis", "Le Royaume-Uni"], [5, "Qui a peint « Le Radeau de la Méduse » ?", "Théodore Géricault", "Eugène Delacroix", "Jacques-Louis David", "Gustave Courbet"], [5, "En quelle année a eu lieu la bataille d'Hastings ?", "1066", "1166", "966", "1215"], [5, "Quel physicien a découvert le neutron en 1932 ?", "James Chadwick", "Ernest Rutherford", "Niels Bohr", "Enrico Fermi"], [5, "Avec combien de pays la France métropolitaine partage-t-elle une frontière terrestre ?", "8", "6", "7", "9"], [5, "Quel est le plus long fleuve d'Asie ?", "Le Yangzi Jiang", "Le Mékong", "Le Gange", "L'Indus"], [5, "Quel personnage figure sur le billet de 100 dollars américain ?", "Benjamin Franklin", "George Washington", "Abraham Lincoln", "Alexander Hamilton"], [5, "Quel pays a remporté la première Coupe du monde de football, en 1930 ?", "L'Uruguay", "L'Argentine", "Le Brésil", "L'Italie"], [5, "En quelle année les Françaises ont-elles obtenu le droit de vote ?", "1944", "1936", "1946", "1958"], [5, "Quelle hauteur mesure la tour Eiffel, antennes comprises, depuis 2022 ?", "330 mètres", "300 mètres", "312 mètres", "350 mètres"], [5, "Quel philosophe a écrit « Ainsi parlait Zarathoustra » ?", "Friedrich Nietzsche", "Emmanuel Kant", "Friedrich Hegel", "Arthur Schopenhauer"], [5, "Sous quelle dynastie chinoise la Cité interdite a-t-elle été construite ?", "Les Ming", "Les Qing", "Les Han", "Les Tang"], [5, "Quel peuple a fondé la ville de Marseille vers 600 av. J.-C. ?", "Des Grecs de Phocée", "Les Romains", "Les Phéniciens", "Les Gaulois"], [5, "Comment s'appelle la fosse océanique la plus profonde du monde ?", "La fosse des Mariannes", "La fosse des Tonga", "La fosse de Porto Rico", "La fosse du Japon"], [5, "Qui a écrit « Guerre et Paix » ?", "Léon Tolstoï", "Fiodor Dostoïevski", "Anton Tchekhov", "Ivan Tourgueniev"], [5, "Combien de pattes possède un homard, pinces comprises ?", "10", "8", "6", "12"], [5, "Quelle est la capitale du Nigeria ?", "Abuja", "Lagos", "Kano", "Ibadan"], [5, "En quelle année les frères Wright ont-ils réussi leur premier vol motorisé ?", "1903", "1890", "1910", "1897"], [5, "Quel élément chimique a pour symbole W ?", "Le tungstène", "Le vanadium", "Le xénon", "L'osmium"], [5, "Quelle est la langue officielle de l'Iran ?", "Le persan", "L'arabe", "Le turc", "L'ourdou"], [5, "Quel traité a créé la Communauté économique européenne en 1957 ?", "Le traité de Rome", "Le traité de Maastricht", "Le traité de Paris", "Le traité de Lisbonne"], [5, "Quel pays a été le premier à accorder le droit de vote aux femmes, en 1893 ?", "La Nouvelle-Zélande", "La Finlande", "Le Royaume-Uni", "Les États-Unis"], [5, "Combien de joueurs par équipe sont dans l'eau au water-polo ?", "7", "6", "5", "8"], [5, "Quel est le plus haut volcan d'Europe ?", "L'Elbrouz", "L'Etna", "Le Teide", "Le Vésuve"], [5, "Quelle ville était la capitale du Japon avant Tokyo ?", "Kyoto", "Osaka", "Nara", "Kobe"], [5, "Qui est l'auteur présumé de « L'Art de la guerre » ?", "Sun Tzu", "Confucius", "Lao Tseu", "Nicolas Machiavel"], [5, "Quel est le plus grand carnivore terrestre ?", "L'ours blanc", "Le tigre de Sibérie", "Le lion", "Le grizzli"], [5, "En quelle année a eu lieu la bataille d'Austerlitz ?", "1805", "1812", "1799", "1815"], [5, "Quelle est la capitale de la Mongolie ?", "Oulan-Bator", "Astana", "Bichkek", "Achgabat"], [5, "Quel compositeur a écrit l'opéra « Carmen » ?", "Georges Bizet", "Giuseppe Verdi", "Giacomo Puccini", "Jules Massenet"], [5, "Combien de cordes compte une harpe de concert, environ ?", "47", "24", "36", "64"], [5, "Quel est le nom du premier satellite artificiel, lancé en 1957 ?", "Spoutnik 1", "Explorer 1", "Vostok 1", "Apollo 1"], [5, "Quel est le plus petit pays d'Afrique continentale ?", "La Gambie", "Le Rwanda", "Djibouti", "Le Burundi"], [5, "Quel écrivain a reçu le prix Nobel de littérature en 1964 et l'a refusé ?", "Jean-Paul Sartre", "Albert Camus", "André Malraux", "Louis Aragon"]];   // [palier 1-5, question, bonne réponse, faux, faux, faux]
+const KEY = "tablee_millions";
+const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 10v18L24 43 7 33V15z" fill="#fff" opacity=".28"/><path d="M24 11l11 6.5v13L24 37l-11-6.5v-13z" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="15" fill="#4c1d95">€</text></svg>`;
+const AMOUNTS = [200, 300, 500, 800, 1500, 3000, 6000, 12000, 24000, 48000, 72000, 100000, 150000, 300000, 1000000];
+const SAFE = [4, 9], CALL_SECS = 30, L = ["A", "B", "C", "D"];
+
+let S = { screen: "home", players: [], sound: true, people: {}, recent: [], game: null };
+function load() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
+  if (!S.game) { if (S.screen !== "home") S.screen = "home"; return; }
+  const g = S.game; if (S.screen === "ask" && g.phase === "lock") resolve(true);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, best: 0, millions: 0, total: 0, last: 0 }); }
+const euro = n => n.toLocaleString("fr-FR") + " €";
+const tierOf = lvl => Math.floor(lvl / 3) + 1;
+const safeWon = lvl => { let s = 0; for (const k of SAFE) if (lvl > k) s = AMOUNTS[k]; return s; };   // lvl = question en cours (0-14)
+const won = lvl => lvl ? AMOUNTS[lvl - 1] : 0;
+
+// ---------- sons
+let AC = null;
+function ac() { if (!S.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, t0, d, type = "sine", v = .16) {
+  const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const SFX = {
+  pick: () => tone(660, 0, .12, "triangle", .12),
+  lock: ms => { for (let t = 0; t < ms / 1000 - .2; t += .62) { tone(55, t, .22, "sine", .35); tone(55, t + .2, .25, "sine", .25); } tone(220, 0, ms / 1000, "triangle", .04); },
+  right: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .55, "triangle", .18)),
+  wrong: () => { tone(196, 0, .5, "sawtooth", .12); tone(147, .3, .9, "sawtooth", .12); },
+  joker: () => [880, 1175].forEach((f, i) => tone(f, i * .07, .3, "triangle", .14)),
+  tick: () => tone(1200, 0, .05, "square", .05),
+  million: () => [523, 659, 784, 1047, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .13, .7, "triangle", .2)),
+};
+
+// ---------- tirage : une question du bon palier, jamais revue récemment
+function pickQ(tier) {
+  const all = Q.map((q, i) => i).filter(i => Q[i][0] === tier); let p = all.filter(i => !S.recent.includes(i));
+  if (!p.length) { S.recent = S.recent.filter(i => Q[i][0] !== tier); p = all; }
+  const i = p[rnd(p.length)]; S.recent.push(i); if (S.recent.length > Q.length * .8) S.recent.shift();
+  const o = shuffle([Q[i][2], Q[i][3], Q[i][4], Q[i][5]]);
+  return { i, o, good: o.indexOf(Q[i][2]) };
+}
+
+// ---------- partie
+function newGame() { S.game = { pi: 0, res: {}, ended: false }; go("seat"); }
+const cur = () => S.players[S.game.pi];
+function newRun() { const g = S.game; g.lvl = 0; g.jk = { f: 1, a: 1, p: 1 }; g.used = []; newQ(); }
+function newQ() { const g = S.game; g.q = pickQ(tierOf(g.lvl)); g.hidden = []; g.sel = null; g.phase = "ask"; g.aud = [0, 0, 0, 0]; g.audShow = false; go("ask"); }
+let lockT = null;
+function lockIn() {
+  const g = S.game; if (g.phase !== "confirm" || g.sel === null) return;
+  g.phase = "lock"; save(); render();
+  const ms = 1300 + g.lvl * 140; SFX.lock(ms); buzz(40);
+  clearTimeout(lockT); lockT = setTimeout(() => resolve(false), ms);
+}
+function resolve(silent) {
+  const g = S.game; if (g.phase !== "lock") return;
+  const ok = g.sel === g.q.good; g.phase = ok ? "right" : "wrong";
+  if (!silent) { if (ok) { g.lvl === 14 ? SFX.million() : SFX.right(); buzz([30, 50, 30]); } else { SFX.wrong(); buzz([200, 80, 200]); } }
+  if (ok && g.lvl === 14 && !silent) confetti();
+  if (!silent) { save(); render(); }
+}
+function after() {
+  const g = S.game;
+  if (g.phase === "right") { if (g.lvl === 14) return endRun(AMOUNTS[14], "million"); g.lvl++; go("ladder"); return; }
+  if (g.phase === "wrong") return endRun(safeWon(g.lvl), "wrong");
+  if (g.phase === "stopped") return endRun(won(g.lvl), "stop");
+}
+function endRun(gain, how) { const g = S.game; g.res[cur()] = { gain, how, lvl: g.lvl }; go("out"); if (how !== "wrong" && gain >= 48000) confetti(); }
+function nextPlayer() { const g = S.game; g.pi++; if (g.pi >= S.players.length) return finish(); go("seat"); }
+function finish() {
+  const g = S.game, now = Date.now();
+  for (const nm of S.players) { const r = g.res[nm]; if (!r) continue; const p = person(nm); p.games++; p.last = now; p.best = Math.max(p.best, r.gain); p.total += r.gain; if (r.how === "million") p.millions++; }
+  g.ended = true; go("end"); if (S.players.length > 1) confetti();
+}
+
+// ---------- écrans
+const app = document.getElementById("app"), sheet = document.getElementById("sheet");
+function go(s) { S.screen = s; save(); render(); scrollTo(0, 0); }
+const sw = on => `<i class="sw ${on ? "on" : ""}"></i>`;
+const ladder = (lvl, done) => `<div class="ladder">${AMOUNTS.map((a, i) => [a, i]).reverse().map(([a, i]) =>
+  `<div class="rung ${SAFE.includes(i) || i === 14 ? "safe" : ""} ${i === lvl ? "cur" : ""} ${i < lvl || (done && i <= lvl) ? "won" : ""}"><span>${i + 1}</span><b>${euro(a)}</b></div>`).join("")}</div>`;
+function answers() {
+  const g = S.game, ph = g.phase;
+  return `<div class="answers">${g.q.o.map((t, i) => {
+    const hid = g.hidden.includes(i);
+    let c = hid ? "gone" : "";
+    if (i === g.sel && (ph === "confirm" || ph === "lock")) c += " sel" + (ph === "lock" ? " lock" : "");
+    if (ph === "right" && i === g.good) c += " right";
+    if (ph === "wrong") c += i === g.good ? " right" : i === g.sel ? " wrong" : "";
+    if (ph === "stopped" && i === g.good) c += " right soft";
+    const can = !hid && (ph === "ask" || ph === "confirm");
+    return `<button class="ans ${c}" data-a="sel" data-v="${i}" ${can ? "" : "disabled"}><i>${L[i]}</i><span>${hid ? "" : esc(t)}</span></button>`; }).join("")}</div>`;
+}
+function render() {
+  const g = S.game; let h = "";
+  switch (S.screen) {
+    case "home": {
+      const ok = S.players.length >= 1;
+      h = `<a class="backmenu" href="../">‹ Menu</a><div class="brand"><span class="mark">${MARK}</span><div class="logo">Qui veut gagner <i>des millions ?</i></div></div>
+        <div class="sub" style="margin-top:0">Chacun son tour sur le siège : 15 questions jusqu'au million, trois jokers, et les autres jouent le public. Le plus gros gain l'emporte !</div>
+        <div class="teambox"><div class="teamhead"><span>Les candidats</span><small>${S.players.length} / 12</small></div>
+          <div class="chips2">${S.players.map((n, k) => `<button class="pchip" data-a="rm" data-v="${k}">${av(n)}<span>${esc(n)}</span><i>×</i></button>`).join("")}${S.players.length < 12 ? `<button class="pchip add" data-a="add">+ Ajouter</button>` : ""}</div></div>
+        <div class="box"><button class="line toggle" data-a="sound"><span class="name">Sons<small>Suspense, bonnes et mauvaises réponses</small></span>${sw(S.sound)}</button></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Ajoute au moins un candidat"}</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+    case "seat": {
+      const nm = cur();
+      h = `${S.players.length > 1 ? `<div class="label" style="text-align:center">Candidat ${g.pi + 1} sur ${S.players.length}</div>` : ""}<div class="spacer"></div>
+        <div class="reveal">${av(nm, "xl")}<div class="label">Au siège</div><div class="place-name">${esc(nm)}</div>
+          <div class="hint">${S.players.length > 1 ? "Les autres, vous êtes le public : silence, sauf si on vous demande votre avis !" : "Bonne chance !"} Paliers assurés à ${euro(AMOUNTS[SAFE[0]])} et ${euro(AMOUNTS[SAFE[1]])}.</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="start">${esc(nm)} s'installe</button>`;
+      break;
+    }
+    case "ask": {
+      const ph = g.phase, lvl = g.lvl;
+      h = `<div class="qtop"><span class="pillq">Question ${lvl + 1}</span><b class="pillamt">${euro(AMOUNTS[lvl])}</b></div>
+        <div class="jokers">${[["f", "50:50", "Moitié"], ["a", "📞", "Appel"], ["p", "👥", "Public"]].map(([k, ic, lb]) =>
+          `<button class="jk ${g.jk[k] ? "" : "used"}" data-a="joker" data-v="${k}" ${g.jk[k] && (ph === "ask" || ph === "confirm") ? "" : "disabled"} aria-label="${lb}"><b>${ic}</b><small>${lb}</small></button>`).join("")}</div>
+        <div class="qbox"><b>${esc(Q[g.q.i][1])}</b></div>
+        ${answers()}
+        ${ph === "confirm" ? `<div class="final"><div class="say">C'est votre dernier mot ?</div><div class="two"><button class="btn alt" data-a="unsel">Non</button><button class="btn" data-a="lock">Oui, dernier mot !</button></div></div>`
+        : ph === "lock" ? `<div class="say pulse">…</div>`
+        : ph === "right" ? `<div class="verdict good">${lvl === 14 ? "UN MILLION D'EUROS !" : `Bonne réponse ! ${euro(AMOUNTS[lvl])}`}</div><button class="btn" data-a="after">${lvl === 14 ? "Incroyable !" : "Continuer"}</button>`
+        : ph === "wrong" ? `<div class="verdict bad">Mauvaise réponse… ${esc(cur())} repart avec ${euro(safeWon(lvl))}</div><button class="btn" data-a="after">Continuer</button>`
+        : ph === "stopped" ? `<div class="verdict">${esc(cur())} s'arrête avec ${euro(won(lvl))}. La bonne réponse est en vert.</div><button class="btn" data-a="after">Continuer</button>`
+        : `<div class="hint" style="text-align:center">Touche une réponse.</div>`}
+        <div class="spacer"></div>
+        ${ph === "ask" || ph === "confirm" ? `<div class="links"><button class="link" data-a="stop">${lvl ? `Je m'arrête avec ${euro(won(lvl))}` : "Abandonner"}</button><button class="link" data-a="showLadder">La pyramide</button></div>` : ""}`;
+      break;
+    }
+    case "ladder": {
+      h = `<div class="endhead main"><div class="label">${esc(cur())} a gagné</div><h2>${euro(won(g.lvl))}</h2>
+          ${SAFE.includes(g.lvl - 1) ? `<div class="label">Palier assuré : cette somme est à toi quoi qu'il arrive !</div>` : `<div class="label">Prochaine question : ${euro(AMOUNTS[g.lvl])}</div>`}</div>
+        ${ladder(g.lvl, false)}
+        <div class="spacer"></div>
+        <button class="btn" data-a="nextQ">Question ${g.lvl + 1} pour ${euro(AMOUNTS[g.lvl])}</button>`;
+      break;
+    }
+    case "out": {
+      const r = g.res[cur()], last = g.pi + 1 >= S.players.length;
+      h = `<div class="endhead ${r.how === "wrong" && !r.gain ? "lose" : "main"}"><div class="label">${r.how === "million" ? "Le million !" : r.how === "stop" ? "Sage décision" : "C'est fini"}</div>
+          <h2>${esc(cur())} repart avec ${euro(r.gain)}</h2>
+          <div class="label">${r.how === "million" ? "15 bonnes réponses sur 15 !" : `${plural(r.lvl, "bonne réponse")} sur 15`}</div></div>
+        ${ladder(r.how === "million" ? 14 : r.lvl - 1, true)}
+        <div class="spacer"></div>
+        <button class="btn" data-a="nextP">${last ? (S.players.length > 1 ? "Le classement" : "Terminer") : `Au siège : ${esc(S.players[g.pi + 1])}`}</button>`;
+      break;
+    }
+    case "end": {
+      const list = S.players.filter(n => g.res[n]).sort((a, b) => g.res[b].gain - g.res[a].gain || g.res[b].lvl - g.res[a].lvl);
+      const top = list[0];
+      h = `<div class="endhead main"><div class="label">Fin de la partie</div><h2>${S.players.length > 1 ? `${esc(top)} gagne avec ${euro(g.res[top].gain)} !` : `${euro(g.res[top].gain)}`}</h2></div>
+        <div class="box">${list.map((n, k) => `<div class="res"><span class="rank ${k === 0 ? "top" : ""}">${k + 1}</span>${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${g.res[n].how === "million" ? "Le million !" : g.res[n].how === "stop" ? `S'est arrêté à la question ${g.res[n].lvl + 1}` : `Tombé à la question ${g.res[n].lvl + 1}`}</small></span><span class="tot">${euro(g.res[n].gain)}</span></div>`).join("")}</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play">Rejouer</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="home">Accueil</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+  }
+  app.innerHTML = h;
+}
+
+// ---------- jokers
+let callT = null;
+function joker(k) {
+  const g = S.game; if (!g.jk[k] || !(g.phase === "ask" || g.phase === "confirm")) return;
+  g.jk[k] = 0; SFX.joker(); buzz(30);
+  if (k === "f") { g.hidden = shuffle([0, 1, 2, 3].filter(i => i !== g.q.good)).slice(0, 2); if (g.hidden.includes(g.sel)) { g.sel = null; g.phase = "ask"; } save(); render(); return; }
+  save(); render(); openSheet(k === "a" ? "call" : "aud");
+}
+function callTick() {
+  const g = S.game, el = document.getElementById("ct"); if (!el || !g.callEnd) { clearInterval(callT); return; }
+  const s = Math.max(0, Math.ceil((g.callEnd - Date.now()) / 1000)); el.textContent = s;
+  el.classList.toggle("low", s <= 5); if (s <= 5 && s > 0 && el.dataset.s != s) SFX.tick(); el.dataset.s = s;
+  if (s <= 0) { clearInterval(callT); el.textContent = "Fini !"; buzz([200, 80, 200]); document.getElementById("cbtn").textContent = "Retour à la question"; }
+}
+function audHTML() {
+  const g = S.game, tot = g.aud.reduce((a, b) => a + b, 0);
+  if (g.audShow) return `<div class="bars">${g.aud.map((n, i) => `<div class="bar ${g.hidden.includes(i) ? "gone" : ""}"><b>${pct(n, tot)}%</b><i style="--p:${pct(n, tot)}%"></i><span>${L[i]}</span></div>`).join("")}</div>`;
+  return `<div class="hint" style="text-align:center">Le public lève la main pour chaque réponse : touche une lettre pour chaque main levée.</div>
+    <div class="audbtns">${g.aud.map((n, i) => `<button class="ab" data-a="audAdd" data-v="${i}" ${g.hidden.includes(i) ? "disabled" : ""}><i>${L[i]}</i><b>${n}</b></button>`).join("")}</div>`;
+}
+function openSheet(kind) {
+  clearInterval(callT);
+  if (!kind) { sheet.innerHTML = ""; return; }
+  const g = S.game; let inner;
+  if (kind === "rules") inner = `<h2>Les règles</h2><div class="rules">
+    <p>Chacun son tour, un candidat s'installe sur le siège. Il doit répondre à <b>15 questions</b> de plus en plus dures pour gagner <b>${euro(AMOUNTS[14])}</b>. Les autres sont le public.</p>
+    <p>Après avoir touché une réponse, il faut confirmer : <b>« C'est votre dernier mot ? »</b></p>
+    <p>Une erreur et on repart avec le dernier <b>palier assuré</b> : ${euro(AMOUNTS[SAFE[0]])} après la question 5, ${euro(AMOUNTS[SAFE[1]])} après la question 10. Sinon, rien.</p>
+    <p>On peut <b>s'arrêter</b> à tout moment, même après avoir lu la question, et garder ce qu'on a gagné.</p>
+    <p>Trois <b>jokers</b>, une fois chacun : le <b>50:50</b> enlève deux mauvaises réponses, l'<b>appel à un ami</b> donne ${CALL_SECS} secondes pour demander à quelqu'un, l'<b>avis du public</b> fait lever la main aux autres joueurs.</p>
+    <p>À la fin, le plus gros gain l'emporte.</p></div><button class="btn" data-a="close">Compris</button>`;
+  else if (kind === "board") { const list = Object.entries(S.people).filter(([, p]) => p.games).sort((a, b) => b[1].best - a[1].best || b[1].total - a[1].total);
+    inner = `<h2>Records</h2><div class="box">${list.map(([n, p]) => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(p.games, "partie")}${p.millions ? ` · ${p.millions} million${p.millions > 1 ? "s" : ""} !` : ""} · ${euro(p.total)} au total</small></span><span class="tot">${euro(p.best)}</span></div>`).join("") || `<div class="empty">Pas encore de partie.</div>`}</div>
+    <button class="btn" data-a="close">OK</button>`; }
+  else if (kind === "ladder") inner = `<h2>La pyramide</h2>${ladder(g.lvl, false)}<button class="btn" data-a="close">Retour</button>`;
+  else if (kind === "call") { const others = S.players.filter(n => n !== cur());
+    inner = `<h2>Appel à un ami</h2>${g.callEnd ? `<div class="callwho">${g.callWho ? `${av(g.callWho)}<b>${esc(g.callWho)}</b>` : "<b>Allô ?</b>"}</div><div class="callt" id="ct">${CALL_SECS}</div><button class="btn" id="cbtn" data-a="hang">Raccrocher</button>`
+      : `<div class="hint">${others.length ? `Qui ${esc(cur())} appelle-t-il ? Lis-lui la question et les 4 réponses : il a ${CALL_SECS} secondes en tout.` : `Appelle quelqu'un pour de vrai : ${CALL_SECS} secondes en tout !`}</div>
+        ${others.length ? `<div class="chips2 pick">${others.map(n => `<button class="pchip" data-a="callWho" data-v="${esc(n)}">${av(n)}<span>${esc(n)}</span></button>`).join("")}</div>` : `<button class="btn" data-a="callWho" data-v="">Lancer le chrono</button>`}`}`; }
+  else if (kind === "aud") inner = `<h2>L'avis du public</h2><div id="aud">${audHTML()}</div>
+    ${g.audShow ? `<button class="btn" data-a="close">Retour à la question</button>` : `<button class="btn" data-a="audShow">Voir le résultat</button><div class="links"><button class="link" data-a="audReset">Recompter</button></div>`}`;
+  sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true">${inner}</div></div>`;
+  if (kind === "call" && g.callEnd) { callTick(); callT = setInterval(callTick, 200); }
+  if (kind === "aud" && g.audShow) requestAnimationFrame(() => sheet.querySelectorAll(".bar i").forEach(e => e.classList.add("go")));
+}
+let addQ = "";
+function openAdd() {
+  sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true"><h2>Ajouter des candidats</h2>
+    <input id="aq" type="text" maxlength="16" placeholder="Cherche ou écris un prénom" value="${esc(addQ)}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <div class="list" id="al">${nameList(addQ, S.players, S.people, "addName")}</div><button class="btn" data-a="close">OK</button></div></div>`;
+  const aq = document.getElementById("aq");
+  aq.oninput = () => { addQ = aq.value; document.getElementById("al").innerHTML = nameList(addQ, S.players, S.people, "addName"); };
+  aq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (aq.value.trim()) addName(exactName(aq.value.trim(), S.people)); } };
+}
+function addName(n) { if (S.players.length >= 12 || S.players.includes(n)) return; S.players.push(n); person(n).last = Date.now(); addQ = ""; save(); render(); openAdd(); const aq = document.getElementById("aq"); if (aq) aq.focus(); }
+
+const A = {
+  add: () => { addQ = ""; openAdd(); }, addName: v => addName(v),
+  rm: v => { S.players.splice(+v, 1); save(); render(); },
+  sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.pick(); },
+  play: () => { if (!S.players.length) return; wake(); ac(); newGame(); },
+  start: () => { buzz(20); newRun(); },
+  sel: v => { const g = S.game; if (!(g.phase === "ask" || g.phase === "confirm") || g.hidden.includes(+v)) return; g.sel = +v; g.phase = "confirm"; SFX.pick(); buzz(15); save(); render(); },
+  unsel: () => { const g = S.game; if (g.phase !== "confirm") return; g.sel = null; g.phase = "ask"; save(); render(); },
+  lock: () => lockIn(),
+  after: () => after(),
+  stop: () => { const g = S.game; if (!(g.phase === "ask" || g.phase === "confirm")) return; g.sel = null; g.phase = "stopped"; buzz(30); save(); render(); },
+  nextQ: () => newQ(),
+  nextP: () => nextPlayer(),
+  showLadder: () => openSheet("ladder"),
+  joker: v => joker(v),
+  callWho: v => { const g = S.game; g.callWho = v || null; g.callEnd = Date.now() + CALL_SECS * 1000; buzz(20); openSheet("call"); },
+  hang: () => { S.game.callEnd = 0; openSheet(null); },
+  audAdd: v => { S.game.aud[+v]++; SFX.pick(); buzz(8); document.getElementById("aud").innerHTML = audHTML(); },
+  audReset: () => { S.game.aud = [0, 0, 0, 0]; document.getElementById("aud").innerHTML = audHTML(); },
+  audShow: () => { S.game.audShow = true; SFX.joker(); save(); openSheet("aud"); },
+  home: () => { if (S.game && S.game.ended) S.game = null; go("home"); },
+  board: () => openSheet("board"),
+  rules: () => openSheet("rules"),
+  close: () => { if (S.game) S.game.callEnd = 0; openSheet(null); },
+  bg: (v, e) => { if (e.target.classList.contains("sheet")) A.close(); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+load(); render();
+
+
+
+</script>
+<script>
+// une seule appli : un seul service worker à la racine
+if ("serviceWorker" in navigator) addEventListener("load", async () => {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope !== new URL("../", location).href) r.unregister(); } catch (e) {}
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+});
+</script>
+<!-- xq: bouton quitter commun -->
+<button id="xq" type="button" aria-label="Quitter la partie" hidden>✕</button>
+<style>
+#xq { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); color: var(--ink, #111); font: 600 1rem Fredoka, system-ui, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+#xq.sure { background: #ef4444; color: #fff; font-size: .9rem; }
+#xq[hidden] { display: none; }
+</style>
+<script>
+(() => {
+  const b = document.getElementById("xq"), app = document.getElementById("app");
+  const SKIP = ["home", "board", "stats", "rules", "playing", "count"];
+  let t;
+  const reset = () => { b.classList.remove("sure"); b.textContent = "✕"; };
+  function upd() {
+    const sc = typeof S !== "undefined" ? S.screen : "home";
+    const has = app.querySelector('[data-a="quit"], [data-a="home"], a[href="../"]');
+    b.hidden = SKIP.includes(sc) || !!has;
+    if (b.hidden) reset();
+  }
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Quitter la partie ?"; clearTimeout(t); t = setTimeout(reset, 3000); return; }
+    try { S.game = null; S.screen = "home"; save(); } catch (e) {}
+    location.reload();
+  });
+  new MutationObserver(upd).observe(app, { childList: true, subtree: true });
+  upd();
+})();
+</script>
+<script id="polish-js">
+(() => {
+  const app = document.getElementById("app"); if (!app) return;
+  const key = () => { try { const g = S.game; return S.screen + "|" + (g ? (g.turn ?? g.round ?? "") + "/" + (g.deal ?? g.gi ?? "") : ""); } catch (e) { return null; } };
+  const deco = () => { const b = app.querySelector(".brand"); if (!b || b.querySelector(".wm")) return; const s = b.querySelector(".mark svg"); if (!s) return;
+    for (const c of ["wm", "wm wl"]) { const x = s.cloneNode(true); x.setAttribute("class", c); x.setAttribute("aria-hidden", "true"); b.prepend(x); } };
+  let last = key(); deco();
+  new MutationObserver(() => { deco(); const k = key(); if (k === null || k === last) return; last = k;
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }).observe(app, { childList: true });
+  app.addEventListener("animationend", e => { if (e.target === app) app.classList.remove("enter"); });
+})();
+addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
+addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+</script>
+</body>
+</html>
