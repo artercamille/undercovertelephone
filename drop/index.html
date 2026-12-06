@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10b981">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tablée">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Money Drop</title>
+<style>
+
+/* Même mise en page que L'Intrus : un écran = un titre, une consigne, un bouton ; ici en vert. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --ink: #111114;
+  --muted: #6e6e76;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --civil: #16a34a;
+  --under: #e11d48;
+  --white: #71717a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px;
+  padding-block: 26px 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.logo { text-align: center; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.logo i { font-style: normal; color: var(--accent); }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); margin-top: -10px; text-wrap: balance; }
+.label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pop { animation: pop .3s ease-out backwards; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.btn { width: 100%; min-height: 60px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; font-weight: 600; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn.alt, .btn.soft { background: var(--surface); color: var(--ink); }
+.btn:disabled { opacity: .35; }
+.link { color: var(--muted); font-weight: 500; font-size: .95rem; padding: 10px; }
+.links { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+
+.box { background: var(--surface); border-radius: 18px; padding: 2px 16px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 62px; }
+.line + .line { border-top: 1px solid var(--surface-2); }
+.line .name { flex: 1; font-weight: 600; }
+.line .name small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); font-size: 1.3rem; font-weight: 600; }
+.step button:active { transform: scale(.9); }
+.step span { min-width: 54px; text-align: center; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.big { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.big .step { gap: 20px; }
+.big .step button { width: 56px; height: 56px; font-size: 1.7rem; background: var(--surface); }
+.big .step span.count { font-size: 4.2rem; font-weight: 700; min-width: 90px; line-height: 1; }
+.chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.chip { font-size: .88rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--surface); }
+.chip.civil { color: var(--civil); } .chip.undercover { color: var(--under); } .chip.white { color: var(--white); }
+
+/* cartes */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  animation: pop .3s ease-out backwards; transition: transform .1s; }
+.card .q { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.card .num { font-size: .8rem; font-weight: 600; opacity: .8; }
+.card:active { transform: scale(.95); }
+.card.taken { background: var(--surface); color: var(--muted); pointer-events: none; font-weight: 600; font-size: .95rem; text-align: center; overflow-wrap: anywhere; gap: 8px; }
+
+/* qui es-tu */
+input[type=text] { width: 100%; min-height: 58px; border-radius: 16px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 1.2rem; font-weight: 600; padding: 0 18px; }
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+input::placeholder { color: var(--muted); font-weight: 500; }
+.list { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.list:empty { display: none; }
+.who { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 14px; text-align: left; }
+.who + .who { border-top: 1px solid var(--surface-2); }
+.who:active { background: var(--surface-2); }
+.who .t { flex: 1; min-width: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.who .t small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.who .go { color: var(--muted); font-size: 1.3rem; }
+.who.new { background: var(--accent); color: var(--accent-ink); }
+.who.new .t small, .who.new .go { color: var(--accent-ink); opacity: .85; }
+.who.sel { background: var(--ink); color: var(--bg); }
+.who.sel .t small, .who.sel .n { color: var(--bg); opacity: .7; }
+.who .n { width: 20px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.av { --c: var(--accent); width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.av.dead { filter: grayscale(1); opacity: .5; }
+.av.xl { width: 84px; height: 84px; font-size: 2.2rem; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-size: .95rem; text-wrap: balance; }
+
+/* révélations */
+.reveal { background: var(--surface); border-radius: 24px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  animation: pop .3s ease-out backwards; }
+.word { font-size: 2.9rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.role { font-size: 2.9rem; font-weight: 700; line-height: 1; }
+.role.civil { color: var(--civil); } .role.undercover { color: var(--under); } .role.white { color: var(--white); }
+.hint { color: var(--muted); font-size: .98rem; text-wrap: balance; }
+.reveal input[type=text] { text-align: center; }
+
+/* fin + stats */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair > div { background: var(--surface); border-radius: 18px; padding: 14px 10px; text-align: center; }
+.pair b { display: block; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; margin-top: 2px; }
+.res { display: flex; align-items: center; gap: 10px; min-height: 60px; font-variant-numeric: tabular-nums; }
+.res + .res { border-top: 1px solid var(--surface-2); }
+.res .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.res .t small { display: block; font-size: .8rem; font-weight: 600; }
+.res.dead .t > span { color: var(--muted); }
+.res .g { font-weight: 700; color: var(--civil); min-width: 34px; text-align: right; }
+.res .win { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.r.civil { color: var(--civil); } .r.undercover { color: var(--under); } .r.white { color: var(--white); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+.tile b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.bars { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.bar { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+.bar .tr { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; border-radius: 99px; }
+.bar em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.rank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank.top { color: var(--accent); }
+.statcard { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+@keyframes fade { from { opacity: 0 } }
+.sheet > div { width: min(100%, 440px); background: var(--bg); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto;
+  animation: up .25s ease-out;
+  padding: 24px max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+@keyframes up { from { transform: translateY(40px) } }
+.rules p { margin: 0 0 10px; }
+.rules b { font-weight: 700; }
+/* ---- couche "juste milieu" : relief, dégradés, motif sur les cartes */
+:root { --accent-2: #ff2e63; --glow: rgba(255, 90, 31, .35); --shadow: 0 1px 2px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.08); --panel: #ffffff; --bg-2: #fff1ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; } }
+:root[data-theme="dark"] { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--bg-2), var(--bg) 60%) fixed, var(--bg); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mark { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; transform: rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 26px var(--glow); }
+.mark svg { width: 46px; height: 46px; }
+.logo { font-size: 2.7rem; }
+.logo i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px var(--glow); }
+.btn.alt, .btn.soft { background: var(--panel); box-shadow: var(--shadow); }
+.btn:disabled { box-shadow: none; }
+.box, .list, .pair > div, .tile { background: var(--panel); box-shadow: var(--shadow); }
+.who + .who, .line + .line, .res + .res { border-top-color: var(--surface); }
+.step button { background: var(--surface); }
+.big .step button { background: var(--panel); box-shadow: var(--shadow); }
+.big .step span.count { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { background: var(--panel); box-shadow: var(--shadow); }
+.card { position: relative; overflow: hidden; border-radius: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px var(--glow); }
+.card::before { content: ""; position: absolute; inset: 6px; border-radius: 13px; border: 2px solid rgba(255,255,255,.35); pointer-events: none; }
+.card .q { width: 54%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2rem; }
+.card:nth-child(3n+1) { transform: rotate(-2deg); } .card:nth-child(3n) { transform: rotate(2deg); }
+.card:active { transform: scale(.94); }
+.card.taken { background: var(--panel); box-shadow: var(--shadow); transform: none; }
+.card.taken::before { border-color: var(--surface); }
+.av { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #ff2e63)); box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.who.new { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.who.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.who.sel .t small, .who.sel .n { color: #fff; }
+.reveal { background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-top: 0; animation: flipIn .5s cubic-bezier(.2,1.2,.4,1) backwards; }
+@keyframes flipIn { from { transform: perspective(900px) rotateY(70deg); opacity: 0 } }
+.reveal::before { content: ""; display: block; align-self: stretch; height: 92px; margin: 0 -20px 4px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.reveal .av.xl { margin-top: -66px; box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.civil { --band1: #22c55e; --band2: #0d9488; }
+.reveal.undercover { --band1: #f43f5e; --band2: #be123c; }
+.reveal.white { --band1: #a1a1aa; --band2: #52525b; }
+.reveal.wordcard .word { background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 60%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+.res .win { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile b { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.endhead { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: 24px; color: #fff; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2)));
+  box-shadow: var(--shadow); animation: pop .4s ease-out backwards; }
+.endhead.civils { --band1: #22c55e; --band2: #0d9488; } .endhead.imposteurs { --band1: #f43f5e; --band2: #be123c; } .endhead.white { --band1: #71717a; --band2: #3f3f46; }
+.endhead h2 { color: #fff; }
+.endhead .label { color: rgba(255,255,255,.85); }
+.sheet > div { background: var(--bg); }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Money Drop */
+:root { --accent: #22c55e; --accent-2: #15803d; --glow: rgba(34, 197, 94, .3); --bg-2: #0b2a1f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #22c55e; --accent-2: #15803d; --glow: rgba(34, 197, 94, .3); --bg-2: #0b2a1f; } }
+:root[data-theme="dark"] { --accent: #22c55e; --accent-2: #15803d; --glow: rgba(34, 197, 94, .3); --bg-2: #0b2a1f; }
+
+.reveal.place { --band1: var(--accent); --band2: var(--accent-2); }
+.endhead.agents { --band1: var(--accent); --band2: var(--accent-2); }
+.place-name { font-size: 2.4rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.roundnum { margin-top: -62px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.teambox { background: var(--panel); box-shadow: var(--shadow); border-radius: 20px; overflow: hidden; }
+.teamhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 1.1rem;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--band1), var(--band2)); }
+.teamhead small { font-weight: 500; opacity: .9; font-size: .85rem; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.pchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .98rem; }
+.pchip .av { width: 30px; height: 30px; font-size: .85rem; }
+.pchip i { font-style: normal; color: var(--muted); font-size: 1.2rem; margin-left: 2px; }
+.pchip.add { padding: 0 16px; min-height: 38px; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--surface-2); }
+.tdot { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.turnhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbig { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tbig.low { color: var(--under); animation: pulse .5s infinite alternate; }
+@keyframes pulse { to { transform: scale(1.12) } }
+.tbar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: -8px; }
+.tbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--band1), var(--band2)); transition: width .1s linear; }
+.bigcard { min-height: 280px; border-radius: 28px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: #fff;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 12px, transparent 12px 24px), linear-gradient(150deg, var(--band1), var(--band2));
+  box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+.bigcard .label { color: rgba(255,255,255,.85); }
+.btn.found { min-height: 76px; font-size: 1.5rem; background: linear-gradient(135deg, #22c55e, #059669); box-shadow: 0 10px 24px rgba(34,197,94,.35); }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--surface); border-radius: 14px; padding: 4px; }
+.seg button { min-height: 42px; border-radius: 11px; font-weight: 600; color: var(--muted); padding: 0 6px; font-size: .86rem; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+
+.roundnum { margin-top: -62px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.place { --band1: var(--accent); --band2: var(--accent-2); }
+.turnhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbig { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tbig.low { color: var(--under); animation: pulse .5s infinite alternate; }
+.tbar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: -8px; }
+.tbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
+@keyframes pulse { to { transform: scale(1.12) } }
+.verdict { text-align: center; font-weight: 700; font-size: 1.15rem; padding: 12px; border-radius: 16px; animation: pop .35s ease-out; }
+.verdict.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; }
+.verdict.bad { background: color-mix(in srgb, #ef4444 16%, var(--panel)); color: var(--under); }
+.btn.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,.3); }
+.btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.rot { display: none; position: fixed; inset: 0; z-index: 90; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center;
+  background: radial-gradient(120% 70% at 50% 0%, var(--bg-2), var(--bg) 70%); }
+.rot svg { width: 96px; height: 96px; animation: rotph 2.4s ease-in-out infinite; color: var(--accent); }
+@keyframes rotph { 0%, 18% { rotate: 0deg; } 45%, 70% { rotate: -90deg; } 100% { rotate: 0deg; } }
+.rot b { font-size: 1.5rem; } .rot small { color: var(--muted); max-width: 30ch; line-height: 1.35; }
+.rot .btn { width: auto; padding: 0 22px; min-height: 46px; font-size: .95rem; }
+@media (orientation: portrait) { body.stage:not(.portrait-ok) .rot { display: flex; } }
+.stagegrid { display: grid; gap: 12px; flex: 1; min-height: 0; }
+@media (orientation: landscape) {
+  body.stage .app { max-width: none; width: 100%; height: 100dvh; min-height: 0; overflow: hidden; gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  body.stage .app { padding-left: max(58px, calc(env(safe-area-inset-left) + 48px)); }
+  body.stage #xq { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); height: 38px; min-width: 38px; padding: 0 10px; }
+  body:not(.stage) .app { max-width: 560px; }
+}
+
+html:root:root:root { --bg: #020806; --bg-2: #0b2a1f; --surface: rgba(255,255,255,.07); --surface-2: rgba(255,255,255,.12); --panel: color-mix(in srgb, #0b2a1f 70%, #000);
+  --ink: #f6f7fb; --muted: #a9b1cc; --line: rgba(134, 239, 172, .16); --accent: #22c55e; --accent-2: #15803d; --glow: rgba(34, 197, 94, .35); --shadow: 0 14px 34px -14px rgba(0,0,0,.7); --under: #fb4d6d; color-scheme: dark; }
+html body { background: radial-gradient(110% 70% at 50% -10%, #0b2a1f, #020806 70%) fixed, #020806; color: var(--ink); }
+html body::before { opacity: .9; }
+html body :is(.box, .teambox, .reveal, .tile, .list) { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -20px rgba(0,0,0,.8); }
+html body .sheet > div { background: linear-gradient(180deg, color-mix(in srgb, #0b2a1f 85%, #fff 4%), #020806); }
+html body input[type=text] { background: rgba(0,0,0,.3); color: var(--ink); border-color: var(--line); }
+html body .btn.alt, html body .btn.soft { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); }
+html body .pchip { background: rgba(255,255,255,.07); }
+html body .step button { background: rgba(255,255,255,.07); color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+html body .line { border-top-color: rgba(255,255,255,.07); }
+html body .backmenu, html body .link { color: #c9cfe6; }
+
+html body .brand .logo i { color: #bbf7d0; }
+.tog { width: 50px; height: 30px; border-radius: 99px; background: rgba(255,255,255,.12); position: relative; transition: background .2s; flex: none; }
+.tog i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.tog.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); } .tog.on i { transform: translateX(20px); }
+.df { grid-template-rows: auto auto 1fr auto; gap: clamp(4px, 1.4vh, 10px); }
+.dtop { display: flex; align-items: center; gap: 10px; }
+.tchip { padding: 4px 12px; border-radius: 99px; color: #fff; font-weight: 700; font-size: .85rem; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.dq { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.drest { margin-left: auto; font-size: .9rem; color: var(--muted); } .drest b { color: #fde68a; font-size: 1.05rem; } .drest.ok b { color: #86efac; }
+.dclock { min-width: 52px; text-align: center; font-size: clamp(1.4rem, 7vh, 2.2rem); line-height: 1; font-variant-numeric: tabular-nums; color: #bbf7d0; text-shadow: 0 0 14px rgba(34, 197, 94, .6); }
+.dclock.low { color: #fb7185; text-shadow: 0 0 14px rgba(244, 63, 94, .6); animation: pulse .5s infinite alternate; }
+.dqcard { display: flex; align-items: center; gap: 10px; padding: clamp(6px, 1.8vh, 12px) 14px; border-radius: 16px; background: linear-gradient(180deg, #11402d, #0a2619); box-shadow: inset 0 0 0 1px rgba(134, 239, 172, .35), 0 0 30px -10px rgba(34, 197, 94, .6); }
+.dqcard .theme { flex: none; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 3px 9px; border-radius: 99px; background: #bbf7d0; color: #052e16; }
+.dqcard b { font-size: clamp(.95rem, 4.6vh, 1.3rem); line-height: 1.2; text-wrap: balance; }
+.traps { display: grid; gap: 10px; min-height: 0; }
+.traps.n4 { grid-template-columns: repeat(4, 1fr); } .traps.n3 { grid-template-columns: repeat(3, 1fr); } .traps.n2 { grid-template-columns: repeat(2, 1fr); }
+@media (orientation: portrait) { .traps.n4 { grid-template-columns: repeat(2, 1fr); } }
+.trap { display: flex; flex-direction: column; gap: 6px; min-height: 0; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(134, 239, 172, .16); transition: border-color .3s, box-shadow .3s; }
+.trap.has { border-color: rgba(134, 239, 172, .55); }
+.trap.good { border-color: #86efac; box-shadow: 0 0 30px rgba(34, 197, 94, .55); }
+.tl { display: flex; gap: 6px; align-items: flex-start; font-weight: 600; font-size: clamp(.78rem, 3.6vh, 1rem); line-height: 1.15; min-height: 2.3em; }
+.tl i { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 700; background: #bbf7d0; color: #052e16; }
+.hole { position: relative; flex: 1; min-height: 64px; border-radius: 12px; overflow: hidden; perspective: 500px; background: #000; box-shadow: inset 0 6px 16px rgba(0,0,0,.9); }
+.door { position: absolute; inset: 0; transform-origin: 50% 100%; background: repeating-linear-gradient(90deg, #1f3b2c 0 8px, #173023 8px 16px); box-shadow: inset 0 0 0 2px #22c55e, inset 0 0 20px rgba(34, 197, 94, .4); transition: transform .7s cubic-bezier(.6, 0, .9, .5); }
+.trap.good .door { box-shadow: inset 0 0 0 3px #86efac, inset 0 0 30px rgba(134, 239, 172, .7); background: repeating-linear-gradient(90deg, #22543d 0 8px, #1b4632 8px 16px); }
+.trap.open .door { transform: rotateX(-92deg); }
+.cash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: transform .9s .2s cubic-bezier(.5, 0, .9, .4), opacity .9s .2s; }
+.trap.open .cash { transform: translateY(140%) scale(.7); opacity: 0; }
+.cash b { font-size: clamp(.9rem, 4.6vh, 1.25rem); font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+.trap:not(.has) .cash b { opacity: .35; }
+.notes { display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 2px; max-width: 90%; }
+.notes i { width: 22px; height: 9px; border-radius: 2px; background: linear-gradient(180deg, #d9f99d, #65a30d); box-shadow: 0 1px 0 #365314; animation: pop .25s calc(var(--i) * .02s) backwards; }
+.tb { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 5px; }
+.tb button { min-height: clamp(30px, 10vh, 42px); border-radius: 10px; font-weight: 700; font-size: 1.1rem; background: rgba(255,255,255,.08); color: #fff; }
+.tb button.all { font-size: .82rem; background: rgba(34, 197, 94, .25); color: #bbf7d0; }
+.tb button:active { transform: scale(.93); background: rgba(34, 197, 94, .45); }
+.dfoot { display: flex; align-items: center; gap: 10px; }
+.dmsg { flex: 1; font-size: .88rem; color: var(--muted); } .dmsg b { color: #bbf7d0; }
+.dfoot .btn { width: auto; min-height: 44px; padding: 0 22px; }
+.tdot { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--band1), var(--band2)); flex: none; }
+.res .tot { min-width: 90px; }
+
+</style>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { overscroll-behavior: none; }
+body.full { overflow: hidden; }
+.backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
+</style>
+<style id="polish">
+/* finition commune : fond d'ambiance, profondeur, transitions */
+:root { --line: rgba(20, 20, 30, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line: rgba(255, 255, 255, .07); } }
+:root[data-theme="dark"] { --line: rgba(255, 255, 255, .07); }
+body::before { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 38% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(50% 36% at 100% 6%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+  animation: aurad 26s ease-in-out infinite alternate; }
+@keyframes aurad { to { transform: translate(4%, 3%) scale(1.06); } }
+#app.enter { animation: scrin .34s cubic-bezier(.2, 1, .3, 1); }
+@keyframes scrin { from { opacity: 0; translate: 0 16px; } }
+h2 { letter-spacing: -.01em; }
+.logo { letter-spacing: -.02em; }
+.brand .mark { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px var(--glow), 0 6px 12px -6px var(--glow);
+  animation: markin .7s cubic-bezier(.2, 1.4, .3, 1) backwards, markbob 4.5s 1s ease-in-out infinite alternate; }
+.brand .mark::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 55%); }
+@keyframes markin { from { scale: .5; opacity: 0; } }
+@keyframes markbob { to { translate: 0 -6px; } }
+.btn { position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 14px 26px -12px var(--glow), 0 5px 12px -6px var(--glow);
+  transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), box-shadow .2s, opacity .2s, filter .2s; }
+.btn:active { transform: translateY(2px) scale(.985); }
+.btn:not(.alt):not(.soft):not(:disabled)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%); transform: translateX(-120%); animation: btnshine 5s 1.4s ease-in-out infinite; }
+@keyframes btnshine { 30%, 100% { transform: translateX(120%); } }
+.btn.alt, .btn.soft { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:disabled { filter: grayscale(.55); opacity: .42; box-shadow: none; }
+.box, .list, .teambox, .reveal, .tile, .pair > div { border: 1px solid var(--line); }
+.endhead { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px var(--glow); }
+.endhead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 48%); }
+.pchip { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1); }
+.pchip:active { transform: scale(.93); }
+.step button { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+input[type=text]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sheet { background: rgba(8, 8, 14, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet > div { border-radius: 30px 30px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, .4); animation: sheetup .42s cubic-bezier(.2, 1.15, .3, 1); }
+.sheet > div::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: -4px 0 0; }
+@keyframes sheetup { from { transform: translateY(100%); } }
+html #xq { background: color-mix(in srgb, var(--panel, var(--surface, #fff)) 78%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .14s; }
+html #xq:active { transform: scale(.92); }
+html #xq.sure { border-color: transparent; }
+.brand { position: relative; overflow: hidden; isolation: isolate; padding: 24px 16px 22px; border-radius: 28px; color: #fff; gap: 10px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(155deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .08), 0 22px 38px -20px var(--glow), 0 8px 18px -10px var(--glow);
+  animation: heroin .6s cubic-bezier(.2, 1.1, .3, 1) backwards; }
+.brand::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 50%); }
+@keyframes heroin { from { scale: .94; opacity: 0; } }
+.brand .mark { background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 12px 22px -10px rgba(0, 0, 0, .3); }
+.brand .mark::after { display: none; }
+.brand .logo { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .12); }
+.brand .logo i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(255, 255, 255, .94); }
+.brand .wm { position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; opacity: .16; transform: rotate(-14deg); z-index: -1; pointer-events: none; }
+.brand .wm.wl { right: auto; left: -40px; top: -46px; bottom: auto; width: 120px; height: 120px; opacity: .1; transform: rotate(16deg); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+.brand { view-transition-name: hero; }
+.vt .brand, .vt .brand .mark { animation: none; }
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .brand { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(in oklch 155deg, var(--accent), var(--accent-2)); }
+}
+.reveal .av.xl { position: relative; }
+.reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
+  animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="app" id="app"></div>
+<div id="sheet"></div>
+
+<script>
+const Q = [[1, "Cinéma", "Dans quel film entend-on « Vers l'infini et au-delà ! » ?", "Toy Story", "Le Roi Lion", "Shrek", "Cars"], [1, "Cinéma", "Quel acteur joue dans « Intouchables » aux côtés de François Cluzet ?", "Omar Sy", "Jamel Debbouze", "Dany Boon", "Kev Adams"], [1, "Cinéma", "Comment s'appelle le lion héros du « Roi Lion » ?", "Simba", "Mufasa", "Scar", "Nala"], [1, "Cinéma", "Quel sorcier a une cicatrice en forme d'éclair ?", "Harry Potter", "Gandalf", "Merlin", "Ron Weasley"], [1, "Cinéma", "Dans « Bienvenue chez les Ch'tis », où est muté le héros ?", "Bergues", "Lille", "Calais", "Dunkerque"], [2, "Cinéma", "Qui a réalisé « Le Fabuleux Destin d'Amélie Poulain » ?", "Jean-Pierre Jeunet", "Luc Besson", "Jacques Audiard", "Cédric Klapisch"], [2, "Cinéma", "Quel film a remporté le plus d'Oscars avec « Titanic » et « Ben-Hur » (11) ?", "Le Seigneur des anneaux : le Retour du roi", "Avatar", "Forrest Gump", "Gladiator"], [2, "Cinéma", "Dans « Les Visiteurs », comment s'appelle le personnage de Christian Clavier ?", "Jacquouille la Fripouille", "Godefroy de Montmirail", "Jacquart", "Béatrice"], [2, "Cinéma", "Quel acteur incarne Jack Sparrow ?", "Johnny Depp", "Orlando Bloom", "Brad Pitt", "Keanu Reeves"], [3, "Cinéma", "En quelle année est sorti le premier « Star Wars » au cinéma ?", "1977", "1972", "1981", "1985"], [3, "Cinéma", "Dans quel film Louis de Funès joue-t-il pour la première fois le gendarme Cruchot ?", "Le Gendarme de Saint-Tropez", "La Grande Vadrouille", "Les Aventures de Rabbi Jacob", "L'Aile ou la Cuisse"], [3, "Cinéma", "Quel réalisateur a signé « Pulp Fiction » ?", "Quentin Tarantino", "Martin Scorsese", "Steven Spielberg", "David Fincher"], [1, "Sport", "Combien de joueurs compte une équipe de football sur le terrain ?", "11", "10", "12", "9"], [1, "Sport", "Dans quel sport frappe-t-on un volant ?", "Le badminton", "Le squash", "Le tennis", "Le hockey"], [1, "Sport", "Quel pays organise le Tour de France ?", "La France", "L'Italie", "La Belgique", "L'Espagne"], [2, "Sport", "Combien de sets faut-il gagner pour remporter un match masculin en Grand Chelem ?", "3", "2", "4", "5"], [2, "Sport", "Quel nageur français a remporté 4 médailles d'or individuelles aux JO de Paris 2024 ?", "Léon Marchand", "Florent Manaudou", "Yannick Agnel", "Maxime Grousset"], [2, "Sport", "Combien de temps dure un match de basket NBA (temps de jeu) ?", "48 minutes", "40 minutes", "60 minutes", "45 minutes"], [2, "Sport", "Quel est le surnom de l'équipe de France de rugby ?", "Le XV de France", "Les Bleuets", "Les Coqs", "Les Tricolores du rugby"], [3, "Sport", "Quel joueur détient le record de titres à Roland-Garros ?", "Rafael Nadal", "Roger Federer", "Novak Djokovic", "Björn Borg"], [3, "Sport", "En quelle année la France a-t-elle remporté sa première Coupe du monde de football ?", "1998", "1984", "2000", "2006"], [3, "Sport", "Combien de trous compte un parcours de golf standard ?", "18", "9", "12", "24"], [3, "Sport", "Quelle est la distance officielle d'un marathon ?", "42,195 km", "40 km", "42 km", "45,5 km"], [1, "Géographie", "Quelle est la capitale de l'Italie ?", "Rome", "Milan", "Naples", "Florence"], [1, "Géographie", "Sur quel continent se trouve l'Égypte ?", "L'Afrique", "L'Asie", "L'Europe", "L'Océanie"], [1, "Géographie", "Quel océan borde la côte ouest de la France ?", "L'Atlantique", "Le Pacifique", "L'océan Indien", "L'Arctique"], [2, "Géographie", "Quelle est la capitale de l'Australie ?", "Canberra", "Sydney", "Melbourne", "Brisbane"], [2, "Géographie", "Quel pays a la plus grande superficie en Amérique du Sud ?", "Le Brésil", "L'Argentine", "Le Pérou", "La Colombie"], [2, "Géographie", "Dans quelle région se trouve le mont Saint-Michel ?", "La Normandie", "La Bretagne", "Les Pays de la Loire", "Les Hauts-de-France"], [2, "Géographie", "Quel fleuve traverse Lyon avec le Rhône ?", "La Saône", "La Loire", "La Garonne", "La Seine"], [3, "Géographie", "Quel est le pays le plus peuplé d'Afrique ?", "Le Nigeria", "L'Égypte", "L'Éthiopie", "L'Afrique du Sud"], [3, "Géographie", "Quelle est la capitale du Canada ?", "Ottawa", "Toronto", "Montréal", "Vancouver"], [3, "Géographie", "Combien de départements compte la France (outre-mer compris) ?", "101", "95", "96", "110"], [3, "Géographie", "Quel est le point culminant de la France métropolitaine ?", "Le mont Blanc", "La Barre des Écrins", "Le pic du Midi", "Le mont Ventoux"], [1, "Musique", "Quel instrument a 88 touches ?", "Le piano", "L'orgue", "L'accordéon", "Le clavecin"], [1, "Musique", "Qui chantait « Thriller » ?", "Michael Jackson", "Prince", "Madonna", "Stevie Wonder"], [1, "Musique", "Combien de cordes a une guitare classique ?", "6", "4", "5", "7"], [2, "Musique", "De quel pays est originaire le groupe ABBA ?", "La Suède", "La Norvège", "Le Danemark", "Les Pays-Bas"], [2, "Musique", "Quel rappeur marseillais a vendu le plus d'albums en France ?", "Jul", "SCH", "Soprano", "Naps"], [2, "Musique", "Quel compositeur était sourd à la fin de sa vie ?", "Beethoven", "Mozart", "Chopin", "Bach"], [2, "Musique", "De quel pays vient Stromae ?", "La Belgique", "La France", "La Suisse", "Le Canada"], [3, "Musique", "Quel groupe britannique a sorti l'album « Abbey Road » ?", "Les Beatles", "Les Rolling Stones", "Queen", "Pink Floyd"], [3, "Musique", "Combien de symphonies a composé Beethoven ?", "9", "5", "7", "12"], [3, "Musique", "Qui a composé « La Marseillaise » ?", "Rouget de Lisle", "Hector Berlioz", "Georges Bizet", "Jean-Baptiste Lully"], [1, "Sciences", "Quelle planète est la plus proche du Soleil ?", "Mercure", "Vénus", "Mars", "La Terre"], [1, "Sciences", "Quel est l'état de l'eau à 0 °C (qui gèle) ?", "Solide", "Gazeux", "Plasma", "Liquide chaud"], [1, "Sciences", "Combien de dents a un adulte avec ses dents de sagesse ?", "32", "28", "30", "36"], [2, "Sciences", "Quel est le symbole chimique du fer ?", "Fe", "Fr", "F", "Ir"], [2, "Sciences", "Quel organe filtre le sang pour produire l'urine ?", "Les reins", "Le foie", "La rate", "Le pancréas"], [2, "Sciences", "Quelle est la plus grande planète du système solaire ?", "Jupiter", "Saturne", "Uranus", "Neptune"], [2, "Sciences", "Combien d'os compte le corps humain adulte ?", "206", "186", "226", "256"], [3, "Sciences", "Quelle est la vitesse de la lumière dans le vide, environ ?", "300 000 km/s", "30 000 km/s", "3 000 km/s", "3 millions de km/s"], [3, "Sciences", "Quel gaz est le plus abondant dans l'air ?", "L'azote", "L'oxygène", "Le dioxyde de carbone", "L'hydrogène"], [3, "Sciences", "Quel scientifique a découvert la radioactivité naturelle en 1896 ?", "Henri Becquerel", "Marie Curie", "Albert Einstein", "Louis Pasteur"], [1, "Cuisine", "Quel est l'ingrédient principal du guacamole ?", "L'avocat", "Le concombre", "La courgette", "Le petit pois"], [1, "Cuisine", "Avec quel fromage fait-on une raclette traditionnelle ?", "Le fromage à raclette", "Le camembert", "Le roquefort", "La feta"], [1, "Cuisine", "Quelle pâte utilise-t-on pour une pizza ?", "Une pâte à pain", "Une pâte feuilletée", "Une pâte à choux", "Une pâte sablée"], [2, "Cuisine", "De quelle région vient la choucroute ?", "L'Alsace", "La Bretagne", "La Provence", "La Normandie"], [2, "Cuisine", "Quel ingrédient donne sa couleur jaune à la paella ?", "Le safran", "Le curry", "Le curcuma uniquement", "Le paprika"], [2, "Cuisine", "Quel fromage est utilisé dans la tartiflette ?", "Le reblochon", "Le comté", "Le beaufort", "Le munster"], [3, "Cuisine", "De quelle ville vient la bouillabaisse ?", "Marseille", "Nice", "Toulon", "Sète"], [3, "Cuisine", "Quel chef a eu le plus d'étoiles Michelin dans sa carrière ?", "Joël Robuchon", "Paul Bocuse", "Alain Ducasse", "Cyril Lignac"], [3, "Cuisine", "Avec quel alcool flambe-t-on traditionnellement les crêpes Suzette ?", "Le Grand Marnier", "Le rhum", "Le cognac", "Le whisky"], [1, "Animaux", "Quel animal est le plus grand du monde ?", "La baleine bleue", "L'éléphant", "La girafe", "Le requin-baleine"], [1, "Animaux", "Combien de pattes a une araignée ?", "8", "6", "10", "12"], [1, "Animaux", "Quel animal fait « hi-han » ?", "L'âne", "Le cheval", "Le mouton", "La chèvre"], [2, "Animaux", "Combien de cœurs a une pieuvre ?", "3", "1", "2", "8"], [2, "Animaux", "Quel est le seul mammifère capable de voler ?", "La chauve-souris", "L'écureuil volant", "Le colugo", "Le phalanger"], [2, "Animaux", "Quel animal dort le plus longtemps par jour ?", "Le koala", "Le chat", "Le paresseux", "Le lion"], [2, "Animaux", "Comment s'appelle le petit du kangourou ?", "Le joey", "Le kangou", "Le marsupiot", "Le kanga"], [3, "Animaux", "Combien de temps dure la gestation d'un éléphant ?", "Environ 22 mois", "Environ 9 mois", "Environ 12 mois", "Environ 36 mois"], [3, "Animaux", "Quel oiseau peut voler en marche arrière ?", "Le colibri", "L'hirondelle", "Le martinet", "Le faucon"], [3, "Animaux", "Quel animal a les empreintes digitales les plus proches des humains ?", "Le koala", "Le chimpanzé", "Le gorille", "Le raton laveur"], [1, "Télé", "Dans quel jeu télé dit-on « C'est votre dernier mot ? »", "Qui veut gagner des millions ?", "Le Maillon faible", "Fort Boyard", "Questions pour un champion"], [1, "Télé", "Comment s'appelle le personnage des énigmes à Fort Boyard ?", "Le Père Fouras", "Passe-Partout", "La Boule", "Monsieur Boo"], [1, "Télé", "Dans quelle émission des candidats survivent sur une île ?", "Koh-Lanta", "Pékin Express", "La Ferme Célébrités", "Les Marseillais"], [2, "Télé", "Quel animateur présente « Les 12 coups de midi » ?", "Jean-Luc Reichmann", "Nagui", "Arthur", "Cyril Hanouna"], [2, "Télé", "Dans quelle série une famille jaune vit à Springfield ?", "Les Simpson", "Les Griffin", "South Park", "Futurama"], [2, "Télé", "Quel jeu de France 2 est présenté par Nagui avec des chansons ?", "N'oubliez pas les paroles", "The Voice", "Taratata", "Star Academy"], [3, "Télé", "En quelle année a été diffusé le premier « Koh-Lanta » ?", "2001", "1998", "2004", "2006"], [3, "Télé", "Quelle chaîne diffusait « Le Maillon faible » à l'origine ?", "TF1", "France 2", "M6", "France 3"], [3, "Télé", "Comment s'appelle le présentateur historique de « Questions pour un champion » ?", "Julien Lepers", "Jean-Pierre Foucault", "Patrick Sabatier", "Laurent Romejko"], [1, "Histoire", "Qui était surnommé « le Roi-Soleil » ?", "Louis XIV", "Louis XVI", "Henri IV", "François Ier"], [1, "Histoire", "En quelle année a commencé la Révolution française ?", "1789", "1792", "1815", "1769"], [1, "Histoire", "Quel empereur a été exilé à Sainte-Hélène ?", "Napoléon Ier", "Charlemagne", "Napoléon III", "Jules César"], [2, "Histoire", "En quelle année a eu lieu le premier pas sur la Lune ?", "1969", "1965", "1972", "1959"], [2, "Histoire", "Qui a été la première femme à recevoir un prix Nobel ?", "Marie Curie", "Simone Veil", "Rosalind Franklin", "Irène Joliot-Curie"], [2, "Histoire", "Quel roi a été guillotiné en 1793 ?", "Louis XVI", "Louis XV", "Charles X", "Louis XVIII"], [2, "Histoire", "En quelle année est tombé le mur de Berlin ?", "1989", "1991", "1985", "1979"], [3, "Histoire", "En quelle année a eu lieu le débarquement en Normandie ?", "1944", "1942", "1945", "1940"], [3, "Histoire", "Qui a été le premier président de la Ve République ?", "Charles de Gaulle", "Georges Pompidou", "Vincent Auriol", "François Mitterrand"], [3, "Histoire", "Quelle reine de France était surnommée « l'Autrichienne » ?", "Marie-Antoinette", "Catherine de Médicis", "Anne d'Autriche", "Marie de Médicis"], [1, "Mots", "Quel est le contraire de « rapide » ?", "Lent", "Vite", "Léger", "Court"], [1, "Mots", "Quel mot est un synonyme de « content » ?", "Heureux", "Triste", "Fatigué", "Énervé"], [1, "Mots", "Combien de voyelles dans l'alphabet français (avec le Y) ?", "6", "5", "7", "4"], [2, "Mots", "Quel est le pluriel de « bijou » ?", "Bijoux", "Bijous", "Bijoues", "Bijou"], [2, "Mots", "Que signifie l'expression « poser un lapin » ?", "Ne pas venir à un rendez-vous", "Faire un cadeau", "Partir vite", "Mentir"], [2, "Mots", "Quel mot désigne une personne qui ne mange pas de viande ?", "Végétarien", "Carnivore", "Omnivore", "Frugivore"], [3, "Mots", "Quel est le féminin de « héros » ?", "Héroïne", "Héroesse", "Hérose", "Héroïque"], [3, "Mots", "Que signifie « procrastiner » ?", "Remettre à plus tard", "Se dépêcher", "Mentir", "Se plaindre"], [3, "Mots", "Quel mot de la langue française est le plus long du dictionnaire courant ?", "Anticonstitutionnellement", "Intergouvernementalisation", "Incompréhensibilité", "Développementalement"], [1, "Vie pratique", "Combien de minutes dans une heure ?", "60", "100", "30", "50"], [1, "Vie pratique", "Quelle est la couleur d'un feu qui autorise à passer ?", "Vert", "Orange", "Rouge", "Bleu"], [1, "Vie pratique", "Quel numéro appelle-t-on pour les pompiers en France ?", "18", "15", "17", "112"], [2, "Vie pratique", "Quel est le numéro du SAMU en France ?", "15", "18", "17", "114"], [2, "Vie pratique", "À partir de quel âge peut-on passer le permis B classique en France ?", "17 ans", "18 ans", "16 ans", "21 ans"], [2, "Vie pratique", "Combien de centilitres dans un litre ?", "100", "10", "1 000", "50"], [3, "Vie pratique", "Combien de points compte un permis de conduire complet en France ?", "12", "10", "15", "6"], [3, "Vie pratique", "À quelle date se termine l'année fiscale en France ?", "Le 31 décembre", "Le 31 mars", "Le 30 juin", "Le 30 septembre"], [3, "Vie pratique", "Combien de jours fériés compte la France métropolitaine (hors Alsace-Moselle) ?", "11", "9", "13", "15"], [1, "Culture générale", "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?", "11", "10", "9", "12"], [1, "Culture générale", "Qui a peint « La Joconde » ?", "Léonard de Vinci", "Michel-Ange", "Pablo Picasso", "Vincent van Gogh"], [1, "Culture générale", "Quelle planète est surnommée « la planète rouge » ?", "Mars", "Vénus", "Jupiter", "Saturne"], [1, "Culture générale", "En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?", "1969", "1959", "1975", "1981"], [1, "Culture générale", "Quel est le plus grand océan du monde ?", "L'océan Pacifique", "L'océan Atlantique", "L'océan Indien", "L'océan Arctique"], [1, "Culture générale", "Combien de côtés a un hexagone ?", "6", "5", "7", "8"], [1, "Culture générale", "Qui a écrit « Les Misérables » ?", "Victor Hugo", "Émile Zola", "Molière", "Honoré de Balzac"], [1, "Culture générale", "Quelle est la monnaie du Royaume-Uni ?", "La livre sterling", "L'euro", "Le dollar", "Le franc"], [1, "Culture générale", "Quel animal est l'emblème de la France ?", "Le coq", "L'aigle", "Le lion", "L'ours"], [1, "Culture générale", "Dans quelle ville se trouve le Colisée ?", "Rome", "Athènes", "Paris", "Madrid"], [1, "Culture générale", "Quelle est la formule chimique de l'eau ?", "H₂O", "CO₂", "O₂", "NaCl"], [1, "Culture générale", "Combien de secondes y a-t-il dans une heure ?", "3 600", "360", "6 000", "1 000"], [1, "Culture générale", "Quel pays a la forme d'une botte ?", "L'Italie", "La Grèce", "Le Portugal", "La Croatie"], [1, "Culture générale", "Quel est le plus long fleuve de France ?", "La Loire", "La Seine", "Le Rhône", "La Garonne"], [1, "Culture générale", "Combien de joueurs compte une équipe de rugby à XV sur le terrain ?", "15", "13", "11", "7"], [1, "Culture générale", "Quelle est la capitale de l'Espagne ?", "Madrid", "Barcelone", "Séville", "Valence"], [1, "Culture générale", "Sur quelle surface se joue le tournoi de Roland-Garros ?", "La terre battue", "Le gazon", "Le dur", "La moquette"], [1, "Culture générale", "Quel organe pompe le sang dans notre corps ?", "Le cœur", "Le foie", "Les poumons", "Les reins"], [1, "Culture générale", "Combien de pattes a un insecte ?", "6", "8", "4", "10"], [1, "Culture générale", "Quelle langue parle-t-on au Brésil ?", "Le portugais", "L'espagnol", "Le brésilien", "L'italien"], [1, "Culture générale", "Quel est l'hymne national de la France ?", "La Marseillaise", "Le Chant des partisans", "L'Internationale", "La Madelon"], [1, "Culture générale", "Quel est le plus grand animal du monde ?", "La baleine bleue", "L'éléphant d'Afrique", "Le requin-baleine", "La girafe"], [1, "Culture générale", "Quelle est la capitale de la Belgique ?", "Bruxelles", "Anvers", "Liège", "Bruges"], [1, "Culture générale", "Quel super-héros est surnommé « l'Homme d'acier » ?", "Superman", "Batman", "Iron Man", "Thor"], [1, "Culture générale", "Combien d'années dure un siècle ?", "100", "10", "1 000", "50"], [1, "Culture générale", "De quoi se nourrit principalement le panda géant ?", "De bambou", "D'eucalyptus", "De riz", "De poisson"], [1, "Culture générale", "À quelle température l'eau bout-elle au niveau de la mer ?", "100 °C", "90 °C", "120 °C", "80 °C"], [1, "Culture générale", "Quel est le plus haut sommet des Alpes ?", "Le mont Blanc", "Le Cervin", "Le mont Rose", "La Barre des Écrins"], [1, "Culture générale", "Qui a écrit « Le Petit Prince » ?", "Antoine de Saint-Exupéry", "Jules Verne", "Victor Hugo", "Marcel Pagnol"], [1, "Culture générale", "Combien de cases compte un échiquier ?", "64", "32", "81", "100"], [1, "Culture générale", "Dans quel pays se trouvent les pyramides de Gizeh ?", "L'Égypte", "Le Mexique", "Le Soudan", "La Jordanie"], [1, "Culture générale", "Quel est le contraire d'un « synonyme » ?", "Un antonyme", "Un homonyme", "Un pseudonyme", "Un acronyme"], [1, "Culture générale", "Quel sport pratique Teddy Riner ?", "Le judo", "La lutte", "La boxe", "Le karaté"], [1, "Culture générale", "Quelle est la capitale du Portugal ?", "Lisbonne", "Porto", "Coimbra", "Faro"], [1, "Culture générale", "Dans quel sport peut-on réaliser un « smash » et un « ace » ?", "Le tennis", "Le golf", "Le football", "La natation"], [1, "Culture générale", "Quel est le féminin de « canard » ?", "La cane", "La canarde", "La canette", "La poule"], [1, "Culture générale", "Combien de minutes dure un match de football (hors prolongations) ?", "90", "80", "100", "120"], [1, "Culture générale", "Quelle ville est la capitale de l'Allemagne ?", "Berlin", "Munich", "Francfort", "Hambourg"], [2, "Culture générale", "Quel métal est liquide à température ambiante ?", "Le mercure", "Le plomb", "L'étain", "Le zinc"], [2, "Culture générale", "En quelle année le mur de Berlin est-il tombé ?", "1989", "1991", "1985", "1979"], [2, "Culture générale", "Qui a composé « Les Quatre Saisons » ?", "Antonio Vivaldi", "Wolfgang Amadeus Mozart", "Jean-Sébastien Bach", "Ludwig van Beethoven"], [2, "Culture générale", "Combien d'os compte le squelette d'un adulte ?", "206", "186", "226", "306"], [2, "Culture générale", "Quel est le plus petit pays du monde ?", "Le Vatican", "Monaco", "Saint-Marin", "Le Liechtenstein"], [2, "Culture générale", "Quel est le symbole chimique de l'or ?", "Au", "Or", "Ag", "Go"], [2, "Culture générale", "Qui a peint « La Nuit étoilée » ?", "Vincent van Gogh", "Claude Monet", "Paul Gauguin", "Edvard Munch"], [2, "Culture générale", "Quelle langue compte le plus de locuteurs natifs au monde ?", "Le chinois mandarin", "L'anglais", "L'espagnol", "L'hindi"], [2, "Culture générale", "Combien de joueurs une équipe de volley-ball aligne-t-elle sur le terrain ?", "6", "5", "7", "4"], [2, "Culture générale", "Quel pays a remporté la Coupe du monde de football 2018 ?", "La France", "La Croatie", "La Belgique", "L'Allemagne"], [2, "Culture générale", "Quelle romancière a créé le détective Hercule Poirot ?", "Agatha Christie", "Mary Shelley", "Jane Austen", "Virginia Woolf"], [2, "Culture générale", "Quel est le plus long fleuve d'Europe ?", "La Volga", "Le Danube", "Le Rhin", "Le Dniepr"], [2, "Culture générale", "Quelle est la monnaie du Japon ?", "Le yen", "Le yuan", "Le won", "Le baht"], [2, "Culture générale", "Qui a écrit « Roméo et Juliette » ?", "William Shakespeare", "Molière", "Jean Racine", "Pierre Corneille"], [2, "Culture générale", "Quelle vitamine notre peau fabrique-t-elle grâce au soleil ?", "La vitamine D", "La vitamine C", "La vitamine A", "La vitamine B12"], [2, "Culture générale", "Combien de temps met la lumière du Soleil pour atteindre la Terre, environ ?", "8 minutes", "8 secondes", "8 heures", "1 seconde"], [2, "Culture générale", "Quel pays a offert la statue de la Liberté aux États-Unis ?", "La France", "Le Royaume-Uni", "L'Espagne", "Les Pays-Bas"], [2, "Culture générale", "Qui a réalisé le film « Titanic » sorti en 1997 ?", "James Cameron", "Steven Spielberg", "Ridley Scott", "Christopher Nolan"], [2, "Culture générale", "Quel est l'animal terrestre le plus rapide ?", "Le guépard", "Le lion", "L'antilope", "Le lévrier"], [2, "Culture générale", "De quel pays la peintre Frida Kahlo était-elle originaire ?", "Le Mexique", "L'Espagne", "Le Brésil", "Cuba"], [2, "Culture générale", "Combien de cœurs possède une pieuvre ?", "3", "1", "2", "8"], [2, "Culture générale", "Quel élément chimique a pour symbole Fe ?", "Le fer", "Le fluor", "Le francium", "Le phosphore"], [2, "Culture générale", "Quel peintre est célèbre pour sa série des « Nymphéas » ?", "Claude Monet", "Auguste Renoir", "Édouard Manet", "Edgar Degas"], [2, "Culture générale", "Dans quelle ville se trouve la Sagrada Família ?", "Barcelone", "Madrid", "Séville", "Valence"], [2, "Culture générale", "Qui a découvert la pénicilline ?", "Alexander Fleming", "Louis Pasteur", "Marie Curie", "Robert Koch"], [2, "Culture générale", "Combien de touches compte un piano classique ?", "88", "76", "92", "100"], [2, "Culture générale", "Quelle ville est surnommée « la Ville rose » ?", "Toulouse", "Lyon", "Marseille", "Nantes"], [2, "Culture générale", "Comment s'appelle le sous-marin du capitaine Nemo ?", "Le Nautilus", "Le Titanic", "Le Black Pearl", "L'Enterprise"], [2, "Culture générale", "Combien de pays membres compte l'Union européenne en 2026 ?", "27", "25", "28", "30"], [2, "Culture générale", "Dans quel sport utilise-t-on un volant ?", "Le badminton", "Le squash", "Le tennis de table", "Le padel"], [2, "Culture générale", "Quel est le plus grand désert chaud du monde ?", "Le Sahara", "Le Gobi", "Le Kalahari", "L'Atacama"], [2, "Culture générale", "Qui a peint « Guernica » ?", "Pablo Picasso", "Salvador Dalí", "Joan Miró", "Francisco de Goya"], [2, "Culture générale", "Quelle ville a accueilli les Jeux olympiques d'été de 2012 ?", "Londres", "Pékin", "Rio de Janeiro", "Athènes"], [2, "Culture générale", "Qui a été le premier homme à aller dans l'espace ?", "Youri Gagarine", "Neil Armstrong", "Alexeï Leonov", "John Glenn"], [2, "Culture générale", "Combien de cartes compte un jeu de tarot ?", "78", "52", "64", "72"], [2, "Culture générale", "En quelle année l'euro est-il arrivé dans nos porte-monnaie ?", "2002", "1999", "2000", "2005"], [3, "Culture générale", "Quel est l'os le plus long du corps humain ?", "Le fémur", "Le tibia", "L'humérus", "Le péroné"], [3, "Culture générale", "Quel est le symbole chimique du potassium ?", "K", "P", "Po", "Pt"], [3, "Culture générale", "En quelle année Napoléon Bonaparte a-t-il été sacré empereur ?", "1804", "1799", "1815", "1810"], [3, "Culture générale", "Quelle est la capitale de la Nouvelle-Zélande ?", "Wellington", "Auckland", "Christchurch", "Queenstown"], [3, "Culture générale", "Qui a écrit « Germinal » ?", "Émile Zola", "Gustave Flaubert", "Guy de Maupassant", "Honoré de Balzac"], [3, "Culture générale", "Quel pays est le plus peuplé du monde depuis 2023 ?", "L'Inde", "La Chine", "Les États-Unis", "L'Indonésie"], [3, "Culture générale", "Combien de symphonies Beethoven a-t-il composées ?", "9", "7", "12", "5"], [3, "Culture générale", "Quelle est la capitale de la Turquie ?", "Ankara", "Istanbul", "Izmir", "Antalya"], [3, "Culture générale", "Quel est le plus haut sommet d'Afrique ?", "Le Kilimandjaro", "Le mont Kenya", "Le Toubkal", "Le Ruwenzori"], [3, "Culture générale", "Qui a peint le plafond de la chapelle Sixtine ?", "Michel-Ange", "Raphaël", "Léonard de Vinci", "Sandro Botticelli"], [3, "Culture générale", "En quelle année le Titanic a-t-il coulé ?", "1912", "1905", "1918", "1923"], [3, "Culture générale", "Quel est le plus grand pays d'Afrique par la superficie ?", "L'Algérie", "La République démocratique du Congo", "Le Soudan", "La Libye"], [3, "Culture générale", "Quelle planète tourne le plus lentement sur elle-même ?", "Vénus", "Mercure", "Mars", "Neptune"], [3, "Culture générale", "Qui a énoncé la loi de la gravitation universelle en 1687 ?", "Isaac Newton", "Galilée", "Johannes Kepler", "Nicolas Copernic"], [3, "Culture générale", "Dans quelle ville se trouve le musée du Prado ?", "Madrid", "Barcelone", "Lisbonne", "Rome"], [3, "Culture générale", "Qui a écrit « Cent ans de solitude » ?", "Gabriel García Márquez", "Pablo Neruda", "Jorge Luis Borges", "Mario Vargas Llosa"], [3, "Culture générale", "Quelle est la plus grande île du monde ?", "Le Groenland", "Madagascar", "Bornéo", "La Nouvelle-Guinée"], [3, "Culture générale", "Combien de Coupes du monde de football masculines la France a-t-elle gagnées ?", "2", "1", "3", "4"], [3, "Culture générale", "Quel gaz est le plus abondant dans l'air que nous respirons ?", "L'azote", "L'oxygène", "Le dioxyde de carbone", "L'argon"], [3, "Culture générale", "Quelle est la capitale du Maroc ?", "Rabat", "Casablanca", "Marrakech", "Fès"], [3, "Culture générale", "Qui a composé l'opéra « La Flûte enchantée » ?", "Wolfgang Amadeus Mozart", "Giuseppe Verdi", "Richard Wagner", "Gioachino Rossini"], [3, "Culture générale", "En quelle année a eu lieu la bataille de Marignan ?", "1515", "1415", "1615", "1492"], [3, "Culture générale", "Quel est le plus petit os du corps humain ?", "L'étrier", "Le marteau", "L'enclume", "Le coccyx"], [3, "Culture générale", "Dans quel pays se trouve le Machu Picchu ?", "Le Pérou", "La Bolivie", "Le Chili", "L'Équateur"], [3, "Culture générale", "Quel savant a donné son nom à l'unité de force ?", "Isaac Newton", "James Joule", "James Watt", "Blaise Pascal"], [3, "Culture générale", "De quel pays vient la marque automobile Volvo ?", "La Suède", "La Norvège", "Le Danemark", "La Finlande"], [3, "Culture générale", "Quelle est la capitale de l'Écosse ?", "Édimbourg", "Glasgow", "Aberdeen", "Inverness"], [3, "Culture générale", "Qui a écrit « L'Étranger » ?", "Albert Camus", "Jean-Paul Sartre", "André Gide", "Boris Vian"], [3, "Culture générale", "Combien de joueurs une équipe de handball aligne-t-elle sur le terrain, gardien compris ?", "7", "6", "5", "8"], [3, "Culture générale", "Quel pays a pour capitale Oslo ?", "La Norvège", "La Suède", "La Finlande", "Le Danemark"], [3, "Culture générale", "Quel souverain a régné le plus longtemps sur le Royaume-Uni ?", "Élisabeth II", "La reine Victoria", "George III", "Élisabeth Ire"], [3, "Culture générale", "Dans quelle ville Mozart est-il né ?", "Salzbourg", "Vienne", "Munich", "Prague"], [3, "Culture générale", "Combien de dents compte un adulte, dents de sagesse comprises ?", "32", "28", "30", "36"], [3, "Culture générale", "Quel roi de France était surnommé « le Bien-Aimé » ?", "Louis XV", "Louis XIV", "Louis XVI", "Henri IV"], [3, "Culture générale", "Quel est le plus grand lac d'Afrique ?", "Le lac Victoria", "Le lac Tanganyika", "Le lac Malawi", "Le lac Tchad"], [3, "Culture générale", "Quelle est l'unité de mesure de la résistance électrique ?", "L'ohm", "Le volt", "L'ampère", "Le watt"], [3, "Culture générale", "Quel navigateur a dirigé la première expédition autour du monde, partie en 1519 ?", "Fernand de Magellan", "Vasco de Gama", "Christophe Colomb", "Jacques Cartier"], [3, "Culture générale", "Quelle ville est la capitale fédérale de la Suisse ?", "Berne", "Zurich", "Genève", "Lausanne"], [3, "Culture générale", "Combien de chromosomes compte une cellule humaine ordinaire ?", "46", "23", "44", "48"], [3, "Culture générale", "Qui a écrit « À la recherche du temps perdu » ?", "Marcel Proust", "André Gide", "Gustave Flaubert", "Stendhal"], [3, "Culture générale", "Qui a composé « Le Boléro » ?", "Maurice Ravel", "Claude Debussy", "Erik Satie", "Georges Bizet"], [3, "Culture générale", "Quel roi de France a été assassiné par Ravaillac ?", "Henri IV", "Henri III", "Louis XIII", "François Ier"], [3, "Culture générale", "Quel est le plus grand organe du corps humain ?", "La peau", "Le foie", "Les poumons", "L'intestin grêle"], [3, "Culture générale", "Combien de secondes compte une journée ?", "86 400", "36 000", "64 800", "84 600"], [3, "Culture générale", "Qui a peint « La Liberté guidant le peuple » ?", "Eugène Delacroix", "Jacques-Louis David", "Gustave Courbet", "Théodore Géricault"], [3, "Culture générale", "Quel savant grec se serait écrié « Eurêka ! » dans son bain ?", "Archimède", "Pythagore", "Euclide", "Thalès"], [3, "Culture générale", "Qui a peint « Le Cri » ?", "Edvard Munch", "Gustav Klimt", "Egon Schiele", "Wassily Kandinsky"], [3, "Culture générale", "Quelle est la capitale de l'Islande ?", "Reykjavik", "Oslo", "Helsinki", "Nuuk"]];   // [niveau 1-3, thème, question, bonne, faux, faux, faux]
+const KEY = "tablee_drop";
+const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="4" fill="#fff" opacity=".35" transform="rotate(-8 24 24)"/><rect x="6" y="14" width="36" height="20" rx="4" fill="#fff"/><circle cx="24" cy="24" r="6" fill="none" stroke="#15803d" stroke-width="3"/></svg>`;
+const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
+const TEAMS = [{ name: "Rouge", c: "#ef4444", c2: "#be123c" }, { name: "Bleue", c: "#3b82f6", c2: "#1d4ed8" }, { name: "Verte", c: "#22c55e", c2: "#15803d" }, { name: "Jaune", c: "#eab308", c2: "#a16207" }];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue"];
+const START = 250000, BUNDLE = 5000, NQ = 8;
+const STAGE = ["bet", "open"];
+
+let S = { screen: "home", teams: [[], []], secs: 60, sound: true, people: {}, recent: [], game: null };
+function load() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
+  if (!S.game) { if (!["home"].includes(S.screen)) S.screen = "home"; return; }
+  const g = S.game; if (S.screen === "bet" && g.end) { g.left = Math.max(1000, g.end - Date.now()); g.end = 0; }
+  if (S.screen === "open" && !g.revealed) { g.opened = g.wrong.slice(); g.revealed = true; const t = g.ts[g.k], keep = g.bets[g.cur.good]; g.money[t] = keep; g.hist[t].push(keep); }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function knownNames() {
+  const set = new Set(Object.keys(S.people));
+  for (const k of NAME_KEYS) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  return [...set];
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const plural = (n, w) => `${n} ${w}${Math.abs(n) > 1 ? "s" : ""}`;
+const rnd = n => Math.random() * n | 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const band = t => `--band1:${TEAMS[t].c};--band2:${TEAMS[t].c2}`;
+const fam = t => `Équipe ${TEAMS[t].name}`;
+function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, wins: 0, best: 0, last: 0 }); }
+
+// ---- paysage : écran « tourne ton téléphone » et plein écran quand c'est possible
+(() => {
+  const rot = document.createElement("div"); rot.className = "rot";
+  rot.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="50" r="2.5" fill="currentColor"/></svg>
+    <b>Tourne ton téléphone</b><small>Ce jeu se joue à l'horizontale, le téléphone posé au milieu de la table pour que tout le monde voie.</small>
+    <button class="btn alt" type="button">Rester en vertical</button>`;
+  rot.querySelector("button").onclick = () => document.body.classList.add("portrait-ok");
+  document.body.appendChild(rot);
+})();
+function stageUpd() { document.body.classList.toggle("stage", STAGE.includes(S.screen)); }
+async function goLandscape() {
+  try { const d = document.documentElement; if (d.requestFullscreen && !document.fullscreenElement && !matchMedia("(display-mode: standalone)").matches) await d.requestFullscreen({ navigationUI: "hide" }); } catch (e) {}
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (e) {}
+}
+function leaveLandscape() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+// sons synthétisés
+let AC = null;
+function ac() { if (!S.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, t0, d, type = "sine", v = .16) {
+  const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const fmtE = n => n.toLocaleString("fr-FR") + " €";
+
+const SFX = {
+  chip: () => tone(1320, 0, .06, "triangle", .08),
+  no: () => tone(220, 0, .15, "square", .08),
+  lock: () => [392, 523].forEach((f, i) => tone(f, i * .08, .3, "triangle", .14)),
+  drum: () => { for (let i = 0; i < 10; i++) tone(70 + (i % 2) * 8, i * .09, .08, "square", .07); },
+  drop: () => { tone(300, 0, .6, "sawtooth", .1); const a = ac(); if (!a) return; },
+  fall: () => [440, 330, 247, 165].forEach((f, i) => tone(f, i * .1, .3, "sawtooth", .1)),
+  keep: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .5, "triangle", .18)),
+  tick: () => tone(1200, 0, .05, "square", .05),
+};
+
+// ---------- tirage
+const nOpts = qn => qn < 4 ? 4 : qn < 7 ? 3 : 2;
+const level = qn => qn < 3 ? 1 : qn < 6 ? 2 : 3;
+function pickQ(qn) {
+  const lv = level(qn), all = Q.map((q, i) => i).filter(i => Q[i][0] === lv); let p = all.filter(i => !S.recent.includes(i));
+  if (!p.length) { S.recent = S.recent.filter(i => Q[i][0] !== lv); p = all; }
+  const i = p[rnd(p.length)]; S.recent.push(i); if (S.recent.length > Q.length * .8) S.recent.shift();
+  const q = Q[i], opts = shuffle([q[3], ...shuffle(q.slice(4)).slice(0, nOpts(qn) - 1)]);
+  return { i, opts, good: opts.indexOf(q[3]) };
+}
+
+// ---------- partie
+const teamIdx = () => S.teams.map((t, i) => t.length ? i : -1).filter(i => i >= 0);
+function newGame() {
+  const ts = teamIdx();
+  S.game = { ts, money: Object.fromEntries(ts.map(t => [t, START])), qn: 0, k: 0, ended: false, hist: Object.fromEntries(ts.map(t => [t, []])) };
+  nextTurn(true);
+}
+const team = () => S.game.ts[S.game.k];
+function alive() { const g = S.game; return g.ts.filter(t => g.money[t] > 0); }
+function nextTurn(first) {
+  const g = S.game;
+  if (!first) {
+    do { g.k++; if (g.k >= g.ts.length) { g.k = 0; g.qn++; } } while (g.qn < NQ && g.money[team()] <= 0);
+  }
+  if (g.qn >= NQ || !alive().length) return finish();
+  g.cur = pickQ(g.qn); g.bets = Array(g.cur.opts.length).fill(0); g.left = S.secs * 1000; g.end = 0; g.opened = []; g.wrong = []; g.revealed = false; g.lost = 0; g.msg = "";
+  go("tIntro");
+}
+const placed = () => S.game.bets.reduce((a, b) => a + b, 0);
+const rest = () => S.game.money[team()] - placed();
+function bet(i, d) {
+  const g = S.game; if (S.screen !== "bet") return;
+  if (d === "all" || d > 0) {
+    if (rest() <= 0) { g.msg = "Tout l'argent est déjà placé."; SFX.no(); return paint(); }
+    const used = g.bets.filter((b, k) => b > 0 && k !== i).length;
+    if (!g.bets[i] && used >= g.bets.length - 1) { g.msg = "Il faut laisser au moins une trappe vide !"; SFX.no(); buzz([60, 40, 60]); return paint(); }
+    const add = d === "all" ? rest() : Math.min(rest(), BUNDLE * d); g.bets[i] += add;
+  } else g.bets[i] = Math.max(0, g.bets[i] + BUNDLE * d);
+  g.msg = ""; SFX.chip(); buzz(8); save(); paint();
+}
+function lockIn(timeout) {
+  const g = S.game; if (S.screen !== "bet") return;
+  if (!timeout && rest() > 0) { g.msg = "Placez toutes vos liasses avant de valider."; SFX.no(); return paint(); }
+  g.end = 0; g.lost = rest(); g.money[team()] -= g.lost;
+  g.wrong = shuffle(g.bets.map((b, i) => i).filter(i => i !== g.cur.good)); g.opened = []; g.revealed = false;
+  SFX.lock(); buzz(30); go("open"); openSeq();
+}
+let seqT = [];
+function openSeq() {
+  seqT.forEach(clearTimeout); seqT = [];
+  const g = S.game; let t = 1300;
+  g.wrong.forEach((i, k) => {
+    seqT.push(setTimeout(() => SFX.drum(), t - 900));
+    seqT.push(setTimeout(() => { g.opened.push(i); (g.bets[i] ? SFX.fall : SFX.drop)(); buzz(g.bets[i] ? [120, 60, 120] : 30); save(); paint(); }, t));
+    t += 1800;
+  });
+  seqT.push(setTimeout(() => { g.revealed = true; const keep = g.bets[g.cur.good]; g.money[team()] = keep; g.hist[team()].push(keep);
+    keep ? SFX.keep() : SFX.fall(); buzz(keep ? [30, 40, 30] : [300]); save(); paint(); }, t - 400));
+}
+function finish() {
+  const g = S.game, best = Math.max(...g.ts.map(t => g.money[t])), now = Date.now();
+  g.ts.forEach(t => S.teams[t].forEach(nm => { const p = person(nm); p.games++; p.last = now; p.best = Math.max(p.best, g.money[t]); if (g.money[t] === best && best > 0) p.wins++; }));
+  g.ended = true; go("end"); if (best > 0) confetti();
+}
+
+// ---------- écrans
+const app = document.getElementById("app"), sheet = document.getElementById("sheet");
+function go(s) { S.screen = s; save(); render(); scrollTo(0, 0); }
+const step = (act, val) => `<div class="step"><button data-a="${act}" data-v="-1" aria-label="Moins">−</button><span>${val}</span><button data-a="${act}" data-v="1" aria-label="Plus">+</button></div>`;
+const tog = (act, on) => `<button class="tog ${on ? "on" : ""}" data-a="${act}" role="switch" aria-checked="${on}"><i></i></button>`;
+const notes = v => { const n = Math.min(12, Math.ceil(v / 25000)); return `<span class="notes">${[...Array(n)].map((_, i) => `<i style="--i:${i}"></i>`).join("")}</span>`; };
+const L = ["A", "B", "C", "D"];
+function trapsHTML() {
+  const g = S.game, open = S.screen === "open";
+  return `<div class="traps n${g.bets.length}">${g.cur.opts.map((o, i) => {
+    const isOpen = g.opened.includes(i), good = open && g.revealed && i === g.cur.good;
+    return `<div class="trap ${isOpen ? "open" : ""} ${good ? "good" : ""} ${g.bets[i] ? "has" : ""}">
+      <div class="tl"><i>${L[i]}</i><span>${esc(o)}</span></div>
+      <div class="hole"><div class="door"></div><div class="cash">${notes(g.bets[i])}<b>${fmtE(g.bets[i])}</b></div></div>
+      ${open ? "" : `<div class="tb"><button data-a="bet" data-v="${i}:-1" aria-label="Retirer une liasse">−</button><button class="all" data-a="bet" data-v="${i}:all">Tout</button><button data-a="bet" data-v="${i}:1" aria-label="Ajouter une liasse">+</button></div>`}
+    </div>`; }).join("")}</div>`;
+}
+function topHTML() {
+  const g = S.game, t = team(), ms = g.end ? Math.max(0, g.end - Date.now()) : g.left;
+  return `<div class="dtop"><span class="tchip" style="${band(t)}">${fam(t)}</span><span class="dq">Question ${g.qn + 1} / ${NQ}</span>
+    ${S.screen === "bet" ? `<span class="drest ${rest() ? "" : "ok"}">À placer <b>${fmtE(rest())}</b></span><b class="dclock ${ms < 10000 ? "low" : ""}" id="dclock">${Math.ceil(ms / 1000)}</b>`
+      : `<span class="drest">${g.revealed ? `Il reste <b>${fmtE(g.money[t])}</b>` : "Ouverture des trappes…"}</span>`}</div>`;
+}
+function paint() { if (S.screen === "bet" || S.screen === "open") render(); }
+function render() {
+  const g = S.game; let h = "";
+  switch (S.screen) {
+    case "home": {
+      const ok = S.teams.some(t => t.length);
+      h = `<a class="backmenu" href="../">‹ Menu</a><div class="brand"><span class="mark">${MARK}</span><div class="logo">Money <i>Drop</i></div></div>
+        <div class="sub" style="margin-top:0">Chaque équipe reçoit ${fmtE(START)} en liasses de ${fmtE(BUNDLE)}. À chaque question, répartissez tout l'argent sur les trappes… et priez. Celles des mauvaises réponses s'ouvrent !</div>
+        ${S.teams.map((tm, t) => `<div class="teambox" style="${band(t)}"><div class="teamhead"><span>${fam(t)}</span><small>${plural(tm.length, "joueur")}</small></div>
+          <div class="chips2">${tm.map((nm, k) => `<button class="pchip" data-a="rm" data-v="${t}:${k}">${av(nm)}<span>${esc(nm)}</span><i>×</i></button>`).join("")}<button class="pchip add" data-a="addTo" data-v="${t}">+ Ajouter</button>
+          ${S.teams.length > 2 && t === S.teams.length - 1 ? `<button class="pchip add" data-a="rmTeam">Retirer l'équipe</button>` : ""}</div></div>`).join("")}
+        ${S.teams.length < 4 ? `<button class="btn soft" data-a="addTeam">+ Une équipe de plus</button>` : ""}
+        <div class="box">
+          <div class="line"><div class="name">Temps pour miser<small>À zéro, l'argent non placé est perdu</small></div>${step("secs", S.secs + " s")}</div>
+          <div class="line"><div class="name">Sons<small>Roulements de tambour et trappes</small></div>${tog("sound", S.sound)}</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Ajoute des joueurs dans une équipe"}</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+    case "tIntro": {
+      const t = team(), q = Q[g.cur.i];
+      h = `<div class="spacer"></div><div class="reveal place" style="${band(t)}"><div class="roundnum">${g.qn + 1}</div><div class="label">${fam(t)} · ${S.teams[t].map(esc).join(", ")}</div>
+          <div class="place-name">${fmtE(g.money[t])}</div>
+          <div class="hint">Question ${g.qn + 1} sur ${NQ} · <b>${g.cur.opts.length} trappes</b> · thème <b>${esc(q[1])}</b>. ${g.ts.length > 1 ? "Les autres équipes regardent, mais ne soufflent pas !" : ""}</div></div>
+        <div class="spacer"></div><button class="btn" data-a="go">Voir la question · ${S.secs} s</button>`;
+      break;
+    }
+    case "bet": case "open": {
+      const q = Q[g.cur.i], t = team(), open = S.screen === "open";
+      h = `<div class="stagegrid df">${topHTML()}
+        <div class="dqcard"><span class="theme">${esc(q[1])}</span><b>${esc(q[2])}</b></div>
+        ${trapsHTML()}
+        <div class="dfoot">${open ? (g.revealed ? `<span class="dmsg">${g.lost ? `${fmtE(g.lost)} non placés perdus · ` : ""}${g.money[t] ? `Bonne réponse : <b>${esc(g.cur.opts[g.cur.good])}</b>` : `L'${fam(t).toLowerCase()} a tout perdu !`}</span><button class="btn" data-a="next">Suite</button>` : `<span class="dmsg">${g.lost ? `${fmtE(g.lost)} non placés sont perdus…` : "Suspense…"}</span>`)
+          : `<span class="dmsg" aria-live="polite">${esc(g.msg || "Touchez + pour poser une liasse, « Tout » pour tout miser.")}</span><button class="btn alt" data-a="clear">Vider</button><button class="btn" data-a="lock" ${rest() ? "disabled" : ""}>Valider</button>`}</div>
+      </div>`;
+      break;
+    }
+    case "end": {
+      const order = g.ts.slice().sort((a, b) => g.money[b] - g.money[a]), w = order[0];
+      h = `<div class="endhead" style="${g.money[w] ? band(w) : "--band1:#64748b;--band2:#334155"}"><div class="label">Fin de la partie</div>
+          <h2>${g.money[w] ? (g.ts.length > 1 ? `L'${fam(w).toLowerCase()} gagne avec ${fmtE(g.money[w])} !` : `Vous repartez avec ${fmtE(g.money[w])} !`) : "Les trappes ont tout mangé…"}</h2></div>
+        <div class="box">${order.map(t => `<div class="res"><span class="tdot" style="${band(t)}"></span><span class="t"><span>${fam(t)}</span><small style="color:var(--muted)">${S.teams[t].map(esc).join(", ")}</small></span><span class="tot">${fmtE(g.money[t])}</span></div>`).join("")}</div>
+        <div class="spacer"></div><button class="btn" data-a="play">Rejouer</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="home">Accueil</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+  }
+  app.innerHTML = h; stageUpd();
+}
+
+let addTeam = 0, addQ = "";
+function addList() {
+  const q = fold(addQ), used = new Set(S.teams.flat()), all = knownNames();
+  const list = all.filter(n => !used.has(n) && fold(n).includes(q)).sort((a, b) => ((S.people[b] || {}).last || 0) - ((S.people[a] || {}).last || 0) || a.localeCompare(b)).slice(0, 30);
+  const exact = all.some(n => fold(n) === q) || [...used].some(n => fold(n) === q);
+  let h = list.map(n => `<button class="who" data-a="addName" data-v="${esc(n)}">${av(n)}<span class="t">${esc(n)}</span><span class="go">＋</span></button>`).join("");
+  if (addQ.trim() && !exact) h = `<button class="who new" data-a="addName" data-v="${esc(addQ.trim().slice(0, 16))}">${av(addQ.trim())}<span class="t">Ajouter ${esc(addQ.trim())}<small>Nouveau joueur</small></span><span class="go">＋</span></button>` + h;
+  return h || `<div class="empty">Écris un prénom pour l'ajouter.</div>`;
+}
+function openSheet(kind) {
+  if (!kind) { sheet.innerHTML = ""; return; }
+  let inner;
+  if (kind === "rules") inner = `<h2>Les règles</h2><div class="rules">
+    <p>Chaque équipe commence avec <b>${fmtE(START)}</b>, en liasses de ${fmtE(BUNDLE)}. Les équipes jouent chacune leur tour, ${NQ} questions chacune.</p>
+    <p>Pour chaque question, il faut <b>placer tout l'argent</b> sur une ou plusieurs trappes, mais toujours <b>laisser au moins une trappe vide</b>.</p>
+    <p>Questions 1 à 4 : 4 trappes. Questions 5 à 7 : 3 trappes. Question 8 : 2 trappes.</p>
+    <p>Vous avez ${S.secs} secondes pour miser : l'argent non placé à la fin du chrono est perdu.</p>
+    <p>Les trappes des mauvaises réponses s'ouvrent et l'argent posé dessus tombe. Il ne reste que ce qui était sur la bonne réponse. L'équipe qui garde le plus d'argent gagne.</p></div><button class="btn" data-a="close">Compris</button>`;
+  else if (kind === "board") { const list = Object.entries(S.people).filter(([, p]) => p.games).sort((a, b) => b[1].best - a[1].best);
+    inner = `<h2>Records</h2><div class="box">${list.map(([n, p]) => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(p.wins, "victoire")} sur ${plural(p.games, "partie")}</small></span><span class="tot">${fmtE(p.best)}</span></div>`).join("") || `<div class="empty">Pas encore de partie.</div>`}</div><button class="btn" data-a="close">OK</button>`; }
+  else inner = `<h2>Ajouter à l'${fam(addTeam).toLowerCase()}</h2><input id="aq" type="text" maxlength="16" placeholder="Cherche ou écris un prénom" value="${esc(addQ)}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <div class="list" id="al">${addList()}</div><button class="btn" data-a="close">OK</button>`;
+  sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true">${inner}</div></div>`;
+  const aq = document.getElementById("aq");
+  if (aq) { aq.oninput = () => { addQ = aq.value; document.getElementById("al").innerHTML = addList(); };
+    aq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); const v = aq.value.trim(); if (v) addName(knownNames().find(n => fold(n) === fold(v)) || v.slice(0, 16)); } }; }
+}
+function addName(nm) {
+  for (const t of S.teams) { const i = t.indexOf(nm); if (i >= 0) t.splice(i, 1); }
+  person(nm).last = Date.now(); addQ = ""; S.teams[addTeam].push(nm); save(); render(); openSheet("add"); const aq = document.getElementById("aq"); if (aq) aq.focus();
+}
+const A = {
+  addTo: v => { addTeam = +v; addQ = ""; openSheet("add"); }, addName: v => addName(v),
+  rm: v => { const [t, k] = v.split(":").map(Number); S.teams[t].splice(k, 1); save(); render(); },
+  addTeam: () => { if (S.teams.length < 4) S.teams.push([]); save(); render(); },
+  rmTeam: () => { if (S.teams.length > 2) S.teams.pop(); save(); render(); },
+  secs: d => { S.secs = Math.max(30, Math.min(120, S.secs + 15 * d)); save(); render(); },
+  sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.chip(); },
+  play: () => { if (!S.teams.some(t => t.length)) return; wake(); ac(); goLandscape(); newGame(); },
+  go: () => { const g = S.game; g.end = Date.now() + g.left; g.left = 0; goLandscape(); go("bet"); },
+  bet: v => { const [i, d] = v.split(":"); bet(+i, d === "all" ? "all" : +d); },
+  clear: () => { const g = S.game; g.bets = g.bets.map(() => 0); g.msg = ""; save(); paint(); },
+  lock: () => lockIn(false),
+  next: () => { seqT.forEach(clearTimeout); nextTurn(false); },
+  home: () => { if (S.game && S.game.ended) S.game = null; leaveLandscape(); go("home"); },
+  board: () => openSheet("board"), rules: () => openSheet("rules"), close: () => openSheet(null),
+  bg: (v, e) => { if (e.target.classList.contains("sheet")) openSheet(null); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+// appui long sur + / − : les liasses défilent
+let holdT = null, holdI = null;
+document.addEventListener("pointerdown", e => { const b = e.target.closest('[data-a="bet"]'); if (!b || b.dataset.v.endsWith("all")) return;
+  holdT = setTimeout(() => { holdI = setInterval(() => A.bet(b.dataset.v), 90); }, 380); });
+["pointerup", "pointercancel", "pointerleave"].forEach(t => document.addEventListener(t, () => { clearTimeout(holdT); clearInterval(holdI); }));
+let lastS = -1;
+setInterval(() => {
+  const g = S.game; if (!g || S.screen !== "bet" || !g.end) return;
+  const ms = Math.max(0, g.end - Date.now()), s = Math.ceil(ms / 1000), el = document.getElementById("dclock");
+  if (el) { el.textContent = s; el.classList.toggle("low", ms < 10000); }
+  if (s !== lastS && s <= 5 && s > 0) SFX.tick(); lastS = s;
+  if (ms <= 0) lockIn(true);
+}, 200);
+load(); render();
+
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("fx"), x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: BODY[Math.random() * BODY.length | 0] }));
+  const t0 = performance.now();
+  (function f(t) {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+
+let lock = null;
+async function wake() { try { if ("wakeLock" in navigator && !lock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => lock = null); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.game) wake(); });
+
+load();
+render();
+</script>
+
+
+<script>
+// une seule appli : un seul service worker à la racine
+if ("serviceWorker" in navigator) addEventListener("load", async () => {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (!/\/undercovertelephone\/$/.test(r.scope) && r.scope !== new URL("../", location).href) r.unregister(); } catch (e) {}
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+});
+</script>
+<!-- xq: bouton quitter commun -->
+<button id="xq" type="button" aria-label="Quitter la partie" hidden>✕</button>
+<style>
+#xq { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); color: var(--ink, #111); font: 600 1rem Fredoka, system-ui, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+#xq.sure { background: #ef4444; color: #fff; font-size: .9rem; }
+#xq[hidden] { display: none; }
+</style>
+<script>
+(() => {
+  const b = document.getElementById("xq"), app = document.getElementById("app");
+  const SKIP = ["home", "board", "stats", "rules", "playing", "count", "turn"];
+  let t;
+  const reset = () => { b.classList.remove("sure"); b.textContent = "✕"; };
+  function upd() {
+    const sc = typeof S !== "undefined" ? S.screen : "home";
+    const has = app.querySelector('[data-a="quit"], [data-a="home"], a[href="../"]');
+    b.hidden = SKIP.includes(sc) || !!has;
+    if (b.hidden) reset();
+  }
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Quitter la partie ?"; clearTimeout(t); t = setTimeout(reset, 3000); return; }
+    try { S.game = null; S.screen = "home"; save(); } catch (e) {}
+    location.reload();
+  });
+  new MutationObserver(upd).observe(app, { childList: true, subtree: true });
+  upd();
+})();
+</script>
+<script id="polish-js">
+(() => {
+  const app = document.getElementById("app"); if (!app) return;
+  const key = () => { try { const g = S.game; return S.screen + "|" + (g ? (g.turn ?? g.round ?? "") + "/" + (g.deal ?? g.gi ?? "") : ""); } catch (e) { return null; } };
+  const deco = () => { const b = app.querySelector(".brand"); if (!b || b.querySelector(".wm")) return; const s = b.querySelector(".mark svg"); if (!s) return;
+    for (const c of ["wm", "wm wl"]) { const x = s.cloneNode(true); x.setAttribute("class", c); x.setAttribute("aria-hidden", "true"); b.prepend(x); } };
+  let last = key(); deco();
+  new MutationObserver(() => { deco(); const k = key(); if (k === null || k === last) return; last = k;
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }).observe(app, { childList: true });
+  app.addEventListener("animationend", e => { if (e.target === app) app.classList.remove("enter"); });
+})();
+addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
+addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+</script>
+</body>
+</html>

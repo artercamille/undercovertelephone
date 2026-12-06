@@ -25,6 +25,9 @@ Des jeux de soirée dans une seule appli, avec **un seul téléphone** pour tout
 | **Tabou** | Fais deviner le mot sans dire les mots interdits | 4 et plus | 462 cartes |
 | **Les Z'amours** | En couple ou entre potes : l'un répond en secret, l'autre devine. 2 manches et une finale « Qui de vous deux ? » en 60 s | 2 à 12 (par duos) | 108 questions (dont 22 de couple) et 79 en finale |
 | **Burger Quiz** | Ketchup contre Mayo : Nuggets, Sel ou poivre, Menus, Addition | 2 et plus | 2 niveaux (Facile, Corsé) : 225 Nuggets, 26 Sel ou poivre, 30 Menus, 311 Additions |
+| **La Roue de la fortune** | En équipes, téléphone à l'horizontale : roue animée, consonnes, voyelles à 200 €, banqueroute, énigmes rapides au buzzer, dernière manche doublée | 2 équipes et + | 156 énigmes |
+| **Le Maillon faible** | Chaîne de 20 € à 1 000 €, « Banque ! », chrono par manche, vote secret pour éliminer, finale à deux en mort subite | 3 à 12 | 340 questions éclair |
+| **Money Drop** | 250 000 € en liasses de 5 000 € à répartir sur les trappes (4, puis 3, puis 2), une trappe toujours vide, ouverture une par une | 2 équipes et + | 232 questions |
 | **Une famille en or** | « On a demandé à 100 personnes » : face-à-face, chrono de réponse (croix à zéro), 3 croix, vol, manche triple, finale réglable (40 s + 45 s par défaut) révélée réponse par réponse | 3 à 12 | 394 questions à 6 réponses |
 | **Qui veut gagner des millions ?** | Chacun son tour sur le siège : 15 questions jusqu'au million, paliers, « dernier mot » et 3 jokers (50:50, appel, public) | 1 à 12 | 213 questions sur 5 niveaux |
 | **Le Juste Chiffre** | Un chiffre à deviner, le plus proche gagne | 2 et plus | 144 questions |

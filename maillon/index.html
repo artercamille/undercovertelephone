@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tablée">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Le Maillon faible</title>
+<style>
+
+/* Tablée : un écran = un titre, une consigne, un bouton ; chaque jeu a sa couleur. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --ink: #111114;
+  --muted: #6e6e76;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --civil: #16a34a;
+  --under: #e11d48;
+  --white: #71717a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px;
+  padding-block: 26px 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.logo { text-align: center; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.logo i { font-style: normal; color: var(--accent); }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); margin-top: -10px; text-wrap: balance; }
+.label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pop { animation: pop .3s ease-out backwards; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.btn { width: 100%; min-height: 60px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; font-weight: 600; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn.alt, .btn.soft { background: var(--surface); color: var(--ink); }
+.btn:disabled { opacity: .35; }
+.link { color: var(--muted); font-weight: 500; font-size: .95rem; padding: 10px; }
+.links { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+
+.box { background: var(--surface); border-radius: 18px; padding: 2px 16px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 62px; }
+.line + .line { border-top: 1px solid var(--surface-2); }
+.line .name { flex: 1; font-weight: 600; }
+.line .name small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); font-size: 1.3rem; font-weight: 600; }
+.step button:active { transform: scale(.9); }
+.step span { min-width: 54px; text-align: center; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.big { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.big .step { gap: 20px; }
+.big .step button { width: 56px; height: 56px; font-size: 1.7rem; background: var(--surface); }
+.big .step span.count { font-size: 4.2rem; font-weight: 700; min-width: 90px; line-height: 1; }
+.chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.chip { font-size: .88rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--surface); }
+.chip.civil { color: var(--civil); } .chip.undercover { color: var(--under); } .chip.white { color: var(--white); }
+
+/* cartes */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  animation: pop .3s ease-out backwards; transition: transform .1s; }
+.card .q { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.card .num { font-size: .8rem; font-weight: 600; opacity: .8; }
+.card:active { transform: scale(.95); }
+.card.taken { background: var(--surface); color: var(--muted); pointer-events: none; font-weight: 600; font-size: .95rem; text-align: center; overflow-wrap: anywhere; gap: 8px; }
+
+/* qui es-tu */
+input[type=text] { width: 100%; min-height: 58px; border-radius: 16px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 1.2rem; font-weight: 600; padding: 0 18px; }
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+input::placeholder { color: var(--muted); font-weight: 500; }
+.list { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.list:empty { display: none; }
+.who { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 14px; text-align: left; }
+.who + .who { border-top: 1px solid var(--surface-2); }
+.who:active { background: var(--surface-2); }
+.who .t { flex: 1; min-width: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.who .t small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.who .go { color: var(--muted); font-size: 1.3rem; }
+.who.new { background: var(--accent); color: var(--accent-ink); }
+.who.new .t small, .who.new .go { color: var(--accent-ink); opacity: .85; }
+.who.sel { background: var(--ink); color: var(--bg); }
+.who.sel .t small, .who.sel .n { color: var(--bg); opacity: .7; }
+.who .n { width: 20px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.av { --c: var(--accent); width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.av.dead { filter: grayscale(1); opacity: .5; }
+.av.xl { width: 84px; height: 84px; font-size: 2.2rem; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-size: .95rem; text-wrap: balance; }
+
+/* révélations */
+.reveal { background: var(--surface); border-radius: 24px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  animation: pop .3s ease-out backwards; }
+.word { font-size: 2.9rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.role { font-size: 2.9rem; font-weight: 700; line-height: 1; }
+.role.civil { color: var(--civil); } .role.undercover { color: var(--under); } .role.white { color: var(--white); }
+.hint { color: var(--muted); font-size: .98rem; text-wrap: balance; }
+.reveal input[type=text] { text-align: center; }
+
+/* fin + stats */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair > div { background: var(--surface); border-radius: 18px; padding: 14px 10px; text-align: center; }
+.pair b { display: block; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; margin-top: 2px; }
+.res { display: flex; align-items: center; gap: 10px; min-height: 60px; font-variant-numeric: tabular-nums; }
+.res + .res { border-top: 1px solid var(--surface-2); }
+.res .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.res .t small { display: block; font-size: .8rem; font-weight: 600; }
+.res.dead .t > span { color: var(--muted); }
+.res .g { font-weight: 700; color: var(--civil); min-width: 34px; text-align: right; }
+.res .win { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.r.civil { color: var(--civil); } .r.undercover { color: var(--under); } .r.white { color: var(--white); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+.tile b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.bars { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.bar { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+.bar .tr { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; border-radius: 99px; }
+.bar em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.rank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank.top { color: var(--accent); }
+.statcard { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+@keyframes fade { from { opacity: 0 } }
+.sheet > div { width: min(100%, 440px); background: var(--bg); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto;
+  animation: up .25s ease-out;
+  padding: 24px max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+@keyframes up { from { transform: translateY(40px) } }
+.rules p { margin: 0 0 10px; }
+.rules b { font-weight: 700; }
+/* ---- couche "juste milieu" : relief, dégradés, motif sur les cartes */
+:root { --accent-2: #ff2e63; --glow: rgba(255, 90, 31, .35); --shadow: 0 1px 2px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.08); --panel: #ffffff; --bg-2: #fff1ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; } }
+:root[data-theme="dark"] { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--bg-2), var(--bg) 60%) fixed, var(--bg); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mark { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; transform: rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 26px var(--glow); }
+.mark svg { width: 46px; height: 46px; }
+.logo { font-size: 2.7rem; }
+.logo i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px var(--glow); }
+.btn.alt, .btn.soft { background: var(--panel); box-shadow: var(--shadow); }
+.btn:disabled { box-shadow: none; }
+.box, .list, .pair > div, .tile { background: var(--panel); box-shadow: var(--shadow); }
+.who + .who, .line + .line, .res + .res { border-top-color: var(--surface); }
+.step button { background: var(--surface); }
+.big .step button { background: var(--panel); box-shadow: var(--shadow); }
+.big .step span.count { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { background: var(--panel); box-shadow: var(--shadow); }
+.card { position: relative; overflow: hidden; border-radius: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px var(--glow); }
+.card::before { content: ""; position: absolute; inset: 6px; border-radius: 13px; border: 2px solid rgba(255,255,255,.35); pointer-events: none; }
+.card .q { width: 54%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2rem; }
+.card:nth-child(3n+1) { transform: rotate(-2deg); } .card:nth-child(3n) { transform: rotate(2deg); }
+.card:active { transform: scale(.94); }
+.card.taken { background: var(--panel); box-shadow: var(--shadow); transform: none; }
+.card.taken::before { border-color: var(--surface); }
+.av { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #ff2e63)); box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.who.new { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.who.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.who.sel .t small, .who.sel .n { color: #fff; }
+.reveal { background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-top: 0; animation: flipIn .5s cubic-bezier(.2,1.2,.4,1) backwards; }
+@keyframes flipIn { from { transform: perspective(900px) rotateY(70deg); opacity: 0 } }
+.reveal::before { content: ""; display: block; align-self: stretch; height: 92px; margin: 0 -20px 4px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.reveal .av.xl { margin-top: -66px; box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.civil { --band1: #22c55e; --band2: #0d9488; }
+.reveal.undercover { --band1: #f43f5e; --band2: #be123c; }
+.reveal.white { --band1: #a1a1aa; --band2: #52525b; }
+.reveal.wordcard .word { background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 60%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+.res .win { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile b { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.endhead { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: 24px; color: #fff; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2)));
+  box-shadow: var(--shadow); animation: pop .4s ease-out backwards; }
+.endhead.civils { --band1: #22c55e; --band2: #0d9488; } .endhead.imposteurs { --band1: #f43f5e; --band2: #be123c; } .endhead.white { --band1: #71717a; --band2: #3f3f46; }
+.endhead h2 { color: #fff; }
+.endhead .label { color: rgba(255,255,255,.85); }
+.sheet > div { background: var(--bg); }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Le Maillon faible */
+:root { --accent: #f43f5e; --accent-2: #9f1239; --glow: rgba(244, 63, 94, .3); --bg-2: #0d2347; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #f43f5e; --accent-2: #9f1239; --glow: rgba(244, 63, 94, .3); --bg-2: #0d2347; } }
+:root[data-theme="dark"] { --accent: #f43f5e; --accent-2: #9f1239; --glow: rgba(244, 63, 94, .3); --bg-2: #0d2347; }
+
+.roundnum { margin-top: -62px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.place { --band1: var(--accent); --band2: var(--accent-2); }
+.turnhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbig { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tbig.low { color: var(--under); animation: pulse .5s infinite alternate; }
+.tbar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: -8px; }
+.tbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
+@keyframes pulse { to { transform: scale(1.12) } }
+.verdict { text-align: center; font-weight: 700; font-size: 1.15rem; padding: 12px; border-radius: 16px; animation: pop .35s ease-out; }
+.verdict.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; }
+.verdict.bad { background: color-mix(in srgb, #ef4444 16%, var(--panel)); color: var(--under); }
+.btn.good { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; box-shadow: 0 8px 20px rgba(34,197,94,.3); }
+.btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.rot { display: none; position: fixed; inset: 0; z-index: 90; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center;
+  background: radial-gradient(120% 70% at 50% 0%, var(--bg-2), var(--bg) 70%); }
+.rot svg { width: 96px; height: 96px; animation: rotph 2.4s ease-in-out infinite; color: var(--accent); }
+@keyframes rotph { 0%, 18% { rotate: 0deg; } 45%, 70% { rotate: -90deg; } 100% { rotate: 0deg; } }
+.rot b { font-size: 1.5rem; } .rot small { color: var(--muted); max-width: 30ch; line-height: 1.35; }
+.rot .btn { width: auto; padding: 0 22px; min-height: 46px; font-size: .95rem; }
+@media (orientation: portrait) { body.stage:not(.portrait-ok) .rot { display: flex; } }
+.stagegrid { display: grid; gap: 12px; flex: 1; min-height: 0; }
+@media (orientation: landscape) {
+  body.stage .app { max-width: none; width: 100%; height: 100dvh; min-height: 0; overflow: hidden; gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  body.stage .app { padding-left: max(58px, calc(env(safe-area-inset-left) + 48px)); }
+  body.stage #xq { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); height: 38px; min-width: 38px; padding: 0 10px; }
+  body:not(.stage) .app { max-width: 560px; }
+}
+
+html:root:root:root { --bg: #03060f; --bg-2: #0d2347; --surface: rgba(255,255,255,.07); --surface-2: rgba(255,255,255,.12); --panel: color-mix(in srgb, #0d2347 70%, #000);
+  --ink: #f6f7fb; --muted: #a9b1cc; --line: rgba(148, 197, 255, .16); --accent: #f43f5e; --accent-2: #9f1239; --glow: rgba(244, 63, 94, .35); --shadow: 0 14px 34px -14px rgba(0,0,0,.7); --under: #fb4d6d; color-scheme: dark; }
+html body { background: radial-gradient(110% 70% at 50% -10%, #0d2347, #03060f 70%) fixed, #03060f; color: var(--ink); }
+html body::before { opacity: .9; }
+html body :is(.box, .teambox, .reveal, .tile, .list) { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -20px rgba(0,0,0,.8); }
+html body .sheet > div { background: linear-gradient(180deg, color-mix(in srgb, #0d2347 85%, #fff 4%), #03060f); }
+html body input[type=text] { background: rgba(0,0,0,.3); color: var(--ink); border-color: var(--line); }
+html body .btn.alt, html body .btn.soft { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); }
+html body .pchip { background: rgba(255,255,255,.07); }
+html body .step button { background: rgba(255,255,255,.07); color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+html body .line { border-top-color: rgba(255,255,255,.07); }
+html body .backmenu, html body .link { color: #c9cfe6; }
+
+html body .brand .logo { letter-spacing: .02em; }
+.mf { grid-template-columns: minmax(150px, 210px) 1fr; }
+@media (orientation: portrait) { .mf { grid-template-columns: 1fr; } }
+.chain { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+.chain .link { flex: 1; min-height: 18px; display: grid; place-items: center; border-radius: 99px; font-weight: 700; font-size: clamp(.72rem, 2.6vh, 1rem); color: #9fb3d9;
+  background: linear-gradient(180deg, #13305f, #0a1d3d); box-shadow: inset 0 0 0 1px rgba(148, 197, 255, .2); transition: background .3s, color .3s, transform .3s; font-variant-numeric: tabular-nums; }
+.chain .link.lit { color: #fff; background: linear-gradient(180deg, #fb7185, #be123c); box-shadow: 0 0 14px rgba(244, 63, 94, .65), inset 0 1px 0 rgba(255,255,255,.4); }
+.chain .link.next { box-shadow: inset 0 0 0 2px #fda4af; color: #fff; }
+.bankbox { margin-top: 4px; border-radius: 14px; padding: 6px 10px; text-align: center; background: linear-gradient(180deg, #e2e8f0, #94a3b8); color: #0f172a; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
+.bankbox small { display: block; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.bankbox b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.mmain { display: flex; flex-direction: column; gap: clamp(4px, 1.6vh, 12px); min-height: 0; justify-content: center; }
+.mtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mround, .mtot { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.mclock { font-size: clamp(1.8rem, 9vh, 3rem); line-height: 1; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 18px rgba(148, 197, 255, .5); }
+.mclock.low { color: #fb7185; animation: pulse .5s infinite alternate; }
+.mwho { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: clamp(1.1rem, 5vh, 1.6rem); }
+.mwho .av { width: 42px; height: 42px; }
+.mwho small { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.mq { font-size: clamp(1.05rem, 5.4vh, 1.55rem); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.mq.big { font-size: clamp(1.4rem, 8vh, 2.2rem); text-align: center; }
+.mans { font-size: .92rem; color: var(--muted); } .mans b { color: #fde68a; }
+.mbtns { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+.mbtns.two { grid-template-columns: 1fr 1fr; }
+.mbtns .btn { min-height: clamp(44px, 14vh, 60px); }
+.bankbtn { background: linear-gradient(180deg, #f1f5f9, #94a3b8) !important; color: #0f172a !important; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.vbtn { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 12px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid var(--line); font-weight: 700; font-size: 1.05rem; }
+.vbtn:active { transform: scale(.96); background: rgba(244, 63, 94, .3); }
+.votes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.vcard { border-radius: 16px; padding: 10px; text-align: center; background: linear-gradient(180deg, #f8fafc, #cbd5e1); color: #0f172a; animation: vin .5s var(--d) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.vcard small { display: block; font-size: .75rem; font-weight: 600; color: #475569; } .vcard b { font-size: 1.3rem; font-family: "Segoe Print", "Bradley Hand", cursive, Fredoka; }
+@keyframes vin { from { opacity: 0; transform: rotateY(90deg) scale(.8); } }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; animation: vin .5s var(--d) backwards; }
+.tally span { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.08); font-weight: 600; } .tally b { color: #fb7185; }
+.btn.late { animation: vin .4s var(--d) backwards; }
+.tag { font-style: normal; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 4px; vertical-align: middle; }
+.tag.fort { background: #22c55e; color: #052e16; } .tag.faible { background: #f43f5e; color: #fff; }
+.outcard .bye { font-size: 1.5rem; line-height: 1.3; text-align: center; } .outcard .bye b { color: #fb7185; font-size: 1.3em; }
+.outcard .av.xl { filter: grayscale(.6); }
+.fscore { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.fp { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid transparent; }
+.fp.on { border-color: #fb7185; box-shadow: 0 0 18px rgba(244, 63, 94, .35); } .fp.win { border-color: #fde68a; }
+.dots { display: flex; gap: 5px; } .dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.12); }
+.dots i.y { background: #22c55e; box-shadow: 0 0 8px #22c55e; } .dots i.n { background: #ef4444; }
+
+/* ---- éléments communs aux nouveaux jeux */
+.endhead.main { --band1: var(--accent); --band2: var(--accent-2); }
+.reveal.main { --band1: var(--accent); --band2: var(--accent-2); }
+.place-name { font-size: 2.2rem; font-weight: 700; line-height: 1.08; text-wrap: balance; max-width: 100%; }
+.teambox { background: var(--panel); box-shadow: var(--shadow); border-radius: 20px; overflow: hidden; }
+.teamhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 1.1rem;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.teamhead small { font-weight: 600; opacity: .9; font-size: .85rem; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.pchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .98rem; }
+.pchip .av { width: 30px; height: 30px; font-size: .85rem; }
+.pchip i { font-style: normal; color: var(--muted); font-size: 1.2rem; margin-left: 2px; }
+.pchip.add { padding: 0 16px; min-height: 38px; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--surface-2); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.tdot { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .btn { font-size: 1.05rem; min-height: 56px; }
+.toggle { width: 100%; text-align: left; }
+.toggle .name { flex: 1; }
+.sw { width: 48px; height: 28px; border-radius: 99px; background: var(--surface-2); position: relative; transition: background .2s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.sw.on { background: var(--accent); } .sw.on::after { transform: translateX(20px); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--surface); border-radius: 14px; padding: 4px; }
+.seg button { min-height: 44px; border-radius: 11px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 12px var(--glow); }
+.rolebox { background: var(--surface); border-radius: 14px; padding: 10px 16px; font-weight: 600; }
+.rolebox small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.clock { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; }
+.clock b { font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clock.low b { background: none; color: var(--under); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .4 } }
+.clock .row { display: flex; gap: 8px; margin-top: 8px; }
+.clock .row button { padding: 8px 16px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .95rem; }
+
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.endhead.imp { --band1: #334155; --band2: #0f172a; }
+.who .ans { font-size: 1.1rem; max-width: 50%; text-align: right; overflow-wrap: anywhere; }
+.res .g { font-weight: 700; color: var(--civil); min-width: 30px; text-align: right; }
+.rules p { margin: 0 0 10px; }
+
+</style>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { overscroll-behavior: none; }
+body.full { overflow: hidden; }
+.backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
+</style>
+<style id="polish">
+/* finition commune : fond d'ambiance, profondeur, transitions */
+:root { --line: rgba(20, 20, 30, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line: rgba(255, 255, 255, .07); } }
+:root[data-theme="dark"] { --line: rgba(255, 255, 255, .07); }
+body::before { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 38% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(50% 36% at 100% 6%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+  animation: aurad 26s ease-in-out infinite alternate; }
+@keyframes aurad { to { transform: translate(4%, 3%) scale(1.06); } }
+#app.enter { animation: scrin .34s cubic-bezier(.2, 1, .3, 1); }
+@keyframes scrin { from { opacity: 0; translate: 0 16px; } }
+h2 { letter-spacing: -.01em; }
+.logo { letter-spacing: -.02em; }
+.brand .mark { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px var(--glow), 0 6px 12px -6px var(--glow);
+  animation: markin .7s cubic-bezier(.2, 1.4, .3, 1) backwards, markbob 4.5s 1s ease-in-out infinite alternate; }
+.brand .mark::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 55%); }
+@keyframes markin { from { scale: .5; opacity: 0; } }
+@keyframes markbob { to { translate: 0 -6px; } }
+.btn { position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 14px 26px -12px var(--glow), 0 5px 12px -6px var(--glow);
+  transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), box-shadow .2s, opacity .2s, filter .2s; }
+.btn:active { transform: translateY(2px) scale(.985); }
+.btn:not(.alt):not(.soft):not(:disabled)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%); transform: translateX(-120%); animation: btnshine 5s 1.4s ease-in-out infinite; }
+@keyframes btnshine { 30%, 100% { transform: translateX(120%); } }
+.btn.alt, .btn.soft { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:disabled { filter: grayscale(.55); opacity: .42; box-shadow: none; }
+.box, .list, .teambox, .reveal, .tile, .pair > div { border: 1px solid var(--line); }
+.endhead { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px var(--glow); }
+.endhead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 48%); }
+.pchip { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1); }
+.pchip:active { transform: scale(.93); }
+.step button { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+input[type=text]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sheet { background: rgba(8, 8, 14, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet > div { border-radius: 30px 30px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, .4); animation: sheetup .42s cubic-bezier(.2, 1.15, .3, 1); }
+.sheet > div::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: -4px 0 0; }
+@keyframes sheetup { from { transform: translateY(100%); } }
+html #xq { background: color-mix(in srgb, var(--panel, var(--surface, #fff)) 78%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .14s; }
+html #xq:active { transform: scale(.92); }
+html #xq.sure { border-color: transparent; }
+.brand { position: relative; overflow: hidden; isolation: isolate; padding: 24px 16px 22px; border-radius: 28px; color: #fff; gap: 10px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(155deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .08), 0 22px 38px -20px var(--glow), 0 8px 18px -10px var(--glow);
+  animation: heroin .6s cubic-bezier(.2, 1.1, .3, 1) backwards; }
+.brand::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 50%); }
+@keyframes heroin { from { scale: .94; opacity: 0; } }
+.brand .mark { background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 12px 22px -10px rgba(0, 0, 0, .3); }
+.brand .mark::after { display: none; }
+.brand .logo { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .12); }
+.brand .logo i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(255, 255, 255, .94); }
+.brand .wm { position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; opacity: .16; transform: rotate(-14deg); z-index: -1; pointer-events: none; }
+.brand .wm.wl { right: auto; left: -40px; top: -46px; bottom: auto; width: 120px; height: 120px; opacity: .1; transform: rotate(16deg); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+.brand { view-transition-name: hero; }
+.vt .brand, .vt .brand .mark { animation: none; }
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .brand { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(in oklch 155deg, var(--accent), var(--accent-2)); }
+}
+.reveal .av.xl { position: relative; }
+.reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
+  animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sheet"></div>
+<script>
+// ---------- outils communs à tous les jeux Tablée
+const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue"];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.random() * n | 0;
+function knownNames(own) {
+  const set = new Set(Object.keys(own || {}));
+  for (const k of NAME_KEYS) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  return [...set];
+}
+// liste « qui es-tu ? » : prénoms connus filtrés + « nouveau joueur »
+function nameList(q, exclude, people, act) {
+  const f = fold(q), all = knownNames(people), used = new Set(exclude);
+  const list = all.filter(n => !used.has(n) && fold(n).includes(f)).sort((a, b) => ((people[b] || {}).last || 0) - ((people[a] || {}).last || 0) || a.localeCompare(b)).slice(0, 30);
+  const exact = all.some(n => fold(n) === f) || [...used].some(n => fold(n) === f);
+  let h = list.map(n => `<button class="who" data-a="${act}" data-v="${esc(n)}">${av(n)}<span class="t">${esc(n)}</span><span class="go">＋</span></button>`).join("");
+  if (q.trim() && !exact) h = `<button class="who new" data-a="${act}" data-v="${esc(q.trim().slice(0, 16))}">${av(q.trim())}<span class="t">${esc(q.trim())}<small>Nouveau joueur</small></span><span class="go">＋</span></button>` + h;
+  return h || `<div class="empty">Écris un prénom, le jeu s'en souviendra.</div>`;
+}
+const exactName = (v, people) => knownNames(people).find(n => fold(n) === fold(v)) || v.slice(0, 16);
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let c = document.getElementById("fx"); if (!c) { c = document.createElement("canvas"); c.id = "fx"; document.body.appendChild(c); }
+  const x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: BODY[Math.random() * BODY.length | 0] }));
+  const t0 = performance.now(), W = innerWidth, H = innerHeight;
+  (function f(t) {
+    if (innerWidth !== W || innerHeight !== H) { c.width = c.width; return; }
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+let wakeLock = null;
+async function wake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wake(); });
+const step = (act, val, cls = "") => `<div class="step"><button data-a="${act}" data-v="-1" aria-label="Moins">−</button><span class="${cls}">${val}</span><button data-a="${act}" data-v="1" aria-label="Plus">+</button></div>`;
+
+// [question des joueurs, question piège] : les réponses doivent se ressembler pour que l'imposteur puisse se cacher
+const Q = [["Combien de pattes a une araignée ?", "8"], ["Quelle est la capitale de l'Espagne ?", "Madrid"], ["Combien de joueurs dans une équipe de basket sur le terrain ?", "5"], ["Quel animal est le symbole de la marque Lacoste ?", "Le crocodile"], ["Dans quel pays se trouve Venise ?", "L'Italie"], ["Quel est le pluriel de « œil » ?", "Yeux"], ["Combien font 7 fois 8 ?", "56"], ["Quelle planète est la plus proche du Soleil ?", "Mercure"], ["Quel est le métal le plus utilisé pour les canettes de soda ?", "L'aluminium"], ["Quel fruit sec est fait à partir de raisin ?", "Le raisin sec"], ["Comment appelle-t-on le petit du cheval ?", "Le poulain"], ["Quel peintre a coupé une partie de son oreille ?", "Van Gogh"], ["Dans quelle ville se trouve Big Ben ?", "Londres"], ["Quel est le plus grand pays du monde ?", "La Russie"], ["Quelle couleur obtient-on en mélangeant rouge et blanc ?", "Rose"], ["Combien y a-t-il de jours dans une année bissextile ?", "366"], ["Quel est le nom du bonhomme de neige dans « La Reine des neiges » ?", "Olaf"], ["Qui a écrit « Les Fables » avec « Le Corbeau et le Renard » ?", "Jean de La Fontaine"], ["Combien de minutes dans deux heures ?", "120"], ["Quel sport pratique Antoine Dupont ?", "Le rugby"], ["Quelle est la monnaie des États-Unis ?", "Le dollar"], ["Quel animal produit la laine la plus courante ?", "Le mouton"], ["De quelle couleur est l'émeraude ?", "Verte"], ["Quel est le plus long fleuve d'Afrique ?", "Le Nil"], ["Combien de lettres dans l'alphabet français ?", "26"], ["Comment s'appelle la femelle du lièvre ?", "La hase"], ["Quel est le cri du corbeau ?", "Il croasse"], ["Dans quel sport utilise-t-on un club et un green ?", "Le golf"], ["Quelle ville est surnommée « la Ville lumière » ?", "Paris"], ["Quel est le prénom de la mère de Bart Simpson ?", "Marge"], ["Combien de faces a un cube ?", "6"], ["Quel instrument joue un batteur ?", "La batterie"], ["Quelle est la capitale de l'Allemagne ?", "Berlin"], ["Quel est l'aliment préféré de Garfield ?", "Les lasagnes"], ["Quel fromage est utilisé dans une tartiflette ?", "Le reblochon"], ["Quelle est la couleur du maillot du leader du Tour de France ?", "Jaune"], ["Combien de doigts a une main ?", "5"], ["Qui est le père de Luke Skywalker ?", "Dark Vador"], ["Quelle mer borde Marseille ?", "La Méditerranée"], ["Quel oiseau est le symbole de la paix ?", "La colombe"], ["Combien de joueurs dans une équipe de foot à 11 ?", "11"], ["Quelle est la capitale du Japon ?", "Tokyo"], ["Quel est le contraire de « gentil » ?", "Méchant"], ["Combien de saisons dans une année ?", "4"], ["Quel fruit est utilisé pour faire le cidre ?", "La pomme"], ["Dans quelle ville se trouve le Vieux-Port ?", "Marseille"], ["Quel gaz les plantes rejettent-elles le jour ?", "L'oxygène"], ["Quel est le premier mois de l'année ?", "Janvier"], ["Combien de zéros dans un million ?", "6"], ["Qui a inventé le vaccin contre la rage ?", "Louis Pasteur"], ["Quel animal est appelé « le vaisseau du désert » ?", "Le chameau"], ["Combien de côtés a un triangle ?", "3"], ["Quelle langue parle-t-on en Argentine ?", "L'espagnol"], ["Quel est le plat national de l'Italie le plus célèbre au monde ?", "La pizza"], ["Quel est le féminin de « roi » ?", "Reine"], ["Combien de grammes dans un kilo ?", "1 000"], ["Quel super-héros a un bouclier étoilé ?", "Captain America"], ["Quel océan sépare l'Europe de l'Amérique ?", "L'Atlantique"], ["Quel est l'organe de la respiration ?", "Les poumons"], ["Quelle est la capitale de la Grèce ?", "Athènes"], ["Quel sport se joue à Wimbledon ?", "Le tennis"], ["Combien de pieds a un alexandrin ?", "12"], ["Quel est le prénom de Zidane ?", "Zinédine"], ["Quel animal est Bambi ?", "Un faon"], ["Quelle est la boisson nationale du Japon à base de riz ?", "Le saké"], ["Combien de joueurs dans une équipe de volley ?", "6"], ["Quel jour vient après mardi ?", "Mercredi"], ["Quelle chanteuse est surnommée « la Môme » ?", "Édith Piaf"], ["Qui a peint « Les Tournesols » ?", "Van Gogh"], ["Quel est le plus grand félin ?", "Le tigre"], ["De quel pays vient le flamenco ?", "L'Espagne"], ["Combien de secondes dans une minute ?", "60"], ["Quelle ville accueille le Festival d'Avignon ?", "Avignon"], ["Quel métal est jaune et précieux ?", "L'or"], ["Quel est le contraire de « léger » ?", "Lourd"], ["Comment s'appelle le bateau de Noé ?", "L'arche"], ["Quel est le symbole chimique de l'oxygène ?", "O"], ["Quel animal tisse une toile ?", "L'araignée"], ["Combien de couleurs dans un arc-en-ciel ?", "7"], ["Quel est le prénom de la reine des neiges ?", "Elsa"], ["Quel est l'aliment de base des Japonais ?", "Le riz"], ["Dans quelle ville se trouve la Sagrada Família ?", "Barcelone"], ["Combien de pattes a un papillon ?", "6"], ["Qui a écrit « Le Petit Prince » ?", "Saint-Exupéry"], ["Quelle est la plus haute montagne du monde ?", "L'Everest"], ["Quel est l'ennemi juré de Batman ?", "Le Joker"], ["Quel est le contraire d'« ouvert » ?", "Fermé"], ["Combien de mois ont 31 jours ?", "7"], ["Quel est le nom de l'hymne européen ?", "L'Ode à la joie"], ["Quel est le premier jour du printemps, à peu près ?", "Le 20 ou 21 mars"], ["Quel animal fait « coin-coin » ?", "Le canard"], ["Quelle est la capitale du Portugal ?", "Lisbonne"], ["Combien font 12 fois 12 ?", "144"], ["Quel est le pays du sushi ?", "Le Japon"], ["Quel légume est orange et long ?", "La carotte"], ["Quelle est la couleur du drapeau de l'Irlande au centre ?", "Blanc"], ["Quel est le nom du cheval de Lucky Luke ?", "Jolly Jumper"], ["Combien de côtés a un octogone ?", "8"], ["Qui chante « Formidable » ?", "Stromae"], ["Quelle partie du corps est protégée par le crâne ?", "Le cerveau"], ["Quel est l'animal le plus grand du monde ?", "La baleine bleue"], ["Quel pays a pour capitale Bruxelles ?", "La Belgique"], ["Quel sport se joue avec un palet sur la glace ?", "Le hockey"], ["Combien d'heures dans une journée ?", "24"], ["Quel est le contraire de « rapide » ?", "Lent"], ["Quel fruit est l'ingrédient principal du guacamole ?", "L'avocat"], ["Quelle planète est entourée des anneaux les plus célèbres ?", "Saturne"], ["Qui a peint « La Joconde » ?", "Léonard de Vinci"], ["Quelle fête célèbre-t-on le 25 décembre ?", "Noël"], ["Combien d'œufs dans une douzaine ?", "12"], ["Quel est le surnom de l'équipe de France de foot ?", "Les Bleus"], ["Quel est le nom du chien de Mickey ?", "Pluto"], ["Quelle est la capitale de la Suisse ?", "Berne"], ["Quelle est la plus grande ville de Suisse ?", "Zurich"], ["Quel animal est connu pour changer de couleur ?", "Le caméléon"], ["Combien de roues a un tricycle ?", "3"], ["Dans quel pays se trouve le Machu Picchu ?", "Le Pérou"], ["Quel est le nom du célèbre magicien de « Harry Potter » à longue barbe ?", "Dumbledore"], ["Quel est le contraire de « haut » ?", "Bas"], ["Quelle mer est si salée qu'on y flotte sans effort ?", "La mer Morte"], ["Quel est le métier de Tintin ?", "Reporter"], ["Combien font 100 divisé par 4 ?", "25"], ["Quel arbre donne les glands ?", "Le chêne"], ["Quel est le nom de la gare la plus fréquentée de Paris ?", "La gare du Nord"], ["Quelle est la capitale de l'Italie ?", "Rome"], ["Quel insecte fabrique le miel ?", "L'abeille"], ["Quel sport pratique Kylian Mbappé ?", "Le football"], ["Combien de cordes a un violon ?", "4"], ["Quel est le nom du pirate ennemi de Peter Pan ?", "Le capitaine Crochet"], ["Quelle couleur est associée à la jalousie en anglais ?", "Le vert"], ["Quel pays a la plus grande population d'Europe ?", "La Russie"], ["Combien de jours en février les années normales ?", "28"], ["Quel est l'hymne national de la France ?", "La Marseillaise"], ["Quel animal est le plus rapide sur terre ?", "Le guépard"], ["De quel pays vient le croissant, à l'origine ?", "L'Autriche"], ["Quel est le plus petit des continents ?", "L'Océanie"], ["Qui a découvert l'Amérique en 1492 ?", "Christophe Colomb"], ["Quel est l'aliment principal du lapin dans les dessins animés ?", "La carotte"], ["Quel est le nom de l'ourson ami de Christopher Robin ?", "Winnie"], ["Combien de pattes a un crabe ?", "10"], ["Quel est le contraire de « vrai » ?", "Faux"], ["Dans quel sport fait-on un « strike » ?", "Le bowling"], ["Quel est le nom de la monnaie du Royaume-Uni ?", "La livre sterling"], ["Quelle est la capitale du Maroc ?", "Rabat"], ["Quelle est la plus grande île de la Méditerranée ?", "La Sicile"], ["Quel est le prénom du créateur de Microsoft, Gates ?", "Bill"], ["Qui a fondé Apple avec Steve Wozniak ?", "Steve Jobs"], ["Quel est le nom de la princesse de « Shrek » ?", "Fiona"], ["Combien de pions a chaque joueur aux échecs ?", "8"], ["Quel est le plus grand désert froid du monde ?", "L'Antarctique"], ["Quel est le contraire de « riche » ?", "Pauvre"], ["Dans quelle ville se trouve le Colisée ?", "Rome"], ["Quel fruit rouge pousse sur un fraisier ?", "La fraise"], ["Combien d'années dure un mandat présidentiel en France ?", "5"], ["Quel est le nom de l'avion supersonique franco-britannique ?", "Le Concorde"], ["Quel est le nom du gardien du château de Poudlard ?", "Hagrid"], ["Quelle est la langue officielle du Brésil ?", "Le portugais"], ["Combien de minutes dure une mi-temps au foot ?", "45"], ["Quel animal est le roi de la savane ?", "Le lion"], ["Quelle couleur est le citron ?", "Jaune"], ["Quel est le plus long os du corps ?", "Le fémur"], ["Quel pays fabrique la Fiat ?", "L'Italie"], ["Quel est le nom du frère de Mario ?", "Luigi"], ["Quel est le contraire de « jour » ?", "Nuit"], ["Quelle est la capitale de l'Égypte ?", "Le Caire"], ["Combien de joueurs dans une équipe de handball sur le terrain ?", "7"], ["Quelle est la planète rouge ?", "Mars"], ["Qui a écrit « Les Trois Mousquetaires » ?", "Alexandre Dumas"], ["Quelle est la capitale de la Russie ?", "Moscou"], ["De quoi est fait le verre, principalement ?", "Du sable"], ["Quel est le nom des habitants de Marseille ?", "Les Marseillais"], ["Combien de points vaut un essai au rugby ?", "5"], ["Quel est le nom du roi des dieux grecs ?", "Zeus"], ["Quel animal est représenté sur le logo de Ferrari ?", "Un cheval"], ["Quel est l'oiseau qui ne vole pas et vit en Antarctique ?", "Le manchot"], ["Quelle couleur obtient-on avec du bleu et du rouge ?", "Violet"], ["Combien d'yeux a une abeille, en tout ?", "5"], ["Qui a chanté « Thriller » ?", "Michael Jackson"], ["Quel est le nom de la tour penchée la plus célèbre ?", "La tour de Pise"], ["Quel est le premier nombre premier ?", "2"], ["Quel est le contraire de « grand » ?", "Petit"], ["Dans quel pays se trouve Sydney ?", "L'Australie"], ["Quel est le nom du meilleur ami de Spirou ?", "Fantasio"], ["Combien de bougies sur une menorah de Hanoukka ?", "9"], ["Quelle est la capitale du Canada ?", "Ottawa"], ["Quel est le plat breton fait de sarrasin ?", "La galette"], ["Combien de joueurs dans une équipe de rugby à XV ?", "15"], ["Qui est le dieu de la mer chez les Romains ?", "Neptune"], ["Quel est l'animal emblème de l'Australie ?", "Le kangourou"], ["Comment appelle-t-on un bébé grenouille ?", "Un têtard"], ["Quel est le contraire d'« ami » ?", "Ennemi"], ["Quelle est la capitale de l'Irlande ?", "Dublin"], ["Quelle est la plus grande planète du système solaire ?", "Jupiter"], ["Quel est le nom de la poupée la plus célèbre de Mattel ?", "Barbie"], ["Quel animal dort la tête en bas ?", "La chauve-souris"], ["Combien de cartes dans un jeu classique sans jokers ?", "52"], ["Quel est le prénom de Picasso ?", "Pablo"], ["Quelle ville est la capitale de la Bretagne ?", "Rennes"], ["Quelle est la capitale de l'Alsace ?", "Strasbourg"], ["Quel légume sert à faire les frites ?", "La pomme de terre"], ["Quel est le nom du héros qui vit à Gotham ?", "Batman"], ["Quelle partie de la plante est sous la terre ?", "Les racines"], ["Combien font 9 fois 9 ?", "81"], ["Quelle ville accueille Roland-Garros ?", "Paris"], ["Quel est le contraire de « propre » ?", "Sale"], ["Quel est le pays du tango ?", "L'Argentine"], ["Quel est le nom de la souris amie de Tom ?", "Jerry"], ["Combien de secondes dans une heure ?", "3 600"], ["Quelle est la capitale de la Norvège ?", "Oslo"], ["Quel instrument a des pédales et 88 touches ?", "Le piano"], ["Quel est le gaz que l'on expire ?", "Le dioxyde de carbone"], ["De quel pays est originaire le reggae ?", "La Jamaïque"], ["Quel est le nom de l'épée du roi Arthur ?", "Excalibur"], ["Quel chiffre romain vaut 10 ?", "X"], ["Quel chiffre romain vaut 50 ?", "L"], ["Quelle est la couleur du cheval blanc d'Henri IV ?", "Blanc"], ["Quel est le nom de la capitale des Pays-Bas ?", "Amsterdam"], ["Combien d'ailes a un papillon ?", "4"], ["Quel est le contraire de « dur » ?", "Mou"], ["Quel pays a gagné la Coupe du monde 1998 ?", "La France"], ["Quel est le nom du petit robot de Pixar qui nettoie la Terre ?", "Wall-E"], ["Quel animal est Scrat dans « L'Âge de glace » ?", "Un écureuil"], ["Quelle ville est surnommée « la Grosse Pomme » ?", "New York"], ["Quel est le nom du savant qui a formulé E = mc² ?", "Einstein"], ["Quel est le métier de Mario ?", "Plombier"], ["Quelle est la capitale de la Pologne ?", "Varsovie"], ["Combien de branches a l'étoile de David ?", "6"], ["Quel fruit dit-on « défendu » au jardin d'Éden ?", "La pomme"], ["Quelle est l'unité de mesure de la puissance électrique ?", "Le watt"], ["Quel animal fait « meuh » ?", "La vache"], ["Combien de jours compte une semaine ?", "7"], ["Dans le conte, qui perd sa pantoufle de verre ?", "Cendrillon"], ["Que dit-on, le plus souvent, en décrochant le téléphone ?", "Allô"], ["Quel fruit est jaune et courbé ?", "La banane"], ["Quel est le contraire de « chaud » ?", "Froid"], ["Que fabriquent les abeilles ?", "Du miel"], ["Quelle saison vient juste après l'été ?", "L'automne"], ["Par où le Père Noël est-il censé passer ?", "La cheminée"], ["Que mange-t-on traditionnellement à la Chandeleur ?", "Des crêpes"], ["Quel instrument a des touches noires et blanches ?", "Le piano"], ["Combien de roues a un vélo classique ?", "2"], ["Que fabrique un boulanger ?", "Du pain"], ["Quel animal est surnommé « le roi des animaux » ?", "Le lion"], ["Quelle couleur obtient-on en mélangeant du bleu et du jaune ?", "Vert"], ["Comment appelle-t-on le petit du chat ?", "Le chaton"], ["Combien y a-t-il de mois dans une année ?", "12"], ["Quel personnage vit dans un ananas au fond de la mer ?", "Bob l'éponge"], ["Quel objet sert à donner l'heure ?", "Une montre"], ["Quel est le pluriel de « cheval » ?", "Chevaux"], ["Combien font 10 + 10 ?", "20"], ["Avec quoi frappe-t-on la balle au tennis ?", "Une raquette"], ["Quel jouet de « Toy Story » dit « Vers l'infini et au-delà ! » ?", "Buzz l'Éclair"], ["Que colle-t-on sur une lettre pour l'envoyer par la poste ?", "Un timbre"], ["Quel animal porte sa coquille sur son dos ?", "L'escargot"], ["Dans quel pays se trouve la tour Eiffel ?", "La France"], ["Que dit-on poliment quand quelqu'un éternue ?", "À tes souhaits"], ["Quel légume fait pleurer quand on l'épluche ?", "L'oignon"], ["Comment s'appelle le chien de Tintin ?", "Milou"], ["Quel est le fruit du pommier ?", "La pomme"], ["Où range-t-on les glaces pour qu'elles ne fondent pas ?", "Au congélateur"], ["Quel est le premier jour de la semaine en France ?", "Le lundi"], ["Combien de pattes a un chien ?", "4"], ["Quelle couleur est le ciel par beau temps ?", "Bleu"], ["De quelle couleur est le feu qui oblige à s'arrêter ?", "Rouge"], ["Que met-on dans une tirelire ?", "De l'argent"], ["Quel est le meilleur ami d'Astérix ?", "Obélix"], ["Combien de bougies faut-il sur le gâteau d'un enfant de 5 ans ?", "5"], ["Comment s'appelle la souris la plus célèbre de Disney ?", "Mickey"], ["Quel sport se joue avec un ballon rond et des buts, à 11 contre 11 ?", "Le football"], ["Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?", "11"], ["Quelle planète est surnommée « la planète rouge » ?", "Mars"], ["En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?", "1969"], ["Quel est le plus grand océan du monde ?", "L'océan Pacifique"], ["Combien de côtés a un hexagone ?", "6"], ["Qui a écrit « Les Misérables » ?", "Victor Hugo"], ["Quelle est la monnaie du Royaume-Uni ?", "La livre sterling"], ["Quel animal est l'emblème de la France ?", "Le coq"], ["Quelle est la formule chimique de l'eau ?", "H₂O"], ["Combien de secondes y a-t-il dans une heure ?", "3 600"], ["Quel pays a la forme d'une botte ?", "L'Italie"], ["Quel est le plus long fleuve de France ?", "La Loire"], ["Combien de joueurs compte une équipe de rugby à XV sur le terrain ?", "15"], ["Sur quelle surface se joue le tournoi de Roland-Garros ?", "La terre battue"], ["Quel organe pompe le sang dans notre corps ?", "Le cœur"], ["Combien de pattes a un insecte ?", "6"], ["Quelle langue parle-t-on au Brésil ?", "Le portugais"], ["Combien de cordes a une guitare classique ?", "6"], ["Quel est le plus grand animal du monde ?", "La baleine bleue"], ["Quelle est la capitale de la Belgique ?", "Bruxelles"], ["Quel super-héros est surnommé « l'Homme d'acier » ?", "Superman"], ["Combien d'années dure un siècle ?", "100"], ["De quoi se nourrit principalement le panda géant ?", "De bambou"], ["À quelle température l'eau bout-elle au niveau de la mer ?", "100 °C"], ["Quel est le plus haut sommet des Alpes ?", "Le mont Blanc"], ["Combien de cases compte un échiquier ?", "64"], ["Dans quel pays se trouvent les pyramides de Gizeh ?", "L'Égypte"], ["Quel est le contraire d'un « synonyme » ?", "Un antonyme"], ["Quel sport pratique Teddy Riner ?", "Le judo"], ["Dans quel sport peut-on réaliser un « smash » et un « ace » ?", "Le tennis"], ["Quel est le féminin de « canard » ?", "La cane"], ["Combien de minutes dure un match de football (hors prolongations) ?", "90"], ["Quelle ville est la capitale de l'Allemagne ?", "Berlin"], ["Quel métal est liquide à température ambiante ?", "Le mercure"], ["Quelle est la capitale de l'Australie ?", "Canberra"], ["En quelle année le mur de Berlin est-il tombé ?", "1989"], ["Qui a composé « Les Quatre Saisons » ?", "Antonio Vivaldi"], ["Combien d'os compte le squelette d'un adulte ?", "206"], ["Quel est le plus petit pays du monde ?", "Le Vatican"], ["Quel est le symbole chimique de l'or ?", "Au"], ["Qui a peint « La Nuit étoilée » ?", "Vincent van Gogh"], ["Quelle langue compte le plus de locuteurs natifs au monde ?", "Le chinois mandarin"], ["Combien de joueurs une équipe de volley-ball aligne-t-elle sur le terrain ?", "6"], ["Quel pays a remporté la Coupe du monde de football 2018 ?", "La France"], ["Qui a été le premier président de la Ve République ?", "Charles de Gaulle"], ["Quelle romancière a créé le détective Hercule Poirot ?", "Agatha Christie"], ["En quelle année a commencé la Révolution française ?", "1789"], ["Quel est le plus long fleuve d'Europe ?", "La Volga"], ["Quelle est la monnaie du Japon ?", "Le yen"], ["Qui a écrit « Roméo et Juliette » ?", "William Shakespeare"], ["Quelle vitamine notre peau fabrique-t-elle grâce au soleil ?", "La vitamine D"], ["Combien de temps met la lumière du Soleil pour atteindre la Terre, environ ?", "8 minutes"], ["Quel pays a offert la statue de la Liberté aux États-Unis ?", "La France"], ["Qui a réalisé le film « Titanic » sorti en 1997 ?", "James Cameron"], ["Quel est l'animal terrestre le plus rapide ?", "Le guépard"], ["De quel pays la peintre Frida Kahlo était-elle originaire ?", "Le Mexique"], ["Combien de cœurs possède une pieuvre ?", "3"], ["Quel élément chimique a pour symbole Fe ?", "Le fer"], ["Quel peintre est célèbre pour sa série des « Nymphéas » ?", "Claude Monet"], ["Qui a découvert la pénicilline ?", "Alexander Fleming"], ["Combien de touches compte un piano classique ?", "88"], ["Quelle ville est surnommée « la Ville rose » ?", "Toulouse"], ["Comment s'appelle le sous-marin du capitaine Nemo ?", "Le Nautilus"], ["Combien de pays membres compte l'Union européenne en 2026 ?", "27"], ["Dans quel sport utilise-t-on un volant ?", "Le badminton"], ["Quel est le plus grand désert chaud du monde ?", "Le Sahara"], ["Qui a peint « Guernica » ?", "Pablo Picasso"], ["Quelle ville a accueilli les Jeux olympiques d'été de 2012 ?", "Londres"], ["Qui a été le premier homme à aller dans l'espace ?", "Youri Gagarine"], ["Combien de cartes compte un jeu de tarot ?", "78"], ["En quelle année l'euro est-il arrivé dans nos porte-monnaie ?", "2002"]];   // [question, réponse]
+const KEY = "tablee_maillon";
+const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5"><rect x="5" y="17" width="20" height="14" rx="7"/><rect x="23" y="17" width="20" height="14" rx="7" opacity=".55"/></g></svg>`;
+const CHAIN = [20, 50, 100, 200, 300, 450, 600, 800, 1000];
+const STAGE = ["play", "final"];
+const RULES = null;
+
+let S = { screen: "home", players: [], secs: 150, sound: true, people: {}, recent: [], game: null };
+function load() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
+  if (!S.game) { if (S.screen !== "home") S.screen = "home"; return; }
+  const g = S.game; if (S.screen === "play" && g.end) { g.left = Math.max(0, g.end - Date.now()); g.end = 0; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, wins: 0, ok: 0, asked: 0, fort: 0, last: 0 }); }
+
+// ---- paysage : écran « tourne ton téléphone » et plein écran quand c'est possible
+(() => {
+  const rot = document.createElement("div"); rot.className = "rot";
+  rot.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="50" r="2.5" fill="currentColor"/></svg>
+    <b>Tourne ton téléphone</b><small>Ce jeu se joue à l'horizontale, le téléphone posé au milieu de la table pour que tout le monde voie.</small>
+    <button class="btn alt" type="button">Rester en vertical</button>`;
+  rot.querySelector("button").onclick = () => document.body.classList.add("portrait-ok");
+  document.body.appendChild(rot);
+})();
+function stageUpd() { document.body.classList.toggle("stage", STAGE.includes(S.screen)); }
+async function goLandscape() {
+  try { const d = document.documentElement; if (d.requestFullscreen && !document.fullscreenElement && !matchMedia("(display-mode: standalone)").matches) await d.requestFullscreen({ navigationUI: "hide" }); } catch (e) {}
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (e) {}
+}
+function leaveLandscape() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+// sons synthétisés
+let AC = null;
+function ac() { if (!S.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, t0, d, type = "sine", v = .16) {
+  const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const fmtE = n => n.toLocaleString("fr-FR") + " €";
+
+const SFX = {
+  ok: () => { tone(880, 0, .18, "triangle", .14); tone(1175, .07, .25, "triangle", .12); },
+  ko: () => tone(160, 0, .35, "sawtooth", .12),
+  bank: () => [523, 784, 1047].forEach((f, i) => tone(f, i * .06, .35, "triangle", .16)),
+  tick: () => tone(1100, 0, .05, "square", .05),
+  end: () => { tone(220, 0, .5, "sawtooth", .12); tone(165, .25, .8, "sawtooth", .12); },
+  vote: () => tone(392, 0, .3, "triangle", .14),
+  out: () => [392, 330, 262, 196].forEach((f, i) => tone(f, i * .25, .5, "triangle", .14)),
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .55, "triangle", .2)),
+};
+function pickQ() {
+  const all = Q.map((q, i) => i); let p = all.filter(i => !S.recent.includes(i));
+  if (!p.length) { S.recent = []; p = all; }
+  const i = p[rnd(p.length)]; S.recent.push(i); if (S.recent.length > Q.length * .85) S.recent.shift(); return i;
+}
+const fmtT = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+// ---------- partie
+function newGame() {
+  S.game = { alive: shuffle(S.players), out: [], round: 0, bank: 0, cur: 0, ended: false, all: S.players.slice(), okTot: {}, askTot: {} };
+  newRound();
+}
+const roundSecs = () => Math.max(60, S.secs - 10 * S.game.round);
+const isLast = () => S.game.alive.length === 3;
+function newRound() {
+  const g = S.game; g.round++;
+  g.chain = 0; g.rbank = 0; g.left = roundSecs() * 1000; g.end = 0; g.q = pickQ(); g.done = false; g.goal = false;
+  g.st = Object.fromEntries(g.alive.map(n => [n, { ok: 0, ko: 0, banked: 0 }]));
+  g.cur = g.cur % g.alive.length;
+  go("rIntro");
+}
+const curName = () => S.game.alive[S.game.cur % S.game.alive.length];
+const chainVal = () => S.game.chain ? CHAIN[S.game.chain - 1] : 0;
+function startClock() { const g = S.game; g.end = Date.now() + g.left; g.left = 0; }
+function answer(ok) {
+  const g = S.game, nm = curName(), st = g.st[nm]; if (g.done) return;
+  if (!g.end) startClock();
+  g.okTot[nm] = (g.okTot[nm] || 0) + (ok ? 1 : 0); g.askTot[nm] = (g.askTot[nm] || 0) + 1;
+  if (ok) {
+    st.ok++; g.chain++; SFX.ok(); buzz(20);
+    if (g.chain >= CHAIN.length) { g.rbank += CHAIN[CHAIN.length - 1]; st.banked += CHAIN[CHAIN.length - 1]; g.chain = 0; g.goal = true; return endRound(); }
+  } else { st.ko++; g.chain = 0; SFX.ko(); buzz([60, 40, 60]); }
+  g.cur = (g.cur + 1) % g.alive.length; g.q = pickQ(); save(); render();
+}
+function bankIt() {
+  const g = S.game; if (g.done || !g.chain) return;
+  const v = chainVal(); g.rbank += v; g.st[curName()].banked += v; g.chain = 0; SFX.bank(); buzz([20, 30, 20]); save(); render();
+}
+function endRound() {
+  const g = S.game; if (g.done) return; g.done = true; g.end = 0;
+  g.lost = chainVal(); g.chain = 0;
+  g.mult = isLast() ? 2 : 1; g.gain = g.rbank * g.mult; g.bank += g.gain;
+  const ranked = g.alive.slice().sort((a, b) => g.st[b].ok - g.st[a].ok || g.st[b].banked - g.st[a].banked || g.st[a].ko - g.st[b].ko);
+  g.fort = ranked[0]; g.faible = ranked[ranked.length - 1];
+  SFX.end(); buzz([200, 80, 200]); go("rEnd");
+}
+// vote secret : le téléphone passe de main en main
+function startVote() { const g = S.game; g.votes = {}; g.vi = 0; go("vPass"); }
+function vote(target) {
+  const g = S.game, voter = g.alive[g.vi]; g.votes[voter] = target; SFX.vote(); buzz(25); g.vi++;
+  go(g.vi >= g.alive.length ? "reveal" : "vPass");
+}
+function tally() { const t = {}; for (const v of Object.values(S.game.votes)) t[v] = (t[v] || 0) + 1; return t; }
+function afterReveal() {
+  const g = S.game, t = tally(), max = Math.max(...Object.values(t)), top = Object.keys(t).filter(n => t[n] === max);
+  if (top.length > 1) { g.tied = top; go("tie"); return; }
+  eliminate(top[0]);
+}
+function eliminate(nm) {
+  const g = S.game; g.gone = nm; g.out.push(nm);
+  const i = g.alive.indexOf(nm); g.alive.splice(i, 1); if (g.cur > i) g.cur--; g.cur = g.cur % g.alive.length;
+  SFX.out(); buzz([300]); go("out");
+}
+function nextAfterOut() { const g = S.game; if (g.alive.length <= 2) return startFinal(); newRound(); }
+// finale : 5 questions chacun, puis mort subite
+function startFinal() {
+  const g = S.game, [a, b] = g.alive, fa = g.fortFinal = (g.okTot[a] || 0) >= (g.okTot[b] || 0) ? a : b;
+  g.fin = { p: [fa, fa === a ? b : a], res: [[], []], turn: 0, q: pickQ() };
+  go("fIntro");
+}
+function finAnswer(ok) {
+  const g = S.game, f = g.fin, p = f.turn % 2; if (f.winner) return;
+  f.res[p].push(ok); ok ? SFX.ok() : SFX.ko(); buzz(ok ? 20 : [60, 40, 60]); f.turn++; f.q = pickQ();
+  const [ra, rb] = f.res, sa = ra.filter(Boolean).length, sb = rb.filter(Boolean).length, na = ra.length, nb = rb.length;
+  let w = null;
+  if (na <= 5 && nb <= 5) {   // manche normale : arrêt dès que c'est mathématiquement plié
+    if (sa > sb + (5 - nb)) w = 0; else if (sb > sa + (5 - na)) w = 1;
+    else if (na === 5 && nb === 5 && sa !== sb) w = sa > sb ? 0 : 1;
+  } else if (na === nb && ra[na - 1] !== rb[nb - 1]) w = ra[na - 1] ? 0 : 1;   // mort subite, par paires
+  if (w !== null) { f.winner = f.p[w]; setTimeout(() => go("end"), 900); finishStats(); }
+  save(); render();
+}
+function finishStats() {
+  const g = S.game, now = Date.now();
+  for (const nm of g.all) { const p = person(nm); p.games++; p.last = now; p.ok += g.okTot[nm] || 0; p.asked += g.askTot[nm] || 0; }
+  person(g.fin.winner).wins++; g.ended = true; SFX.win();
+}
+
+// ---------- écrans
+const app = document.getElementById("app"), sheet = document.getElementById("sheet");
+function go(s) { S.screen = s; save(); render(); scrollTo(0, 0); }
+const sw = on => `<i class="sw ${on ? "on" : ""}"></i>`;
+function chainHTML() {
+  const g = S.game;
+  return `<div class="chain">${CHAIN.slice().reverse().map((v, k) => { const i = CHAIN.length - 1 - k;
+    return `<div class="link ${i < g.chain ? "lit" : ""} ${i === g.chain ? "next" : ""}">${fmtE(v)}</div>`; }).join("")}
+    <div class="bankbox"><small>Banque</small><b>${fmtE(g.rbank)}</b></div></div>`;
+}
+function render() {
+  const g = S.game; let h = "";
+  switch (S.screen) {
+    case "home": {
+      const ok = S.players.length >= 3;
+      h = `<a class="backmenu" href="../">‹ Menu</a><div class="brand"><span class="mark">${MARK}</span><div class="logo">Le Maillon <i>faible</i></div></div>
+        <div class="sub" style="margin-top:0">Vous formez une chaîne : enchaînez les bonnes réponses et criez « Banque ! » au bon moment. À la fin de chaque manche, vous votez pour éliminer le maillon faible. Idéal à 8.</div>
+        <div class="teambox"><div class="teamhead"><span>Les candidats</span><small>${S.players.length} / 12</small></div>
+          <div class="chips2">${S.players.map((n, k) => `<button class="pchip" data-a="rm" data-v="${k}">${av(n)}<span>${esc(n)}</span><i>×</i></button>`).join("")}${S.players.length < 12 ? `<button class="pchip add" data-a="add">+ Ajouter</button>` : ""}</div></div>
+        <div class="box">
+          <div class="line"><div class="name">Première manche<small>Puis 10 secondes de moins à chaque manche</small></div>${step("secs", fmtT(S.secs * 1000))}</div>
+          <button class="line toggle" data-a="sound"><span class="name">Sons<small>Bonnes réponses, banque, chrono</small></span>${sw(S.sound)}</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Il faut au moins 3 candidats"}</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+    case "rIntro": {
+      h = `<div class="spacer"></div><div class="reveal place"><div class="roundnum">${g.round}</div><div class="label">Manche ${g.round} · ${plural(g.alive.length, "candidat")}</div>
+          <div class="place-name">${fmtT(g.left)}</div>
+          <div class="hint">${isLast() ? "Dernière manche avant la finale : la banque compte double !" : `Objectif : ${fmtE(CHAIN[CHAIN.length - 1])} à la banque.`} Le téléphone passe de main en main : celui qui le tient lit la question au candidat suivant.</div>
+          <div class="hint"><b>${esc(curName())}</b> commence.${g.bank ? ` Cagnotte : ${fmtE(g.bank)}.` : ""}</div></div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="startR">Lancer le chrono</button>`;
+      break;
+    }
+    case "play": {
+      const nm = curName(), ms = g.end ? Math.max(0, g.end - Date.now()) : g.left, q = Q[g.q];
+      h = `<div class="stagegrid mf">${chainHTML()}
+        <div class="mmain">
+          <div class="mtop"><span class="mround">Manche ${g.round}</span><b class="mclock ${ms < 10000 ? "low" : ""}" id="mclock">${fmtT(ms)}</b><span class="mtot">Cagnotte ${fmtE(g.bank)}</span></div>
+          <div class="mwho">${av(nm)}<span><small>Question pour</small>${esc(nm)}</span></div>
+          <div class="mq">${esc(q[0])}</div>
+          <div class="mans">Réponse : <b>${esc(q[1])}</b></div>
+          <div class="mbtns"><button class="btn bankbtn" data-a="bank" ${g.chain ? "" : "disabled"}>Banque ! ${g.chain ? fmtE(chainVal()) : ""}</button>
+            <button class="btn bad" data-a="ko">✕ Faux</button><button class="btn good" data-a="ok">✓ Juste</button></div>
+          ${g.end ? "" : `<div class="hint" style="text-align:center">Le chrono démarre à la première réponse.</div>`}
+        </div></div>`;
+      break;
+    }
+    case "rEnd": {
+      const rows = g.alive.slice().sort((a, b) => g.st[b].ok - g.st[a].ok || g.st[b].banked - g.st[a].banked);
+      h = `<div class="endhead main"><div class="label">${g.goal ? "Objectif atteint !" : "Le temps est écoulé"}</div><h2>${fmtE(g.gain)} en banque</h2>
+          <div class="label">${g.mult > 1 ? `Banque doublée · ` : ""}${g.lost ? `${fmtE(g.lost)} perdus dans la chaîne · ` : ""}cagnotte ${fmtE(g.bank)}</div></div>
+        <div class="box">${rows.map(n => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}${n === g.fort ? ` <em class="tag fort">maillon fort</em>` : ""}${n === g.faible ? ` <em class="tag faible">maillon faible ?</em>` : ""}</span>
+          <small style="color:var(--muted)">${plural(g.st[n].ok, "bonne réponse")} · ${plural(g.st[n].ko, "erreur")} · ${fmtE(g.st[n].banked)} mis en banque</small></span></div>`).join("")}</div>
+        <div class="hint" style="text-align:center">Statistiquement, le maillon fort est <b>${esc(g.fort)}</b> et le maillon faible est <b>${esc(g.faible)}</b>. Mais c'est vous qui votez !</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="vote">Passer au vote</button>`;
+      break;
+    }
+    case "vPass": {
+      const v = g.alive[g.vi];
+      h = `<div class="label" style="text-align:center">Vote secret · ${g.vi + 1} / ${g.alive.length}</div><div class="spacer"></div>
+        <div class="reveal">${av(v, "xl")}<div class="label">Au tour de voter</div><div class="place-name">${esc(v)}</div><div class="hint">Prends le téléphone, les autres ne regardent pas.</div></div>
+        <div class="spacer"></div><button class="btn" data-a="see">Je suis ${esc(v)}</button>`;
+      break;
+    }
+    case "vote": {
+      const v = g.alive[g.vi];
+      h = `<h2>${esc(v)}, qui est le maillon faible ?</h2><div class="vgrid">${g.alive.filter(n => n !== v).map(n => `<button class="vbtn" data-a="voteFor" data-v="${esc(n)}">${av(n)}<span>${esc(n)}</span></button>`).join("")}</div>`;
+      break;
+    }
+    case "reveal": {
+      const order = g.alive.slice(), t = tally();
+      h = `<h2>Les votes</h2><div class="votes" id="votes">${order.map((v, k) => `<div class="vcard" style="--d:${(k * .9).toFixed(1)}s"><small>${esc(v)}</small><b>${esc(g.votes[v])}</b></div>`).join("")}</div>
+        <div class="tally" style="--d:${(order.length * .9).toFixed(1)}s">${Object.entries(t).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<span>${esc(n)} <b>${c}</b></span>`).join("")}</div>
+        <div class="spacer"></div><button class="btn late" style="--d:${(order.length * .9 + .3).toFixed(1)}s" data-a="afterReveal">Résultat</button>`;
+      break;
+    }
+    case "tie": {
+      const fort = g.fort, choices = g.tied.filter(n => n !== fort);
+      h = `<h2>Égalité !</h2><div class="sub">${g.tied.map(esc).join(", ")} ont autant de voix. <b>${esc(fort)}</b>, le maillon fort, tranche.</div>
+        <div class="vgrid">${(choices.length ? choices : g.tied).map(n => `<button class="vbtn" data-a="elim" data-v="${esc(n)}">${av(n)}<span>${esc(n)}</span></button>`).join("")}</div>`;
+      break;
+    }
+    case "out": {
+      h = `<div class="spacer"></div><div class="reveal outcard">${av(g.gone, "xl")}<div class="place-name">${esc(g.gone)}</div>
+          <div class="bye">Vous êtes le maillon faible.<br><b>Au revoir !</b></div></div>
+        <div class="spacer"></div><button class="btn" data-a="nextOut">${g.alive.length <= 2 ? "Place à la finale" : `Manche ${g.round + 1}`}</button>`;
+      break;
+    }
+    case "fIntro": {
+      const [a, b] = g.fin.p;
+      h = `<div class="spacer"></div><div class="reveal place"><div class="roundnum">★</div><div class="label">La finale · ${fmtE(g.bank)} en jeu</div>
+          <div class="place-name">${esc(a)} contre ${esc(b)}</div><div class="hint">5 questions chacun, en alternance. Le meilleur score emporte toute la cagnotte. En cas d'égalité : mort subite. ${esc(a)}, maillon fort, commence.</div></div>
+        <div class="spacer"></div><button class="btn" data-a="finGo">C'est parti</button>`;
+      break;
+    }
+    case "final": {
+      const f = g.fin, p = f.turn % 2, nm = f.p[p], q = Q[f.q];
+      const dots = k => { const r = f.res[k], n = Math.max(5, r.length + (k < p ? 0 : 0)); return [...Array(Math.max(5, f.res[0].length, f.res[1].length))].map((_, i) => `<i class="${r[i] === true ? "y" : r[i] === false ? "n" : ""}"></i>`).join(""); };
+      h = `<div class="stagegrid mf">
+        <div class="fscore">${f.p.map((n, k) => `<div class="fp ${k === p && !f.winner ? "on" : ""} ${f.winner === n ? "win" : ""}">${av(n)}<b>${esc(n)}</b><div class="dots">${dots(k)}</div></div>`).join("")}
+          <div class="bankbox"><small>Cagnotte</small><b>${fmtE(g.bank)}</b></div></div>
+        <div class="mmain">
+          ${f.winner ? `<div class="mq big">${esc(f.winner)} remporte ${fmtE(g.bank)} !</div>` : `
+          <div class="mwho">${av(nm)}<span><small>Question pour</small>${esc(nm)}</span></div>
+          <div class="mq">${esc(q[0])}</div><div class="mans">Réponse : <b>${esc(q[1])}</b></div>
+          <div class="mbtns two"><button class="btn bad" data-a="fko">✕ Faux</button><button class="btn good" data-a="fok">✓ Juste</button></div>`}
+        </div></div>`;
+      break;
+    }
+    case "end": {
+      const f = g.fin;
+      h = `<div class="endhead main"><div class="label">Le Maillon faible</div><h2>${esc(f.winner)} gagne ${fmtE(g.bank)} !</h2><div class="label">Le maillon le plus fort de la soirée</div></div>
+        <div class="box">${[f.winner, f.p.find(n => n !== f.winner), ...g.out.slice().reverse()].map((n, k) => `<div class="res"><span class="rank ${k === 0 ? "top" : ""}">${k + 1}</span>${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(g.okTot[n] || 0, "bonne réponse")}</small></span></div>`).join("")}</div>
+        <div class="spacer"></div><button class="btn" data-a="play">Rejouer</button>
+        <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="home">Accueil</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+  }
+  app.innerHTML = h; stageUpd();
+}
+
+let addQ = "";
+function openSheet(kind) {
+  if (!kind) { sheet.innerHTML = ""; return; }
+  let inner;
+  if (kind === "rules") inner = `<h2>Les règles</h2><div class="rules">
+    <p>Les candidats forment une <b>chaîne</b>. Chacun répond à son tour : chaque bonne réponse fait monter la chaîne (${CHAIN.map(fmtE).join(", ")}).</p>
+    <p>Une mauvaise réponse <b>casse la chaîne</b> : tout ce qui n'est pas en banque est perdu. Pour sécuriser, crie <b>« Banque ! »</b> avant ta question.</p>
+    <p>Le téléphone passe de main en main : celui qui le tient lit la question au candidat suivant et touche Juste ou Faux.</p>
+    <p>Chaque manche dure ${fmtT(S.secs * 1000)} au départ, puis 10 secondes de moins à chaque fois. La manche s'arrête aussi si la chaîne atteint le sommet.</p>
+    <p>À la fin de la manche, <b>vote secret</b> : le téléphone passe à chacun pour désigner le maillon faible. En cas d'égalité, le maillon fort tranche.</p>
+    <p>La dernière manche à trois compte double. <b>Finale</b> à deux : 5 questions chacun, puis mort subite. Le gagnant emporte toute la cagnotte.</p></div><button class="btn" data-a="close">Compris</button>`;
+  else if (kind === "board") { const list = Object.entries(S.people).filter(([, p]) => p.games).sort((a, b) => b[1].wins - a[1].wins || pct(b[1].ok, b[1].asked) - pct(a[1].ok, a[1].asked));
+    inner = `<h2>Records</h2><div class="box">${list.map(([n, p]) => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(p.wins, "victoire")} sur ${plural(p.games, "partie")} · ${pct(p.ok, p.asked)} % de bonnes réponses</small></span></div>`).join("") || `<div class="empty">Pas encore de partie.</div>`}</div><button class="btn" data-a="close">OK</button>`; }
+  else inner = `<h2>Ajouter des candidats</h2><input id="aq" type="text" maxlength="16" placeholder="Cherche ou écris un prénom" value="${esc(addQ)}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <div class="list" id="al">${nameList(addQ, S.players, S.people, "addName")}</div><button class="btn" data-a="close">OK</button>`;
+  sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true">${inner}</div></div>`;
+  const aq = document.getElementById("aq");
+  if (aq) { aq.oninput = () => { addQ = aq.value; document.getElementById("al").innerHTML = nameList(addQ, S.players, S.people, "addName"); };
+    aq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (aq.value.trim()) addName(exactName(aq.value.trim(), S.people)); } }; }
+}
+function addName(n) { if (S.players.length >= 12 || S.players.includes(n)) return; S.players.push(n); person(n).last = Date.now(); addQ = ""; save(); render(); openSheet("add"); const aq = document.getElementById("aq"); if (aq) aq.focus(); }
+
+const A = {
+  add: () => { addQ = ""; openSheet("add"); }, addName: v => addName(v),
+  rm: v => { S.players.splice(+v, 1); save(); render(); },
+  secs: d => { S.secs = Math.max(60, Math.min(240, S.secs + 10 * d)); save(); render(); },
+  sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.ok(); },
+  play: () => { if (S.players.length < 3) return; wake(); ac(); goLandscape(); newGame(); },
+  startR: () => { goLandscape(); go("play"); },
+  ok: () => answer(true), ko: () => answer(false), bank: () => bankIt(),
+  vote: () => startVote(), see: () => { buzz(15); go("vote"); }, voteFor: v => vote(v),
+  afterReveal: () => afterReveal(), elim: v => eliminate(v), nextOut: () => nextAfterOut(),
+  finGo: () => { goLandscape(); go("final"); }, fok: () => finAnswer(true), fko: () => finAnswer(false),
+  home: () => { if (S.game && S.game.ended) S.game = null; leaveLandscape(); go("home"); },
+  board: () => openSheet("board"), rules: () => openSheet("rules"), close: () => openSheet(null),
+  bg: (v, e) => { if (e.target.classList.contains("sheet")) openSheet(null); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+let lastS = -1;
+setInterval(() => {
+  const g = S.game; if (!g || S.screen !== "play" || !g.end) return;
+  const ms = Math.max(0, g.end - Date.now()), el = document.getElementById("mclock"), s = Math.ceil(ms / 1000);
+  if (el) { el.textContent = fmtT(ms); el.classList.toggle("low", ms < 10000); }
+  if (s !== lastS && s <= 5 && s > 0) SFX.tick(); lastS = s;
+  if (ms <= 0) endRound();
+}, 200);
+load(); render();
+
+
+
+</script>
+<script>
+// une seule appli : un seul service worker à la racine
+if ("serviceWorker" in navigator) addEventListener("load", async () => {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope !== new URL("../", location).href) r.unregister(); } catch (e) {}
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+});
+</script>
+<!-- xq: bouton quitter commun -->
+<button id="xq" type="button" aria-label="Quitter la partie" hidden>✕</button>
+<style>
+#xq { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); color: var(--ink, #111); font: 600 1rem Fredoka, system-ui, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+#xq.sure { background: #ef4444; color: #fff; font-size: .9rem; }
+#xq[hidden] { display: none; }
+</style>
+<script>
+(() => {
+  const b = document.getElementById("xq"), app = document.getElementById("app");
+  const SKIP = ["home", "board", "stats", "rules", "playing", "count"];
+  let t;
+  const reset = () => { b.classList.remove("sure"); b.textContent = "✕"; };
+  function upd() {
+    const sc = typeof S !== "undefined" ? S.screen : "home";
+    const has = app.querySelector('[data-a="quit"], [data-a="home"], a[href="../"]');
+    b.hidden = SKIP.includes(sc) || !!has;
+    if (b.hidden) reset();
+  }
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Quitter la partie ?"; clearTimeout(t); t = setTimeout(reset, 3000); return; }
+    try { S.game = null; S.screen = "home"; save(); } catch (e) {}
+    location.reload();
+  });
+  new MutationObserver(upd).observe(app, { childList: true, subtree: true });
+  upd();
+})();
+</script>
+<script id="polish-js">
+(() => {
+  const app = document.getElementById("app"); if (!app) return;
+  const key = () => { try { const g = S.game; return S.screen + "|" + (g ? (g.turn ?? g.round ?? "") + "/" + (g.deal ?? g.gi ?? "") : ""); } catch (e) { return null; } };
+  const deco = () => { const b = app.querySelector(".brand"); if (!b || b.querySelector(".wm")) return; const s = b.querySelector(".mark svg"); if (!s) return;
+    for (const c of ["wm", "wm wl"]) { const x = s.cloneNode(true); x.setAttribute("class", c); x.setAttribute("aria-hidden", "true"); b.prepend(x); } };
+  let last = key(); deco();
+  new MutationObserver(() => { deco(); const k = key(); if (k === null || k === last) return; last = k;
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }).observe(app, { childList: true });
+  app.addEventListener("animationend", e => { if (e.target === app) app.classList.remove("enter"); });
+})();
+addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
+addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+</script>
+</body>
+</html>
