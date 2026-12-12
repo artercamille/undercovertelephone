@@ -355,6 +355,7 @@ html { overscroll-behavior: none; }
 body.full { overflow: hidden; }
 .backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
 </style>
+<script id="avph">function avPh(nm){try{if(!window.__ph)window.__ph=JSON.parse(localStorage.getItem("tablee_photos")||"{}");var u=window.__ph[nm];return u?";background:url("+u+") center/cover;color:transparent":""}catch(e){return""}}</script>
 <style id="polish">
 /* finition commune : fond d'ambiance, profondeur, transitions */
 :root { --line: rgba(20, 20, 30, .07); }
@@ -442,7 +443,7 @@ const KEY = "tablee_roue";
 const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#fff" opacity=".3"/><g fill="#fff"><path d="M24 24 L24.0 5.0 A19 19 0 0 1 33.5 7.5Z"/><path d="M24 24 L40.5 14.5 A19 19 0 0 1 43.0 24.0Z"/><path d="M24 24 L40.5 33.5 A19 19 0 0 1 33.5 40.5Z"/><path d="M24 24 L24.0 43.0 A19 19 0 0 1 14.5 40.5Z"/><path d="M24 24 L7.5 33.5 A19 19 0 0 1 5.0 24.0Z"/><path d="M24 24 L7.5 14.5 A19 19 0 0 1 14.5 7.5Z"/></g><circle cx="24" cy="24" r="5" fill="#f59e0b"/><path d="M24 1l4 7h-8z" fill="#fde68a"/></svg>`;
 const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
 const TEAMS = [{ name: "Rouge", c: "#ef4444", c2: "#be123c" }, { name: "Bleue", c: "#3b82f6", c2: "#1d4ed8" }, { name: "Verte", c: "#22c55e", c2: "#15803d" }, { name: "Jaune", c: "#eab308", c2: "#a16207" }];
-const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs"];
 const SEG = [300, 500, "BQ", 250, 400, 200, 700, "PASSE", 150, 600, 350, 1000, 250, "BQ", 450, 200, 800, 300, "PASSE", 500, 150, 400, 250, 600];
 const SEGC = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#f97316"];
 const VOWELS = "AEIOUY", CONS = "BCDFGHJKLMNPQRSTVWXZ", VOWEL_COST = 200, MIN_WIN = 300, RAPID = 500, COLS = 14, ROWS = 4;
@@ -465,7 +466,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 const fold = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
 function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}${avPh(nm)}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
 const plural = (n, w) => `${n} ${w}${Math.abs(n) > 1 ? "s" : ""}`;
 const rnd = n => Math.random() * n | 0;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };

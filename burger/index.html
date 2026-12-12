@@ -289,6 +289,7 @@ html { overscroll-behavior: none; }
 body.full { overflow: hidden; }
 .backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
 </style>
+<script id="avph">function avPh(nm){try{if(!window.__ph)window.__ph=JSON.parse(localStorage.getItem("tablee_photos")||"{}");var u=window.__ph[nm];return u?";background:url("+u+") center/cover;color:transparent":""}catch(e){return""}}</script>
 <style id="polish">
 /* finition commune : fond d'ambiance, profondeur, transitions */
 :root { --line: rgba(20, 20, 30, .07); }
@@ -386,7 +387,7 @@ const PHASES = [
   { t: "Menus", d: "L'équipe en retard choisit son menu en premier : 6 questions sur un thème. 1 miam par bonne réponse." },
   { t: "L'Addition", d: "Questions rapides contre la montre. Un joueur de l'autre équipe lit. 1 miam par bonne réponse." },
 ];
-const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs"];
 const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21c0-8 7-13 16-13s16 5 16 13z" fill="#fff"/><rect x="6" y="24" width="36" height="5" rx="2.5" fill="#fde68a"/><rect x="7" y="31" width="34" height="5" rx="2.5" fill="#fff" opacity=".85"/><path d="M8 38h32a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#fff"/></svg>`;
 
 let S = { screen: "home", level: 1, nNug: 5, addSecs: 45, teams: [[], []], people: {}, recent: { n: [], s: [], m: [], a: [] }, game: null };
@@ -407,7 +408,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}${avPh(nm)}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
 const plural = (n, w) => `${n} ${w}${Math.abs(n) > 1 ? "s" : ""}`;
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, wins: 0, miams: 0, last: 0 }); }
