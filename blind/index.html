@@ -390,6 +390,11 @@ html #xq.sure { border-color: transparent; }
 .reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
   animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
 @keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+/* mode soirée : retour au classement */
+#sopill { position: fixed; z-index: 70; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 10px;
+  border-radius: 99px; font-weight: 600; font-size: .8rem; color: #fff; text-decoration: none; background: linear-gradient(135deg, #f59e0b, #9333ea); box-shadow: 0 8px 20px -8px rgba(147, 51, 234, .8); }
+#sopill svg { width: 16px; height: 16px; } #sopill b { padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.22); }
+@media (orientation: landscape) and (max-height: 500px) { #sopill { top: auto; bottom: 10px; right: 12px; } }
 </style>
 </head>
 <body>
@@ -398,7 +403,7 @@ html #xq.sure { border-color: transparent; }
 <script>
 // ---------- outils communs à tous les jeux Tablée
 const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
-const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree"];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
@@ -701,6 +706,15 @@ if ("serviceWorker" in navigator) addEventListener("load", async () => {
 })();
 addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
 addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+// ---- mode soirée : un bouton pour revenir au classement depuis le jeu en cours
+(() => {
+  let so = null; try { so = JSON.parse(localStorage.getItem("tablee_soiree") || "null"); } catch (e) {}
+  const f = location.pathname.split("/").filter(Boolean).pop();
+  if (!so || !so.so || !so.so.active || !so.so.pending || so.so.pending.f !== f) return;
+  const a = document.createElement("a"); a.href = "../soiree/"; a.id = "sopill";
+  a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="13" width="3" height="4" fill="currentColor"/><rect x="7" y="17" width="10" height="3" rx="1" fill="currentColor"/></svg><span>Soirée · jeu ${so.so.i + 1}/${so.so.prog.length}</span><b>Terminer ›</b>`;
+  document.body.appendChild(a);
+})();
 </script>
 </body>
 </html>

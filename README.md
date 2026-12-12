@@ -25,6 +25,7 @@ Des jeux de soirée dans une seule appli, avec **un seul téléphone** pour tout
 | **Tabou** | Fais deviner le mot sans dire les mots interdits | 4 et plus | 462 cartes |
 | **Les Z'amours** | En couple ou entre potes : l'un répond en secret, l'autre devine. 2 manches et une finale « Qui de vous deux ? » en 60 s | 2 à 12 (par duos) | 108 questions (dont 22 de couple) et 79 en finale |
 | **Burger Quiz** | Ketchup contre Mayo : Nuggets, Sel ou poivre, Menus, Addition | 2 et plus | 2 niveaux (Facile, Corsé) : 225 Nuggets, 26 Sel ou poivre, 30 Menus, 311 Additions |
+| **Mode soirée** | Les joueurs saisis une fois, un programme de jeux proposé selon le nombre (avec une grande finale), joueurs déjà inscrits dans chaque jeu, gagnants repérés automatiquement, classement et podium final | 2 à 16 | — |
 | **La Roue de la fortune** | En équipes, téléphone à l'horizontale : roue animée, consonnes, voyelles à 200 €, banqueroute, énigmes rapides au buzzer, dernière manche doublée | 2 équipes et + | 156 énigmes |
 | **Le Maillon faible** | Chaîne de 20 € à 1 000 €, « Banque ! », chrono par manche, vote secret pour éliminer, finale à deux en mort subite | 3 à 12 | 340 questions éclair |
 | **Money Drop** | 250 000 € en liasses de 5 000 € à répartir sur les trappes (4, puis 3, puis 2), une trappe toujours vide, ouverture une par une | 2 équipes et + | 232 questions |
