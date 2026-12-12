@@ -560,7 +560,8 @@ const STAGE = ["ask"], CHRONOS = [0, 30, 45], TIMED = 10;   // chrono sur les 10
   rot.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="50" r="2.5" fill="currentColor"/></svg>
     <b>Tourne ton téléphone</b><small>Ce jeu se joue à l'horizontale, le téléphone posé au milieu de la table pour que tout le monde voie.</small>
     <button class="btn alt" type="button">Rester en vertical</button>`;
-  rot.querySelector("button").onclick = () => document.body.classList.add("portrait-ok");
+  rot.querySelector("button").onclick = () => { document.body.classList.add("portrait-ok"); try { sessionStorage.setItem("tablee_portrait", "1"); } catch (e) {} };
+  try { if (sessionStorage.getItem("tablee_portrait")) document.body.classList.add("portrait-ok"); } catch (e) {}
   document.body.appendChild(rot);
 })();
 function stageUpd() { document.body.classList.toggle("stage", STAGE.includes(S.screen)); }
