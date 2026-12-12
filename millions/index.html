@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6d28d9">
+<meta name="theme-color" content="#05041a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -236,6 +236,71 @@ canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events
 .btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
 .res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
 
+.rot { display: none; position: fixed; inset: 0; z-index: 90; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center;
+  background: radial-gradient(120% 70% at 50% 0%, var(--bg-2), var(--bg) 70%); }
+.rot svg { width: 96px; height: 96px; animation: rotph 2.4s ease-in-out infinite; color: var(--accent); }
+@keyframes rotph { 0%, 18% { rotate: 0deg; } 45%, 70% { rotate: -90deg; } 100% { rotate: 0deg; } }
+.rot b { font-size: 1.5rem; } .rot small { color: var(--muted); max-width: 30ch; line-height: 1.35; }
+.rot .btn { width: auto; padding: 0 22px; min-height: 46px; font-size: .95rem; }
+@media (orientation: portrait) { body.stage:not(.portrait-ok) .rot { display: flex; } }
+.stagegrid { display: grid; gap: 12px; flex: 1; min-height: 0; }
+@media (orientation: landscape) {
+  body.stage .app { max-width: none; width: 100%; height: 100dvh; min-height: 0; overflow: hidden; gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  body.stage .app { padding-left: max(58px, calc(env(safe-area-inset-left) + 48px)); }
+  body.stage #xq { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); height: 38px; min-width: 38px; padding: 0 10px; }
+  body:not(.stage) .app { max-width: 560px; }
+}
+
+html:root:root:root { --bg: #05041a; --bg-2: #1e1b5a; --surface: rgba(255,255,255,.07); --surface-2: rgba(255,255,255,.12); --panel: color-mix(in srgb, #1e1b5a 70%, #000);
+  --ink: #f6f7fb; --muted: #a9b1cc; --line: rgba(196, 181, 253, .18); --accent: #8b5cf6; --accent-2: #4338ca; --glow: rgba(139, 92, 246, .38); --shadow: 0 14px 34px -14px rgba(0,0,0,.7); --under: #fb4d6d; color-scheme: dark; }
+html body { background: radial-gradient(110% 70% at 50% -10%, #1e1b5a, #05041a 70%) fixed, #05041a; color: var(--ink); }
+html body::before { opacity: .9; }
+html body :is(.box, .teambox, .reveal, .tile, .list) { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -20px rgba(0,0,0,.8); }
+html body .sheet > div { background: linear-gradient(180deg, color-mix(in srgb, #1e1b5a 85%, #fff 4%), #05041a); }
+html body input[type=text] { background: rgba(0,0,0,.3); color: var(--ink); border-color: var(--line); }
+html body .btn.alt, html body .btn.soft { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); }
+html body .pchip { background: rgba(255,255,255,.07); }
+html body .step button { background: rgba(255,255,255,.07); color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+html body .line { border-top-color: rgba(255,255,255,.07); }
+html body .backmenu, html body .link { color: #c9cfe6; }
+
+html body .btn:not(.alt):not(.soft):not(.good):not(.bad) { background: linear-gradient(180deg, #fde68a, #f59e0b 55%, #d97706); color: #2a1602; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 10px 24px -10px rgba(245, 158, 11, .7); }
+html body .brand { background: radial-gradient(120% 95% at 50% 0%, #4c1d95, #1e1b5a 55%, #0b0a2a); box-shadow: inset 0 0 0 2px rgba(203, 213, 225, .55), 0 24px 50px -20px rgba(139, 92, 246, .6); }
+html body .brand .logo i { color: #fde68a; }
+html body::after { content: ""; position: fixed; inset: -10% -20% 30%; z-index: -1; pointer-events: none; transform-origin: 50% 0; mix-blend-mode: screen;
+  background: conic-gradient(from 168deg at 20% 0%, transparent 0deg, rgba(196, 181, 253, .12) 7deg, transparent 15deg), conic-gradient(from 178deg at 80% 0%, transparent 0deg, rgba(196, 181, 253, .12) 8deg, transparent 16deg);
+  animation: mbeams 8s ease-in-out infinite alternate; }
+@keyframes mbeams { from { transform: skewX(-4deg); opacity: .7; } to { transform: skewX(4deg); opacity: 1; } }
+.line.col { flex-direction: column; align-items: stretch; gap: 10px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.28); }
+.seg button { padding: 9px 0; border-radius: 10px; font-weight: 600; color: var(--muted); }
+.seg button.on { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #2a1602; }
+.mgrid { display: block; } .mleft { display: flex; flex-direction: column; gap: 12px; } .mright { display: none; }
+.mt { --p: 100%; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; position: relative; margin-left: auto; margin-right: 8px;
+  background: conic-gradient(#fbbf24 var(--p), rgba(255,255,255,.1) 0); box-shadow: 0 0 16px -2px rgba(251, 191, 36, .6); }
+.mt::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #0b0a2a; }
+.mt b { position: relative; font-size: 1.2rem; color: #fde68a; font-variant-numeric: tabular-nums; }
+.mt.low { background: conic-gradient(#ef4444 var(--p), rgba(255,255,255,.1) 0); animation: pulse .5s infinite alternate; } .mt.low b { color: #fca5a5; }
+.mt.paused { opacity: .6; }
+@media (orientation: landscape) {
+  body.stage .mgrid { display: grid; grid-template-columns: 1fr minmax(150px, 190px); gap: 14px; height: 100%; min-height: 0; }
+  body.stage .mleft { gap: clamp(4px, 1.6vh, 10px); justify-content: center; min-height: 0; }
+  body.stage .mright { display: flex; align-items: center; }
+  body.stage .mright .ladder { width: 100%; gap: 1px; padding: 6px; }
+  body.stage .mright .rung { padding: 1px 10px; font-size: clamp(.62rem, 2.6vh, .85rem); }
+  body.stage .plad { display: none; }
+  body.stage .answers { grid-template-columns: 1fr 1fr; gap: 8px; }
+  body.stage .ans { min-height: clamp(38px, 12vh, 54px); font-size: clamp(.85rem, 4vh, 1.05rem); }
+  body.stage .qbox { min-height: 0; padding: clamp(8px, 2.4vh, 18px) 18px; } body.stage .qbox b { font-size: clamp(.95rem, 5vh, 1.3rem); }
+  body.stage .mleft { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 12px; }
+  body.stage .mleft > *:not(.qtop):not(.jokers) { grid-column: 1 / -1; }
+  body.stage .mleft .spacer { display: none; }
+  body.stage .jokers { gap: 8px; } body.stage .jk { width: 58px; height: 40px; }
+  body.stage .final .say { font-size: 1rem; } body.stage .final { flex-direction: row; align-items: center; } body.stage .final .two { flex: 1; }
+  body.stage .btn { min-height: 44px; }
+}
 .endhead.lose { --band1: #64748b; --band2: #334155; }
 .qtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .pillq { font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -486,12 +551,33 @@ const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 10v1
 const AMOUNTS = [200, 300, 500, 800, 1500, 3000, 6000, 12000, 24000, 48000, 72000, 100000, 150000, 300000, 1000000];
 const SAFE = [4, 9], CALL_SECS = 30, L = ["A", "B", "C", "D"];
 
-let S = { screen: "home", players: [], sound: true, people: {}, recent: [], game: null };
+let S = { screen: "home", players: [], sound: true, chrono: 30, people: {}, recent: [], game: null };
+const STAGE = ["ask"], CHRONOS = [0, 30, 45], TIMED = 10;   // chrono sur les 10 premières questions, comme dans la version actuelle
+
+// ---- paysage : écran « tourne ton téléphone » et plein écran quand c'est possible
+(() => {
+  const rot = document.createElement("div"); rot.className = "rot";
+  rot.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="50" r="2.5" fill="currentColor"/></svg>
+    <b>Tourne ton téléphone</b><small>Ce jeu se joue à l'horizontale, le téléphone posé au milieu de la table pour que tout le monde voie.</small>
+    <button class="btn alt" type="button">Rester en vertical</button>`;
+  rot.querySelector("button").onclick = () => document.body.classList.add("portrait-ok");
+  document.body.appendChild(rot);
+})();
+function stageUpd() { document.body.classList.toggle("stage", STAGE.includes(S.screen)); }
+async function goLandscape() {
+  try { const d = document.documentElement; if (d.requestFullscreen && !document.fullscreenElement && !matchMedia("(display-mode: standalone)").matches) await d.requestFullscreen({ navigationUI: "hide" }); } catch (e) {}
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (e) {}
+}
+function leaveLandscape() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+
+const fmtE = n => n.toLocaleString("fr-FR") + " €";
+
 function load() {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
   if (!S.game) { if (S.screen !== "home") S.screen = "home"; return; }
   const g = S.game; if (S.screen === "ask" && g.phase === "lock") resolve(true);
+  if (S.screen === "ask" && g.tEnd) { g.tLeft = Math.max(3000, g.tEnd - Date.now()); g.tEnd = 0; }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, best: 0, millions: 0, total: 0, last: 0 }); }
@@ -531,11 +617,16 @@ function pickQ(tier) {
 function newGame() { S.game = { pi: 0, res: {}, ended: false }; go("seat"); }
 const cur = () => S.players[S.game.pi];
 function newRun() { const g = S.game; g.lvl = 0; g.jk = { f: 1, a: 1, p: 1 }; g.used = []; newQ(); }
-function newQ() { const g = S.game; g.q = pickQ(tierOf(g.lvl)); g.hidden = []; g.sel = null; g.phase = "ask"; g.aud = [0, 0, 0, 0]; g.audShow = false; go("ask"); }
+function newQ() { const g = S.game; g.q = pickQ(tierOf(g.lvl)); g.hidden = []; g.sel = null; g.phase = "ask"; g.aud = [0, 0, 0, 0]; g.audShow = false; g.late = false;
+  g.tLen = S.chrono && g.lvl < TIMED ? S.chrono : 0; g.tEnd = g.tLen ? Date.now() + g.tLen * 1000 : 0; g.tLeft = 0; goLandscape(); go("ask"); }
+const timed = () => { const g = S.game; return g && g.tLen && (g.phase === "ask" || g.phase === "confirm"); };
+function pauseT() { const g = S.game; if (timed() && g.tEnd) { g.tLeft = Math.max(500, g.tEnd - Date.now()); g.tEnd = 0; } }
+function resumeT() { const g = S.game; if (timed() && g.tLeft) { g.tEnd = Date.now() + g.tLeft; g.tLeft = 0; } }
+function timeUp() { const g = S.game; g.tEnd = 0; g.tLeft = 0; g.sel = null; g.late = true; g.phase = "wrong"; SFX.wrong(); buzz([200, 80, 200]); save(); render(); }
 let lockT = null;
 function lockIn() {
   const g = S.game; if (g.phase !== "confirm" || g.sel === null) return;
-  g.phase = "lock"; save(); render();
+  g.phase = "lock"; g.tEnd = 0; g.tLeft = 0; save(); render();
   const ms = 1300 + g.lvl * 140; SFX.lock(ms); buzz(40);
   clearTimeout(lockT); lockT = setTimeout(() => resolve(false), ms);
 }
@@ -587,7 +678,9 @@ function render() {
         <div class="sub" style="margin-top:0">Chacun son tour sur le siège : 15 questions jusqu'au million, trois jokers, et les autres jouent le public. Le plus gros gain l'emporte !</div>
         <div class="teambox"><div class="teamhead"><span>Les candidats</span><small>${S.players.length} / 12</small></div>
           <div class="chips2">${S.players.map((n, k) => `<button class="pchip" data-a="rm" data-v="${k}">${av(n)}<span>${esc(n)}</span><i>×</i></button>`).join("")}${S.players.length < 12 ? `<button class="pchip add" data-a="add">+ Ajouter</button>` : ""}</div></div>
-        <div class="box"><button class="line toggle" data-a="sound"><span class="name">Sons<small>Suspense, bonnes et mauvaises réponses</small></span>${sw(S.sound)}</button></div>
+        <div class="box"><div class="line col"><div class="name">Chrono<small>${S.chrono ? `${S.chrono} s par question jusqu'à la 10e, puis le temps de réfléchir` : "Tout le temps de réfléchir"}</small></div>
+            <div class="seg">${CHRONOS.map(c => `<button class="${S.chrono === c ? "on" : ""}" data-a="chrono" data-v="${c}">${c ? c + " s" : "Sans"}</button>`).join("")}</div></div>
+          <button class="line toggle" data-a="sound"><span class="name">Sons<small>Suspense, bonnes et mauvaises réponses</small></span>${sw(S.sound)}</button></div>
         <div class="spacer"></div>
         <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Ajoute au moins un candidat"}</button>
         <div class="links"><button class="link" data-a="board">Records</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
@@ -604,7 +697,8 @@ function render() {
     }
     case "ask": {
       const ph = g.phase, lvl = g.lvl;
-      h = `<div class="qtop"><span class="pillq">Question ${lvl + 1}</span><b class="pillamt">${euro(AMOUNTS[lvl])}</b></div>
+      const tms = g.tEnd ? Math.max(0, g.tEnd - Date.now()) : g.tLeft;
+      h = `<div class="stagegrid mgrid"><div class="mleft"><div class="qtop"><span class="pillq">Question ${lvl + 1}</span>${timed() ? `<span class="mt ${g.tEnd ? "" : "paused"}" id="mt" style="--p:${(100 * tms / (g.tLen * 1000)).toFixed(1)}%"><b id="mtv">${Math.ceil(tms / 1000)}</b></span>` : ""}<b class="pillamt">${euro(AMOUNTS[lvl])}</b></div>
         <div class="jokers">${[["f", "50:50", "Moitié"], ["a", "📞", "Appel"], ["p", "👥", "Public"]].map(([k, ic, lb]) =>
           `<button class="jk ${g.jk[k] ? "" : "used"}" data-a="joker" data-v="${k}" ${g.jk[k] && (ph === "ask" || ph === "confirm") ? "" : "disabled"} aria-label="${lb}"><b>${ic}</b><small>${lb}</small></button>`).join("")}</div>
         <div class="qbox"><b>${esc(Q[g.q.i][1])}</b></div>
@@ -612,11 +706,12 @@ function render() {
         ${ph === "confirm" ? `<div class="final"><div class="say">C'est votre dernier mot ?</div><div class="two"><button class="btn alt" data-a="unsel">Non</button><button class="btn" data-a="lock">Oui, dernier mot !</button></div></div>`
         : ph === "lock" ? `<div class="say pulse">…</div>`
         : ph === "right" ? `<div class="verdict good">${lvl === 14 ? "UN MILLION D'EUROS !" : `Bonne réponse ! ${euro(AMOUNTS[lvl])}`}</div><button class="btn" data-a="after">${lvl === 14 ? "Incroyable !" : "Continuer"}</button>`
-        : ph === "wrong" ? `<div class="verdict bad">Mauvaise réponse… ${esc(cur())} repart avec ${euro(safeWon(lvl))}</div><button class="btn" data-a="after">Continuer</button>`
+        : ph === "wrong" ? `<div class="verdict bad">${g.late ? "Temps écoulé !" : "Mauvaise réponse…"} ${esc(cur())} repart avec ${euro(safeWon(lvl))}</div><button class="btn" data-a="after">Continuer</button>`
         : ph === "stopped" ? `<div class="verdict">${esc(cur())} s'arrête avec ${euro(won(lvl))}. La bonne réponse est en vert.</div><button class="btn" data-a="after">Continuer</button>`
         : `<div class="hint" style="text-align:center">Touche une réponse.</div>`}
         <div class="spacer"></div>
-        ${ph === "ask" || ph === "confirm" ? `<div class="links"><button class="link" data-a="stop">${lvl ? `Je m'arrête avec ${euro(won(lvl))}` : "Abandonner"}</button><button class="link" data-a="showLadder">La pyramide</button></div>` : ""}`;
+        ${ph === "ask" || ph === "confirm" ? `<div class="links"><button class="link" data-a="stop">${lvl ? `Je m'arrête avec ${euro(won(lvl))}` : "Abandonner"}</button><button class="link plad" data-a="showLadder">La pyramide</button></div>` : ""}</div>
+        <div class="mright">${ladder(lvl, false)}</div></div>`;
       break;
     }
     case "ladder": {
@@ -648,7 +743,7 @@ function render() {
       break;
     }
   }
-  app.innerHTML = h;
+  app.innerHTML = h; stageUpd();
 }
 
 // ---------- jokers
@@ -657,7 +752,7 @@ function joker(k) {
   const g = S.game; if (!g.jk[k] || !(g.phase === "ask" || g.phase === "confirm")) return;
   g.jk[k] = 0; SFX.joker(); buzz(30);
   if (k === "f") { g.hidden = shuffle([0, 1, 2, 3].filter(i => i !== g.q.good)).slice(0, 2); if (g.hidden.includes(g.sel)) { g.sel = null; g.phase = "ask"; } save(); render(); return; }
-  save(); render(); openSheet(k === "a" ? "call" : "aud");
+  pauseT(); save(); render(); openSheet(k === "a" ? "call" : "aud");
 }
 function callTick() {
   const g = S.game, el = document.getElementById("ct"); if (!el || !g.callEnd) { clearInterval(callT); return; }
@@ -711,6 +806,7 @@ const A = {
   add: () => { addQ = ""; openAdd(); }, addName: v => addName(v),
   rm: v => { S.players.splice(+v, 1); save(); render(); },
   sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.pick(); },
+  chrono: v => { S.chrono = +v; buzz(10); save(); render(); },
   play: () => { if (!S.players.length) return; wake(); ac(); newGame(); },
   start: () => { buzz(20); newRun(); },
   sel: v => { const g = S.game; if (!(g.phase === "ask" || g.phase === "confirm") || g.hidden.includes(+v)) return; g.sel = +v; g.phase = "confirm"; SFX.pick(); buzz(15); save(); render(); },
@@ -723,17 +819,26 @@ const A = {
   showLadder: () => openSheet("ladder"),
   joker: v => joker(v),
   callWho: v => { const g = S.game; g.callWho = v || null; g.callEnd = Date.now() + CALL_SECS * 1000; buzz(20); openSheet("call"); },
-  hang: () => { S.game.callEnd = 0; openSheet(null); },
+  hang: () => { S.game.callEnd = 0; resumeT(); save(); openSheet(null); },
   audAdd: v => { S.game.aud[+v]++; SFX.pick(); buzz(8); document.getElementById("aud").innerHTML = audHTML(); },
   audReset: () => { S.game.aud = [0, 0, 0, 0]; document.getElementById("aud").innerHTML = audHTML(); },
   audShow: () => { S.game.audShow = true; SFX.joker(); save(); openSheet("aud"); },
-  home: () => { if (S.game && S.game.ended) S.game = null; go("home"); },
+  home: () => { if (S.game && S.game.ended) S.game = null; leaveLandscape(); go("home"); },
   board: () => openSheet("board"),
   rules: () => openSheet("rules"),
-  close: () => { if (S.game) S.game.callEnd = 0; openSheet(null); },
+  close: () => { if (S.game) { S.game.callEnd = 0; resumeT(); save(); } openSheet(null); },
   bg: (v, e) => { if (e.target.classList.contains("sheet")) A.close(); },
 };
 document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+let lastMt = -1;
+setInterval(() => {
+  const g = S.game; if (!g || S.screen !== "ask" || !g.tEnd || !timed()) return;
+  const ms = Math.max(0, g.tEnd - Date.now()), s = Math.ceil(ms / 1000), el = document.getElementById("mt"), v = document.getElementById("mtv");
+  if (el) { el.style.setProperty("--p", (100 * ms / (g.tLen * 1000)).toFixed(1) + "%"); el.classList.toggle("low", s <= 5); }
+  if (v) v.textContent = s;
+  if (s !== lastMt && s <= 5 && s > 0) SFX.tick(); lastMt = s;
+  if (ms <= 0) timeUp();
+}, 150);
 load(); render();
 
 

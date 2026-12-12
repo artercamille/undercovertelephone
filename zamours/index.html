@@ -236,6 +236,26 @@ canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events
 .btn.bad { background: linear-gradient(135deg, #ef4444, #be123c); color: #fff; box-shadow: 0 8px 20px rgba(239,68,68,.3); }
 .res .tot { font-weight: 700; font-size: 1.25rem; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
 
+html:root:root:root { --bg: #0d0309; --bg-2: #3b0a2a; --surface: rgba(255,255,255,.07); --surface-2: rgba(255,255,255,.12); --panel: color-mix(in srgb, #3b0a2a 70%, #000);
+  --ink: #f6f7fb; --muted: #a9b1cc; --line: rgba(251, 207, 232, .18); --accent: #f43f5e; --accent-2: #a21caf; --glow: rgba(244, 63, 94, .38); --shadow: 0 14px 34px -14px rgba(0,0,0,.7); --under: #fb4d6d; color-scheme: dark; }
+html body { background: radial-gradient(110% 70% at 50% -10%, #3b0a2a, #0d0309 70%) fixed, #0d0309; color: var(--ink); }
+html body::before { opacity: .9; }
+html body :is(.box, .teambox, .reveal, .tile, .list) { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -20px rgba(0,0,0,.8); }
+html body .sheet > div { background: linear-gradient(180deg, color-mix(in srgb, #3b0a2a 85%, #fff 4%), #0d0309); }
+html body input[type=text] { background: rgba(0,0,0,.3); color: var(--ink); border-color: var(--line); }
+html body .btn.alt, html body .btn.soft { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); }
+html body .pchip { background: rgba(255,255,255,.07); }
+html body .step button { background: rgba(255,255,255,.07); color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+html body .line { border-top-color: rgba(255,255,255,.07); }
+html body .backmenu, html body .link { color: #c9cfe6; }
+
+html body .brand { background: radial-gradient(120% 95% at 50% 0%, #fb7185, #be185d 55%, #4a044e); box-shadow: inset 0 0 0 2px rgba(251, 207, 232, .6), 0 24px 50px -20px rgba(244, 63, 94, .7); }
+html body .brand .logo i { color: #fde68a; }
+html body .btn:not(.alt):not(.soft):not(.good):not(.bad) { background: linear-gradient(135deg, #fb7185, #db2777 55%, #a21caf); color: #fff; box-shadow: 0 12px 26px -10px rgba(219, 39, 119, .8); }
+html body::after { content: "♥  ♥   ♥    ♥  ♥     ♥   ♥"; position: fixed; inset: auto 0 -10px; z-index: -1; pointer-events: none; text-align: center; font-size: 3.2rem; letter-spacing: .6em; color: rgba(244, 63, 94, .08); white-space: nowrap; overflow: hidden; }
+html body .ch { background: rgba(255,255,255,.06); border: 1px solid rgba(251, 207, 232, .14); }
+body:has(#xq:not([hidden])) .progress { margin-left: 46px; }
 .duolist { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
 .duorow { display: flex; align-items: center; gap: 8px; }
 .duorow .x { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 1.2rem; flex: none; }

@@ -281,6 +281,39 @@ canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events
 .seg { display: flex; gap: 3px; padding: 3px; border-radius: 14px; background: var(--surface); }
 .seg button { padding: 8px 12px; border-radius: 11px; font-weight: 600; font-size: .92rem; color: var(--muted); transition: background .2s, color .2s; }
 .seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 10px -4px var(--glow); }
+html:root:root:root { --bg: #0b0303; --bg-2: #3a0d0d; --surface: rgba(255,255,255,.07); --surface-2: rgba(255,255,255,.12); --panel: color-mix(in srgb, #3a0d0d 70%, #000);
+  --ink: #f6f7fb; --muted: #a9b1cc; --line: rgba(253, 186, 116, .2); --accent: #ef4444; --accent-2: #f59e0b; --glow: rgba(239, 68, 68, .38); --shadow: 0 14px 34px -14px rgba(0,0,0,.7); --under: #fb4d6d; color-scheme: dark; }
+html body { background: radial-gradient(110% 70% at 50% -10%, #3a0d0d, #0b0303 70%) fixed, #0b0303; color: var(--ink); }
+html body::before { opacity: .9; }
+html body :is(.box, .teambox, .reveal, .tile, .list) { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 40px -20px rgba(0,0,0,.8); }
+html body .sheet > div { background: linear-gradient(180deg, color-mix(in srgb, #3a0d0d 85%, #fff 4%), #0b0303); }
+html body input[type=text] { background: rgba(0,0,0,.3); color: var(--ink); border-color: var(--line); }
+html body .btn.alt, html body .btn.soft { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--line); }
+html body .pchip { background: rgba(255,255,255,.07); }
+html body .step button { background: rgba(255,255,255,.07); color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+html body .line { border-top-color: rgba(255,255,255,.07); }
+html body .backmenu, html body .link { color: #c9cfe6; }
+
+html body .brand { background: radial-gradient(120% 95% at 50% 0%, #ef4444, #b91c1c 55%, #450a0a); box-shadow: inset 0 0 0 3px #fbbf24, 0 24px 50px -20px rgba(239, 68, 68, .7); }
+html body .brand .logo { color: #fde047; text-shadow: 0 3px 0 #7f1d1d, 0 0 24px rgba(253, 224, 71, .5); letter-spacing: .01em; }
+html body .brand .logo i { color: #fff; }
+html body .btn:not(.alt):not(.soft) { background: linear-gradient(180deg, #fde047, #f59e0b 60%, #d97706); color: #3b0a0a; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(127, 29, 29, .35), 0 10px 22px -10px rgba(245, 158, 11, .7); }
+html body::after { content: ""; position: fixed; inset: -10% -20% 30%; z-index: -1; pointer-events: none; transform-origin: 50% 0; mix-blend-mode: screen;
+  background: conic-gradient(from 168deg at 18% 0%, transparent 0deg, rgba(253, 224, 71, .12) 7deg, transparent 15deg), conic-gradient(from 178deg at 82% 0%, transparent 0deg, rgba(239, 68, 68, .16) 8deg, transparent 16deg);
+  animation: bbeams 7s ease-in-out infinite alternate; }
+@keyframes bbeams { from { transform: skewX(-5deg); opacity: .75; } to { transform: skewX(5deg); opacity: 1; } }
+.qcard { position: relative; } .qcard:has(.qt) { padding-left: 58px; padding-right: 58px; }
+body:has(#xq:not([hidden])) .sbar { margin-left: 46px; }
+.qt { --p: 100%; position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#fde047 var(--p), rgba(0,0,0,.25) 0); z-index: 2; }
+.qt::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: rgba(0,0,0,.55); }
+.qt b { position: relative; color: #fde047; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.qt.low { background: conic-gradient(#fff var(--p), rgba(0,0,0,.25) 0); animation: pulse .45s infinite alternate; } .qt.low b { color: #fff; }
+@keyframes pulse { to { transform: scale(1.1); } }
+.tog { width: 50px; height: 30px; border-radius: 99px; background: rgba(255,255,255,.12); position: relative; transition: background .2s; flex: none; }
+.tog i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.tog.on { background: linear-gradient(135deg, #ef4444, #f59e0b); } .tog.on i { transform: translateX(20px); }
+
 </style>
 <style>
 @font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
@@ -390,13 +423,14 @@ const PHASES = [
 const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs"];
 const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21c0-8 7-13 16-13s16 5 16 13z" fill="#fff"/><rect x="6" y="24" width="36" height="5" rx="2.5" fill="#fde68a"/><rect x="7" y="31" width="34" height="5" rx="2.5" fill="#fff" opacity=".85"/><path d="M8 38h32a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#fff"/></svg>`;
 
-let S = { screen: "home", level: 1, nNug: 5, addSecs: 45, teams: [[], []], people: {}, recent: { n: [], s: [], m: [], a: [] }, game: null };
+let S = { screen: "home", level: 1, nNug: 5, addSecs: 45, chrono: 10, sound: true, teams: [[], []], people: {}, recent: { n: [], s: [], m: [], a: [] }, game: null };
 function load() {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
   S.teams = [S.teams[0] || [], S.teams[1] || []];
   if (!S.game) { if (!["home", "teams", "board", "stats"].includes(S.screen)) S.screen = "home"; return; }
   if (S.screen === "add") { S.game.addLeft = Math.max(0, Math.ceil((S.game.end - Date.now()) / 1000)); S.screen = S.game.addLeft > 0 ? "addPause" : "addEnd"; }
+  if (S.game && S.game.qEnd) S.game.qEnd = 0;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function knownNames() {
@@ -438,10 +472,27 @@ function newGame() {
 }
 const nugTeam = k => (S.game.starter + k) % 2;
 function answer(ok) {
-  const g = S.game; g.picked = ok; buzz(ok ? 25 : [70, 40, 70]);
+  const g = S.game; g.picked = ok; g.qEnd = 0; buzz(ok ? 25 : [70, 40, 70]); ok ? SFX.ok() : SFX.ko();
 }
+// ---------- sons (synthétisés) et chrono de réponse
+let AC = null;
+function ac() { if (!S.sound) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { return null; } return AC; }
+function tone(f, t0, d, type = "sine", v = .16) {
+  const a = ac(); if (!a) return; const o = a.createOscillator(), gn = a.createGain(), t = a.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v, t + .012); gn.gain.exponentialRampToValueAtTime(.0008, t + d);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const SFX = {
+  ok: () => [784, 988, 1319].forEach((f, i) => tone(f, i * .07, .35, "triangle", .16)),
+  ko: () => { tone(185, 0, .35, "sawtooth", .12); tone(139, .18, .5, "sawtooth", .12); },
+  late: () => [440, 330, 220].forEach((f, i) => tone(f, i * .12, .3, "square", .08)),
+  jingle: () => [523, 659, 784, 659, 1047].forEach((f, i) => tone(f, i * .11, .3, "square", .08)),
+  tick: () => tone(1200, 0, .05, "square", .05),
+  end: () => { tone(110, 0, .9, "sawtooth", .16); tone(117, 0, .9, "square", .08); },
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * .13, .5, "triangle", .2)),
+};
 function nextAfterAnswer() {
-  const g = S.game; g.picked = null; g.k++;
+  const g = S.game; g.picked = null; g.qEnd = 0; g.k++;
   if (g.phase === 0 && g.k >= g.nug.length) { g.k = 0; g.phase = 1; go("phaseIntro"); return; }
   if (g.phase === 1 && g.k >= SEL[g.sel[0]][2].length + SEL[g.sel[1]][2].length) { g.k = 0; g.phase = 2; go("phaseIntro"); return; }
   save(); render();
@@ -453,13 +504,13 @@ function selItem() { const g = S.game, s = selTeamIdx(); const off = s ? SEL[g.s
 function menuChooser() { const g = S.game; if (g.menuTaken.length === 0) { const a = total(0), b = total(1); return a === b ? g.starter : a < b ? 0 : 1; } return 1 - g.menuTeamFirst; }
 // Addition : l'équipe qui a le moins de miams commence
 function addFirst() { const g = S.game, a = total(0), b = total(1); return a === b ? 1 - g.starter : a < b ? 0 : 1; }
-function startAdd() { const g = S.game; g.end = Date.now() + (g.addLeft || S.addSecs) * 1000; g.addLeft = 0; buzz(30); go("add"); }
-function endAdd() { const g = S.game; if (S.screen !== "add") return; buzz([200, 80, 200]); g.addDone.push(g.addTeam); go("addEnd"); }
+function startAdd() { const g = S.game; g.end = Date.now() + (g.addLeft || S.addSecs) * 1000; g.addLeft = 0; buzz(30); SFX.jingle(); go("add"); }
+function endAdd() { const g = S.game; if (S.screen !== "add") return; buzz([200, 80, 200]); SFX.end(); g.addDone.push(g.addTeam); go("addEnd"); }
 function finishGame() {
   const g = S.game, now = Date.now(), tot = [total(0), total(1)], best = Math.max(...tot);
   g.winners = [0, 1].filter(t => tot[t] === best);
   S.teams.forEach((team, t) => team.forEach(nm => { const p = person(nm); p.games++; p.last = now; p.miams += tot[t]; if (g.winners.includes(t)) p.wins++; }));
-  g.ended = true; go("end"); confetti();
+  g.ended = true; go("end"); confetti(); SFX.win();
 }
 
 // ---------- écrans
@@ -480,6 +531,8 @@ function render() {
           <div class="line"><div class="name">Niveau<small>${S.level ? "Culture générale costaude" : "Pour jouer avec des enfants"}</small></div><div class="seg">${LEVELS.map((l, i) => `<button class="${S.level === i ? "on" : ""}" data-a="level" data-v="${i}">${l}</button>`).join("")}</div></div>
           <div class="line"><div class="name">Nuggets<small>Questions par équipe</small></div>${step("nNug", S.nNug)}</div>
           <div class="line"><div class="name">Chrono de l'Addition<small>Par équipe</small></div>${step("addSecs", S.addSecs + " s")}</div>
+          <div class="line"><div class="name">Chrono de réponse<small>Nuggets et Sel ou poivre</small></div><div class="seg">${[0, 5, 10].map(c => `<button class="${S.chrono === c ? "on" : ""}" data-a="chrono" data-v="${c}">${c ? c + " s" : "Sans"}</button>`).join("")}</div></div>
+          <div class="line"><div class="name">Sons<small>Buzzer, jingles, fanfare</small></div><button class="tog ${S.sound ? "on" : ""}" data-a="sound" role="switch" aria-checked="${S.sound}"><i></i></button></div>
         </div>
         <div class="spacer"></div>
         <button class="btn" data-a="toTeams">Faire les équipes</button>
@@ -514,21 +567,23 @@ function render() {
       break;
     }
     case "play": {
+      if (g.picked === null && S.chrono && !g.qEnd) { g.qEnd = Date.now() + S.chrono * 1000; save(); }
+      const qt = g.picked === null && S.chrono ? `<div class="qt" id="qt" style="--p:${(100 * Math.max(0, g.qEnd - Date.now()) / (S.chrono * 1000)).toFixed(1)}%"><b id="qtv">${Math.ceil(Math.max(0, g.qEnd - Date.now()) / 1000)}</b></div>` : "";
       if (g.phase === 0) {
         const q = g.nug[g.k], n = NUG[q.i], t = nugTeam(g.k), done = g.picked !== null;
         h = `${scoreBar()}<div class="label" style="text-align:center">Nuggets · question ${g.k + 1} sur ${g.nug.length}</div>
-          <div class="qcard" style="${band(t)}"><div class="label">Pour l'équipe ${TEAMS[t].name}</div><div class="qq">${esc(n[0])}</div></div>
+          <div class="qcard" style="${band(t)}">${qt}<div class="label">Pour l'équipe ${TEAMS[t].name}</div><div class="qq">${esc(n[0])}</div></div>
           <div class="opts">${q.opts.map((o, j) => { const cls = !done ? "" : o === 1 ? "good" : (g.chosen === o ? "bad" : "dim");
             return `<button class="opt ${cls}" data-a="nug" data-v="${o}" ${done ? "disabled" : ""}><b>${LETTERS[j]}</b><span>${esc(n[o])}</span></button>`; }).join("")}</div>
-          ${done ? `<div class="verdict ${g.picked ? "ok" : "ko"}">${g.picked ? `Bien joué ! +1 miam pour ${TEAMS[t].name}` : `Raté ! La réponse : ${esc(n[1])}`}</div><button class="btn" data-a="next">Suivant</button>` : ""}`;
+          ${done ? `<div class="verdict ${g.picked ? "ok" : "ko"}">${g.picked ? `Bien joué ! +1 miam pour ${TEAMS[t].name}` : `${g.chosen === "late" ? "Temps écoulé !" : "Raté !"} La réponse : ${esc(n[1])}`}</div><button class="btn" data-a="next">Suivant</button>` : ""}`;
       } else if (g.phase === 1) {
         const { set, item, n, team } = selItem(), done = g.picked !== null;
         const right = item[1] === "A" ? set[0] : item[1] === "B" ? set[1] : "Les deux";
         h = `${scoreBar()}<div class="label" style="text-align:center">Sel ou poivre · ${n + 1} sur ${set[2].length}</div>
-          <div class="qcard" style="${band(team)}"><div class="label">Pour l'équipe ${TEAMS[team].name}</div><div class="qq small">${esc(set[0])}, ${esc(set[1].charAt(0).toLowerCase() + set[1].slice(1))} ou les deux ?</div><div class="qq big">${esc(item[0])}</div></div>
+          <div class="qcard" style="${band(team)}">${qt}<div class="label">Pour l'équipe ${TEAMS[team].name}</div><div class="qq small">${esc(set[0])}, ${esc(set[1].charAt(0).toLowerCase() + set[1].slice(1))} ou les deux ?</div><div class="qq big">${esc(item[0])}</div></div>
           <div class="opts">${[["A", set[0]], ["B", set[1]], ["2", "Les deux"]].map(([v, l]) => { const cls = !done ? "" : v === item[1] ? "good" : (g.chosen === v ? "bad" : "dim");
             return `<button class="opt ${cls}" data-a="sel" data-v="${v}" ${done ? "disabled" : ""}><span>${esc(l)}</span></button>`; }).join("")}</div>
-          ${done ? `<div class="verdict ${g.picked ? "ok" : "ko"}">${g.picked ? `Bien joué ! +1 miam pour ${TEAMS[team].name}` : `Raté ! C'était : ${esc(right)}`}</div><button class="btn" data-a="next">Suivant</button>` : ""}`;
+          ${done ? `<div class="verdict ${g.picked ? "ok" : "ko"}">${g.picked ? `Bien joué ! +1 miam pour ${TEAMS[team].name}` : `${g.chosen === "late" ? "Temps écoulé !" : "Raté !"} C'était : ${esc(right)}`}</div><button class="btn" data-a="next">Suivant</button>` : ""}`;
       }
       break;
     }
@@ -675,7 +730,9 @@ const A = {
   rm: v => { const [t, k] = v.split(":").map(Number); S.teams[t].splice(k, 1); save(); render(); },
   mix: () => { const all = shuffle(S.teams.flat()); S.teams = [[], []]; all.forEach((n, i) => S.teams[i % 2].push(n)); buzz(20); save(); render(); },
   play: () => { if (!teamOk()) return; wake(); newGame(); },
-  phaseGo: () => { const g = S.game; g.k = 0; g.picked = null;
+  chrono: v => { S.chrono = +v; buzz(10); save(); render(); },
+  sound: () => { S.sound = !S.sound; save(); render(); if (S.sound) SFX.ok(); },
+  phaseGo: () => { const g = S.game; g.k = 0; g.picked = null; g.qEnd = 0; SFX.jingle();
     if (g.phase < 2) go("play");
     else if (g.phase === 2) go("menuPick");
     else { g.addTeam = addFirst(); go("addIntro"); } },
@@ -683,13 +740,13 @@ const A = {
   sel: v => { const g = S.game; if (g.picked !== null) return; const it = selItem(); g.chosen = v; const ok = v === it.item[1]; if (ok) g.score[it.team][1]++; answer(ok); save(); render(); },
   next: () => nextAfterAnswer(),
   menu: v => { const g = S.game, t = menuChooser(); if (!g.menuTaken.length) g.menuTeamFirst = t; g.menuTaken.push(+v); g.menuIdx = +v; g.menuTeam = t; g.k = 0; go("menuQ"); },
-  menuAns: v => { const g = S.game; if (v === "1") { g.score[g.menuTeam][2]++; buzz(25); } else buzz(10);
+  menuAns: v => { const g = S.game; if (v === "1") { g.score[g.menuTeam][2]++; buzz(25); SFX.ok(); } else { buzz(10); SFX.ko(); }
     g.k++; const m = MENUS[g.menus[g.menuIdx]];
     if (g.k < m[1].length) { save(); render(); return; }
     if (g.menuTaken.length < 2) { go("menuPick"); return; }
     g.phase = 3; g.k = 0; go("phaseIntro"); },
   addGo: () => startAdd(),
-  addAns: v => { const g = S.game; if (S.screen !== "add") return; if (v === "1") { g.score[g.addTeam][3]++; buzz(20); } g.addPos++; save(); render(); },
+  addAns: v => { const g = S.game; if (S.screen !== "add") return; if (v === "1") { g.score[g.addTeam][3]++; buzz(20); SFX.ok(); } else SFX.ko(); g.addPos++; save(); render(); },
   addNext: () => { const g = S.game, other = 1 - g.addTeam; if (g.addDone.includes(other)) { finishGame(); return; } g.addTeam = other; go("addIntro"); },
   board: () => { S.bq = ""; go("board"); },
   stat: v => { S.statOf = v; S.sureDel = false; go("stats"); },
@@ -701,13 +758,22 @@ const A = {
 document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
 
 let lastSec = -1;
+let lastQ = -1;
+function qTick() {
+  const g = S.game; if (!g.qEnd || g.picked !== null) return;
+  const ms = Math.max(0, g.qEnd - Date.now()), s = Math.ceil(ms / 1000), el = document.getElementById("qt"), v = document.getElementById("qtv");
+  if (el) { el.style.setProperty("--p", (100 * ms / (S.chrono * 1000)).toFixed(1) + "%"); el.classList.toggle("low", s <= 3); } if (v) v.textContent = s;
+  if (s !== lastQ && s <= 3 && s > 0) SFX.tick(); lastQ = s;
+  if (ms <= 0) { g.chosen = "late"; SFX.late(); answer(false); g.picked = false; save(); render(); }
+}
 function tick() {
-  const g = S.game; if (!g || S.screen !== "add") return;
+  const g = S.game; if (g && S.screen === "play") return qTick();
+  if (!g || S.screen !== "add") return;
   const ms = Math.max(0, g.end - Date.now()), sec = Math.ceil(ms / 1000);
   const t = document.getElementById("t"), tb = document.getElementById("tb");
   if (t) { t.textContent = sec; t.classList.toggle("low", sec <= 5); }
   if (tb) tb.style.width = (100 * ms / (S.addSecs * 1000)) + "%";
-  if (sec !== lastSec && sec <= 5 && sec > 0) buzz(15);
+  if (sec !== lastSec && sec <= 5 && sec > 0) { buzz(15); SFX.tick(); }
   lastSec = sec;
   if (ms <= 0) endAdd();
 }
