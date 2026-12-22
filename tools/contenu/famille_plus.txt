@@ -1,0 +1,77 @@
+## noel
+Citez quelque chose qu'on accroche au sapin | Des boules 40 ; Une étoile 20 ; Des guirlandes 18 ; Des lumières 10 ; Des sucres d'orge 6 ; Des petits sujets en bois 3
+Citez quelque chose qu'on mange au réveillon | Du foie gras 28 ; Des huîtres 20 ; De la dinde 18 ; Du saumon fumé 14 ; La bûche 12 ; Du chapon 5
+Citez un personnage de Noël | Le Père Noël 50 ; Les lutins 16 ; La mère Noël 11 ; Le petit Jésus 9 ; Rodolphe le renne 8 ; Le Grinch 4
+Citez un parfum de bûche de Noël | Chocolat 45 ; Marron 16 ; Framboise 13 ; Café 10 ; Vanille 8 ; Citron 5
+Citez un cadeau qu'on n'a pas envie de recevoir | Des chaussettes 30 ; Un pull moche 22 ; Un vase 13 ; Un livre de cuisine 12 ; Du gel douche 11 ; Un puzzle 5
+Citez une chose qu'on fait avec un cadeau qui ne plaît pas | Le revendre 38 ; L'offrir à quelqu'un d'autre 22 ; Le ranger au placard 17 ; Faire semblant de l'aimer 10 ; L'échanger au magasin 9 ; Le jeter 2
+Citez quelque chose que transporte le Père Noël | Des cadeaux 52 ; Sa hotte 24 ; Une liste 9 ; Un sac 7 ; Des bonbons 4 ; Des lettres 2
+Citez un jouet qu'on demande au Père Noël | Une console 26 ; Une poupée 22 ; Des Lego 20 ; Un vélo 12 ; Une voiture télécommandée 10 ; Une peluche 6
+Citez une dispute classique du repas de Noël | La politique 40 ; L'héritage 15 ; La cuisson de la dinde 12 ; De vieilles histoires de famille 12 ; Le foot 9 ; Qui fait la vaisselle 8
+Citez une chanson de Noël | Petit Papa Noël 40 ; Jingle Bells 17 ; Vive le vent 15 ; Mon beau sapin 13 ; All I Want for Christmas Is You 9 ; Douce Nuit 5
+Citez quelque chose de rouge à Noël | Le costume du Père Noël 45 ; Les boules 18 ; Le bonnet 13 ; Le nez de Rodolphe 10 ; Le papier cadeau 7 ; Le houx 4
+Citez un endroit où l'on cache les cadeaux | Un placard 34 ; Sous le lit 24 ; La cave 14 ; Le garage 11 ; Le grenier 8 ; Le coffre de la voiture 6
+Citez quelque chose qu'on laisse au Père Noël le soir du 24 | Des biscuits 38 ; Un verre de lait 28 ; Une carotte pour les rennes 14 ; Un mot 8 ; Une orange 5 ; Un petit verre d'alcool 4
+Citez un film qu'on regarde à Noël | Maman, j'ai raté l'avion 36 ; Le Père Noël est une ordure 24 ; Le Grinch 13 ; Harry Potter 11 ; Love Actually 8 ; La Reine des neiges 5
+Citez une boisson de fête | Le champagne 58 ; Le vin rouge 13 ; Le vin chaud 10 ; Le vin blanc 7 ; Un cocktail 6 ; Le chocolat chaud 3
+Citez quelque chose qu'on voit sur un marché de Noël | Des chalets 24 ; Du vin chaud 22 ; Des décorations 18 ; Des santons 12 ; Des crêpes 11 ; Des guirlandes 8
+Citez une ville célèbre pour son marché de Noël | Strasbourg 55 ; Colmar 18 ; Paris 10 ; Lille 6 ; Vienne 5 ; Marseille 3
+Citez quelque chose qu'on fait le 25 décembre | Ouvrir les cadeaux 34 ; Manger 28 ; Dormir 13 ; Voir la famille 12 ; Digérer 7 ; Jouer 4
+Citez une excuse pour ne pas aller au repas de famille | Je suis malade 45 ; Je travaille 24 ; Je suis loin 11 ; Il y a de la neige 7 ; Je suis dans ma belle-famille 6 ; Ma voiture est en panne 5
+Citez quelque chose qu'on achète à la dernière minute avant Noël | Des cadeaux 48 ; Du papier cadeau 15 ; Du vin 11 ; Du pain 10 ; Des chocolats 8 ; Du scotch 5
+Citez quelque chose qui brille à Noël | Les guirlandes 38 ; L'étoile 21 ; Les boules 18 ; Les yeux des enfants 10 ; Les bougies 7 ; Les vitrines 4
+Citez une odeur de Noël | Le sapin 40 ; La cannelle 18 ; Le chocolat 12 ; L'orange 11 ; La dinde au four 9 ; Le pain d'épices 7
+Citez un animal qu'on associe à Noël | Le renne 58 ; L'âne 13 ; Le bœuf 11 ; La dinde 10 ; Le mouton 3 ; Le pingouin 2
+Citez un personnage de la crèche | Le petit Jésus 38 ; Marie 20 ; Joseph 14 ; Les Rois mages 11 ; L'âne 8 ; Le bœuf 6
+Citez quelque chose qu'on porte le soir de Noël | Une robe 26 ; Un pull de Noël 24 ; Une chemise 18 ; Un bonnet de Père Noël 14 ; Du maquillage 8 ; Des paillettes 6
+Citez un cadeau qu'on offre à sa grand-mère | Du parfum 26 ; Une écharpe 20 ; Des chocolats 18 ; Un cadre photo 15 ; Des chaussons 11 ; Un livre 6
+Citez un cadeau qu'on offre à son père | Une chemise 22 ; Une bouteille 21 ; Un parfum 17 ; Une cravate 14 ; Un outil 12 ; Un livre 9
+Citez ce que dit quelqu'un qui n'aime pas son cadeau | Il ne fallait pas ! 34 ; Merci beaucoup 26 ; C'est gentil 15 ; C'est original 11 ; T'as gardé le ticket ? 8 ; J'adore ! 5
+Citez quelque chose qui énerve à Noël | Le prix des cadeaux 25 ; La foule dans les magasins 24 ; La famille 18 ; Les chansons en boucle 13 ; Les aiguilles du sapin 9 ; Les embouteillages 7
+Citez quelque chose qu'on fait avec la neige | Un bonhomme de neige 42 ; Une bataille de boules de neige 28 ; Du ski 13 ; De la luge 11 ; Un igloo 3 ; Des anges par terre 2
+Citez quelque chose qui sert à faire un bonhomme de neige | Une carotte 44 ; De la neige 18 ; Des boutons 12 ; Une écharpe 11 ; Un chapeau 8 ; Des bouts de bois 5
+Citez une raison d'aimer l'hiver | La neige 32 ; Noël 28 ; Le ski 14 ; La raclette 11 ; Rester sous un plaid 9 ; Les chocolats chauds 4
+Citez une chose qu'on trouve dans un calendrier de l'avent | Des chocolats 62 ; Des bonbons 11 ; Du maquillage 9 ; Des petits jouets 7 ; Du thé 5 ; De la bière 4
+Citez ce qu'on fait des restes du repas de Noël | Les manger le lendemain 48 ; Les congeler 18 ; Les donner aux invités 13 ; En faire un sandwich 8 ; Les donner au chien 7 ; Une soupe 3
+Citez quelque chose qu'on trouve sous le sapin | Des cadeaux 62 ; Des aiguilles 14 ; Une crèche 9 ; Des chaussons 7 ; Un chat 4 ; Du papier déchiré 2
+Citez un pays où il fait froid à Noël | La Finlande 26 ; Le Canada 22 ; La Russie 19 ; La Norvège 12 ; La Suède 10 ; L'Islande 7
+Citez quelque chose qui peut faire tomber le sapin | Le chat 52 ; Un enfant 22 ; Le chien 11 ; Un tonton qui a trop bu 6 ; Un courant d'air 4 ; Un mauvais pied 3
+Citez quelqu'un qui boit trop au repas de Noël | Tonton 50 ; Papa 14 ; Papi 13 ; Le beau-frère 11 ; Mamie 7 ; Moi 4
+Citez une qualité du Père Noël | Généreux 48 ; Gentil 21 ; Ponctuel 11 ; Rapide 7 ; Discret 6 ; Drôle 4
+Citez un problème que pourrait avoir le Père Noël | Rester coincé dans la cheminée 48 ; Perdre des cadeaux 15 ; Avoir un renne malade 13 ; Être en retard 11 ; Avoir mal au dos 7 ; Se faire flasher 3
+Citez une bonne résolution qu'on ne tient jamais | Faire du sport 42 ; Arrêter de fumer 22 ; Manger mieux 16 ; Se coucher tôt 8 ; Moins regarder son téléphone 7 ; Moins boire 4
+Citez quelque chose qu'on entend à minuit au Nouvel An | Bonne année ! 48 ; Le décompte 17 ; Des feux d'artifice 13 ; Des klaxons 9 ; Des bouchons de champagne 8 ; Des bisous 3
+Citez quelque chose qu'on souhaite au Nouvel An | La santé 46 ; Le bonheur 18 ; L'amour 13 ; De l'argent 11 ; La réussite 8 ; Du succès aux examens 2
+Citez un lieu où fêter le Nouvel An | Chez des amis 42 ; En boîte de nuit 14 ; À la maison 14 ; À la montagne 12 ; Au restaurant 9 ; Sur les Champs-Élysées 7
+Citez un jeu qu'on sort après le repas de Noël | Le Monopoly 28 ; Les cartes 22 ; Le Uno 17 ; Le Scrabble 12 ; Le Time's Up 11 ; Le Trivial Pursuit 7
+Citez une chose qu'un lutin de Noël fait toute la journée | Fabriquer des jouets 52 ; Emballer des cadeaux 24 ; Trier les lettres 9 ; Faire des bêtises 7 ; Nourrir les rennes 5 ; Chanter 2
+Citez quelque chose qui dure trop longtemps à Noël | Le repas 58 ; La messe 13 ; L'emballage des cadeaux 9 ; Les discussions de famille 9 ; La route 6 ; La vaisselle 4
+Citez un métier qui travaille le soir de Noël | Infirmier 26 ; Médecin 19 ; Policier 17 ; Pompier 15 ; Le Père Noël 12 ; Serveur 8
+Citez une chose qu'on compte à Noël | Les cadeaux 32 ; Les calories 21 ; Les invités 15 ; L'argent 13 ; Les dodos avant le 24 11 ; Les huîtres 5
+Citez une couleur de Noël | Rouge 50 ; Vert 20 ; Doré 14 ; Blanc 10 ; Argenté 4 ; Bleu 1
+## potes
+Citez quelque chose qu'on regrette le lendemain d'une soirée | Avoir trop bu 44 ; Un message à son ex 20 ; Une vidéo compromettante 12 ; Avoir dansé 8 ; L'argent dépensé 8 ; Un baiser 6
+Citez un remède contre la gueule de bois | De l'eau 28 ; Un Doliprane 25 ; Dormir 18 ; Un gros burger 13 ; Un café 9 ; Reboire un verre 4
+Citez le pote qu'on trouve dans tous les groupes | Le bourré 26 ; Le retardataire 22 ; Le radin 17 ; Le drôle 15 ; Le râleur 10 ; Celui qui annule 8
+Citez une excuse pour ne pas sortir | Je suis fatigué 42 ; J'ai plus d'argent 18 ; Je travaille demain 17 ; Je suis malade 11 ; J'ai déjà un truc 6 ; J'ai un match à regarder 3
+Citez une raison de quitter une soirée | La fatigue 30 ; La mauvaise musique 18 ; Le dernier métro 17 ; Une dispute 13 ; Avoir trop bu 11 ; Son ex est là 9
+Citez une chose qu'on fait quand on a trop bu | Vomir 32 ; Danser 19 ; Pleurer 14 ; Appeler son ex 13 ; Dire qu'on aime tout le monde 12 ; Dormir n'importe où 8
+Citez un mauvais premier rendez-vous | Au McDo 26 ; Au cimetière 18 ; Chez ses parents 16 ; À la salle de sport 13 ; Au kebab 12 ; Au supermarché 10
+Citez un défaut impossible chez un coloc | La saleté 42 ; Le bruit 19 ; Il vole la nourriture 14 ; Il ne paie pas le loyer 11 ; Il ramène trop de monde 7 ; Il pue 5
+Citez ce qu'on regarde en premier chez quelqu'un | Les yeux 34 ; Le sourire 25 ; Les fesses 14 ; Les cheveux 11 ; Le style 9 ; Les mains 4
+Citez un signe que quelqu'un te plaît | Tu souris bêtement 26 ; Tu regardes ses stories 20 ; Tu rougis 18 ; Tu bafouilles 14 ; Tu réponds vite aux messages 13 ; Tu ris à ses blagues nulles 7
+Citez une raison de bloquer quelqu'un | C'est mon ex 38 ; Il est lourd 25 ; Une dispute 14 ; Il poste trop 9 ; C'est un arnaqueur 8 ; C'est mon patron 4
+Citez quelque chose qu'on commande à 3 heures du matin | Un kebab 42 ; Une pizza 20 ; Un McDo 19 ; Un taxi 9 ; Un tacos 6 ; Des glaces 2
+Citez une chose gênante devant ses beaux-parents | Un pet 28 ; Un gros mot 18 ; Se tromper de prénom 16 ; Renverser son verre 13 ; Roter 12 ; Trop boire 10
+Citez un truc que fait un radin | Il ne paie jamais sa tournée 32 ; Il recompte l'addition 24 ; Il oublie son portefeuille 18 ; Il réclame 2 euros 13 ; Il vole les sachets de sucre 7 ; Il offre un cadeau déjà reçu 4
+Citez une phrase qu'on dit avant de faire une bêtise | Tiens ma bière 28 ; T'inquiète 24 ; Regarde ça 18 ; On vit qu'une fois 13 ; Cap ou pas cap 10 ; C'est bon, je gère 5
+Citez une chose qu'on stalke sur Instagram | Son ex 44 ; Son crush 24 ; Des célébrités 12 ; Ses anciens camarades 8 ; L'ex de sa copine ou de son copain 7 ; Son patron 3
+Citez un endroit où l'on s'endort en soirée | Le canapé 44 ; Par terre 16 ; Les toilettes 13 ; La voiture 10 ; Le lit de quelqu'un d'autre 9 ; La baignoire 5
+Citez quelque chose que l'on perd en soirée | Son téléphone 32 ; Ses clés 18 ; Sa dignité 16 ; Sa veste 13 ; Son argent 11 ; Ses amis 7
+Citez une musique qui fait danser tout le monde | Les Démons de minuit 22 ; La Macarena 20 ; Les Lacs du Connemara 18 ; Djadja 12 ; La Chenille 11 ; YMCA 9
+Citez une appli qu'on cache à ses parents | Tinder 48 ; Snapchat 16 ; Une appli de paris 12 ; TikTok 9 ; Instagram 8 ; BeReal 3
+Citez une mauvaise idée de tatouage | Le prénom de son ex 48 ; Un dauphin 13 ; Un signe chinois 13 ; Une faute d'orthographe 10 ; Le visage de quelqu'un 8 ; Un tribal 5
+Citez ce qu'on fait quand on croise son ex | Changer de trottoir 38 ; Faire semblant de téléphoner 20 ; Dire bonjour 17 ; L'ignorer 13 ; Partir en courant 6 ; Pleurer 3
+Citez une question qu'on pose dans un « action ou vérité » | T'as déjà trompé quelqu'un ? 26 ; Qui te plaît ici ? 25 ; Ton premier baiser ? 16 ; Ta plus grosse honte ? 14 ; Combien d'ex ? 11 ; Ton pire mensonge ? 5
+Citez ce que fait quelqu'un qui perd à un jeu | Il râle 34 ; Il dit que le jeu est nul 20 ; Il accuse les autres de tricher 17 ; Il veut une revanche 14 ; Il boude 10 ; Il renverse le plateau 3
+Citez une chose à ne pas dire à sa copine ou à son copain | T'as grossi ? 34 ; Mon ex faisait ça mieux 23 ; Calme-toi 17 ; C'est toi qui paies 9 ; On en reparle plus tard 8 ; T'es comme ta mère 7

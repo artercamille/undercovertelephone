@@ -23,6 +23,12 @@
 <meta property="og:url" content="https://artercamille.github.io/undercovertelephone/tete/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
+<script id="avph">function avPh(nm){try{if(!window.__ph)window.__ph=JSON.parse(localStorage.getItem("tablee_photos")||"{}");var u=window.__ph[nm];return u?";background:url("+u+") center/cover;color:transparent":""}catch(e){return""}}
+/* réglages généraux, appliqués avant l'affichage pour éviter tout clignotement */
+(function(){var R={son:1,vib:1,theme:"auto",taille:"m",calme:0,saison:1};try{Object.assign(R,JSON.parse(localStorage.getItem("tablee_reglages")||"{}"))}catch(e){}window.REG=R;
+window.applyReg=function(){var h=document.documentElement;if(R.theme==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",R.theme);h.setAttribute("data-taille",R.taille);h.classList.toggle("calme",!!R.calme)};applyReg();
+var A=window.AudioScheduledSourceNode&&AudioScheduledSourceNode.prototype;if(A){var st=A.start,sp=A.stop;A.start=function(){if(!R.son){this.__m=1;return}return st.apply(this,arguments)};A.stop=function(){if(this.__m)return;return sp.apply(this,arguments)}}})();
+</script>
 <title>Sur le Front</title>
 <style>
 
@@ -272,7 +278,6 @@ html { overscroll-behavior: none; }
 body.full { overflow: hidden; }
 .backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
 </style>
-<script id="avph">function avPh(nm){try{if(!window.__ph)window.__ph=JSON.parse(localStorage.getItem("tablee_photos")||"{}");var u=window.__ph[nm];return u?";background:url("+u+") center/cover;color:transparent":""}catch(e){return""}}</script>
 <style id="polish">
 /* finition commune : fond d'ambiance, profondeur, transitions */
 :root { --line: rgba(20, 20, 30, .07); }
@@ -347,6 +352,36 @@ html #xq.sure { border-color: transparent; }
 #sopill svg { width: 16px; height: 16px; } #sopill b { padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.22); }
 @media (orientation: landscape) and (max-height: 500px) { #sopill { top: auto; bottom: 10px; right: 12px; } }
 </style>
+<style id="regcss">
+/* réglages généraux */
+html[data-taille="l"] { font-size: 112.5%; } html[data-taille="xl"] { font-size: 125%; }
+html[data-taille="l"] body, html[data-taille="xl"] body { font-size: 1.0625rem; }
+html.calme *, html.calme *::before, html.calme *::after { animation: none !important; transition: none !important; }
+#regb { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 20px); right: max(20px, calc((100vw - 440px) / 2 + 20px)); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line, rgba(127,127,127,.2)); background: var(--panel, #fff); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); cursor: pointer; padding: 0; }
+#regb[hidden] { display: none; } #regb svg { width: 21px; height: 21px; } #regb:active { transform: scale(.92); }
+.rgs { position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center; background: rgba(8,8,14,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rgs > div { width: min(100%, 460px); max-height: 92%; overflow-y: auto; background: var(--bg); color: var(--ink); border-radius: 30px 30px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px;
+  animation: rgup .32s cubic-bezier(.2, 1, .3, 1); }
+@keyframes rgup { from { transform: translateY(60%); opacity: 0; } }
+.rgs h2 { margin: 0; font-size: 1.6rem; text-align: center; }
+.rgs .rb { border-radius: 20px; padding: 2px 16px; background: var(--panel, var(--surface)); border: 1px solid var(--line, rgba(127,127,127,.2)); }
+.rgs .rl { display: flex; align-items: center; gap: 12px; min-height: 60px; width: 100%; padding: 8px 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rgs .rl + .rl { border-top: 1px solid var(--line, rgba(127,127,127,.2)); }
+.rgs .rl.col { flex-direction: column; align-items: stretch; gap: 8px; cursor: default; }
+.rgs .rn { flex: 1; font-weight: 600; } .rgs .rn small { display: block; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.rgs .rs { width: 50px; height: 30px; flex: none; border-radius: 99px; background: var(--surface-2, rgba(127,127,127,.3)); position: relative; transition: background .2s; }
+.rgs .rs::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.rgs .rl[aria-checked="true"] .rs { background: linear-gradient(135deg, var(--accent), var(--accent-2)); } .rgs .rl[aria-checked="true"] .rs::after { transform: translateX(20px); }
+.rgs .rg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); }
+.rgs .rg button { min-height: 42px; border: 0; border-radius: 11px; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+.rgs .rg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.rgs .rd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rgs .rk { min-height: 50px; border-radius: 16px; border: 1px solid var(--line, rgba(127,127,127,.2)); background: var(--panel, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.rgs .rk.main { border: 0; color: #fff; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.rgs .rk.del { grid-column: 1 / -1; color: var(--under, #e11d48); }
+.rgs .rm { text-align: center; font-weight: 600; font-size: .92rem; color: var(--muted); }
+</style>
 </head>
 <body>
 
@@ -388,7 +423,7 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function knownNames() {
   const set = new Set(Object.keys(S.people));
-  for (const k of ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs"]) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  for (const k of ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs", "tablee_boum", "tablee_dessin", "tablee_gartic"]) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
   return [...set];
 }
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -742,6 +777,85 @@ addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from",
   const a = document.createElement("a"); a.href = "../soiree/"; a.id = "sopill";
   a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="13" width="3" height="4" fill="currentColor"/><rect x="7" y="17" width="10" height="3" rx="1" fill="currentColor"/></svg><span>Soirée · jeu ${so.so.i + 1}/${so.so.prog.length}</span><b>Terminer ›</b>`;
   document.body.appendChild(a);
+})();
+</script>
+<script id="regjs">
+// ---- sons communs : les jeux « vibrent » déjà à chaque moment fort, on y associe un son (utile aussi sur iPhone, qui ne vibre pas)
+(() => {
+  const f = location.pathname.split("/").filter(Boolean).pop() || "";
+  const quiet = typeof SFX !== "undefined" || ["hitster", "blind", "tune"].includes(f);   // ces jeux ont déjà leurs sons ou de la musique
+  let ac = null;
+  const tone = (fr, t0, d, type, v, to) => {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) { return; }
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(fr, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .04);
+  };
+  const FX = {
+    tap: () => tone(620, 0, .05, "triangle", .07), pop: () => tone(420, 0, .09, "triangle", .12, 760),
+    good: () => [784, 988, 1319].forEach((x, i) => tone(x, i * .07, .32, "triangle", .15)),
+    bad: () => { tone(196, 0, .3, "sawtooth", .09); tone(147, .16, .42, "sawtooth", .09); },
+    drum: () => { tone(150, 0, .4, "sine", .3, 50); tone(98, .16, .7, "triangle", .2); },
+    gong: () => { tone(523, 0, .5, "triangle", .16); tone(392, .16, .5, "triangle", .16); tone(262, .32, .8, "triangle", .18); },
+    win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((x, i) => tone(x, i * .12, .5, "triangle", .16)),
+  };
+  const pick = p => {
+    if (!Array.isArray(p)) return p >= 100 ? "gong" : p >= 15 ? "pop" : "tap";
+    const a = p[0], z = p[p.length - 1];
+    return a >= 150 ? "gong" : a >= 60 ? "bad" : p.length > 1 && z >= 60 ? "drum" : a <= 20 ? "pop" : "good";
+  };
+  const native = navigator.vibrate ? navigator.vibrate.bind(navigator) : null;
+  const vib = p => { if (!quiet && REG.son && p) FX[pick(p)](); return REG.vib && native ? native(p) : true; };
+  try { Object.defineProperty(navigator, "vibrate", { value: vib, configurable: true }); } catch (e) {}
+  if (!quiet && typeof confetti === "function") { const c = window.confetti; window.confetti = function () { if (REG.son) setTimeout(FX.win, 120); return c.apply(this, arguments); }; }
+
+  // ---- panneau de réglages, le même dans le menu et dans chaque jeu
+  const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>';
+  const store = () => { try { localStorage.setItem("tablee_reglages", JSON.stringify(REG)); } catch (e) {} };
+  const mine = k => /^(tablee|aura)/.test(k);
+  let box = null, msg = "", sure = false;
+  const sw = (k, t, d) => `<button class="rl" role="switch" aria-checked="${!!REG[k]}" data-rg="${k}"><span class="rn">${t}<small>${d}</small></span><i class="rs"></i></button>`;
+  const seg = (k, t, o) => `<div class="rl col"><span class="rn">${t}</span><div class="rg">${o.map(([v, l]) => `<button class="${REG[k] === v ? "on" : ""}" data-rs="${k}:${v}">${l}</button>`).join("")}</div></div>`;
+  function paint() {
+    box.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Réglages"><h2>Réglages</h2>
+      <div class="rb">${sw("son", "Sons des jeux", "Buzzers, dings et fanfares. La musique des blind tests reste.")}${sw("vib", "Vibrations", native ? "Une petite secousse à chaque action" : "Pas disponibles sur ce téléphone")}</div>
+      <div class="rb">${seg("theme", "Apparence", [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]])}${seg("taille", "Taille du texte", [["m", "Normale"], ["l", "Grande"], ["xl", "Très grande"]])}
+        ${sw("calme", "Réduire les animations", "Pour un vieux téléphone ou plus de confort")}${sw("saison", "Décor de saison", "La neige en décembre dans le menu")}</div>
+      <div class="rd"><button class="rk" data-rx="save">Sauvegarder mes données</button><button class="rk" data-rx="load">Restaurer</button><button class="rk del" data-rx="wipe">${sure ? "Sûr ? Retouche pour tout effacer" : "Effacer tous les scores et joueurs"}</button></div>
+      ${msg ? `<div class="rm" role="status">${msg}</div>` : ""}
+      <button class="rk main" data-rx="close">OK</button></div>`;
+  }
+  window.openReglages = () => { if (box) return; msg = ""; sure = false; box = document.createElement("div"); box.className = "rgs"; document.body.appendChild(box); paint();
+    box.addEventListener("click", async e => {
+      e.stopPropagation();
+      const b = e.target.closest("button"); if (e.target === box) return close(); if (!b) return;
+      const top = box.firstChild.scrollTop; msg = "";
+      if (b.dataset.rg) { REG[b.dataset.rg] = REG[b.dataset.rg] ? 0 : 1; if (b.dataset.rg === "son" && REG.son) FX.good(); sure = false; }
+      else if (b.dataset.rs) { const [k, v] = b.dataset.rs.split(":"); REG[k] = v; sure = false; }
+      else switch (b.dataset.rx) {
+        case "close": return close();
+        case "save": await backup(); break;
+        case "load": inp.click(); return;
+        case "wipe": if (!sure) { sure = true; break; } Object.keys(localStorage).filter(k => mine(k) && k !== "tablee_reglages").forEach(k => localStorage.removeItem(k)); location.reload(); return;
+      }
+      store(); applyReg(); dispatchEvent(new Event("tablee:reglages")); if (box) { paint(); box.firstChild.style.animation = "none"; box.firstChild.scrollTop = top; }
+    }); };
+  const close = () => { if (box) box.remove(); box = null; };
+  async function backup() {
+    const d = {}; Object.keys(localStorage).filter(mine).forEach(k => d[k] = localStorage.getItem(k));
+    const file = new File([JSON.stringify({ app: "tablee", v: 1, date: new Date().toISOString(), data: d })], `tablee-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`, { type: "application/json" });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Sauvegarde Tablée" }); msg = "Sauvegarde prête. Garde bien ce fichier."; return; } } catch (e) { if (e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg = "Fichier de sauvegarde téléchargé.";
+  }
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json"; inp.hidden = true; document.body.appendChild(inp);
+  inp.onchange = async () => { const f = inp.files[0]; inp.value = ""; if (!f) return;
+    try { const j = JSON.parse(await f.text()), ks = Object.keys(j.data || {}).filter(k => mine(k) && typeof j.data[k] === "string"); if (j.app !== "tablee" || !ks.length) throw 0;
+      ks.forEach(k => { JSON.parse(j.data[k]); }); ks.forEach(k => localStorage.setItem(k, j.data[k])); location.reload();
+    } catch (e) { msg = "Ce fichier n'est pas une sauvegarde Tablée."; if (box) paint(); } };
+  // bouton en haut à droite de l'accueil de chaque jeu
+  const app = document.getElementById("app");
+  if (app) { const b = document.createElement("button"); b.id = "regb"; b.type = "button"; b.setAttribute("aria-label", "Réglages"); b.innerHTML = GEAR; b.onclick = e => { e.stopPropagation(); openReglages(); }; document.body.appendChild(b);
+    const sync = () => { b.hidden = !app.querySelector(".backmenu") || !!document.getElementById("sopill"); }; sync(); new MutationObserver(sync).observe(app, { childList: true }); }
 })();
 </script>
 </body>
