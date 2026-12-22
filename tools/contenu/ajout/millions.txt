@@ -1,0 +1,104 @@
+1|Quel animal fait « miaou » ?|Le chat|Le chien|Le canard|Le cheval
+1|De quelle couleur est une fraise bien mûre ?|Rouge|Bleue|Grise|Violette
+1|Que met-on sur ses pieds avant d'enfiler ses chaussures ?|Des chaussettes|Des gants|Un bonnet|Une écharpe
+1|Quel objet utilise-t-on quand il pleut ?|Un parapluie|Un parasol|Un éventail|Un ventilateur
+1|Combien de doigts a-t-on à une main ?|5|4|6|10
+1|Quel repas prend-on le matin ?|Le petit-déjeuner|Le dîner|Le goûter|Le souper
+1|Quel personnage a le nez qui s'allonge quand il ment ?|Pinocchio|Peter Pan|Aladin|Bambi
+1|Que boit principalement un bébé ?|Du lait|Du café|Du soda|Du thé
+1|Où dort-on généralement ?|Dans un lit|Dans un four|Dans un évier|Dans un tiroir
+1|Quel animal donne du lait que l'on boit souvent ?|La vache|La poule|Le lapin|Le cochon
+1|Quel est le contraire de « jour » ?|Nuit|Midi|Matin|Soir
+1|Avec quoi se brosse-t-on les dents ?|Du dentifrice|Du shampooing|Du cirage|De la colle
+1|Quel mois vient juste après janvier ?|Février|Mars|Avril|Décembre
+1|Que trouve-t-on au milieu d'un donut ?|Un trou|Une cerise|Une noisette|Un bâton
+1|Dans quel conte un loup mange-t-il une grand-mère ?|Le Petit Chaperon rouge|Cendrillon|Le Petit Poucet|Raiponce
+1|Quel sport pratique-t-on dans une piscine ?|La natation|Le ski|Le rugby|L'équitation
+1|Quel fruit donne du jus d'orange ?|L'orange|La pomme|Le citron|La cerise
+1|Quel véhicule roule sur des rails ?|Le train|Le bus|Le camion|Le scooter
+1|Que porte un roi sur la tête ?|Une couronne|Un casque|Une perruque|Un béret
+1|Que dit-on à quelqu'un le jour de sa naissance ?|Joyeux anniversaire|Bonne nuit|Bon appétit|Bon voyage
+2|Quelle est la capitale de la Grèce ?|Athènes|Sparte|Rhodes|Istanbul
+2|Combien de zéros y a-t-il dans un million ?|6|5|7|9
+2|Quel est le nom du détective créé par Arthur Conan Doyle ?|Sherlock Holmes|Hercule Poirot|Maigret|Columbo
+2|Dans quel pays peut-on visiter la place Rouge ?|La Russie|La Chine|La Turquie|La Pologne
+2|Quel animal est réputé pour ses rayures noires et blanches ?|Le zèbre|Le tigre|Le guépard|La panthère
+2|Quelle fête célèbre-t-on le 31 octobre ?|Halloween|La Toussaint|La Chandeleur|Mardi gras
+2|Combien de lettres compte l'alphabet français ?|26|24|25|28
+2|Quel organe utilise-t-on pour respirer ?|Les poumons|Le foie|Les reins|L'estomac
+2|Quelle ville est célèbre pour ses canaux et ses gondoles ?|Venise|Rome|Milan|Naples
+2|Quel est le masculin de « chèvre » ?|Le bouc|Le bélier|Le cerf|Le taureau
+2|Quel métier exerce une personne qui répare les canalisations ?|Plombier|Électricien|Menuisier|Maçon
+2|De quel pays vient le flamenco ?|L'Espagne|L'Argentine|Le Portugal|Cuba
+2|Quelle pâtisserie en forme de lune mange-t-on au petit-déjeuner ?|Le croissant|L'éclair|Le macaron|La brioche
+2|Dans « Le Livre de la jungle », quel enfant est élevé par des loups ?|Mowgli|Tarzan|Simba|Aladin
+2|Quelle est la couleur de l'émeraude ?|Vert|Rouge|Bleu|Jaune
+2|Combien de roues a un tricycle ?|3|2|4|6
+2|Quelle est la langue officielle de l'Autriche ?|L'allemand|L'autrichien|Le hongrois|Le français
+2|Quel pays a gagné la Coupe du monde de football 1998 ?|La France|Le Brésil|L'Italie|L'Allemagne
+2|Au restaurant, qui conseille et sert le vin ?|Le sommelier|Le pâtissier|Le plongeur|Le voiturier
+2|Quel instrument de cuisine sert à étaler la pâte ?|Un rouleau|Un fouet|Une louche|Une passoire
+3|Quel écrivain a créé le personnage de Jean Valjean ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas
+3|Quelle est la capitale de la Suède ?|Stockholm|Oslo|Copenhague|Helsinki
+3|Combien de degrés mesure un angle droit ?|90|45|180|100
+3|Dans quelle ville se trouve le Parlement européen, pour ses séances plénières ?|Strasbourg|Bruxelles|Genève|Luxembourg
+3|Quelle déesse grecque est associée à l'amour ?|Aphrodite|Athéna|Artémis|Héra
+3|Quel est le plus grand pays du monde en superficie ?|La Russie|Le Canada|La Chine|Les États-Unis
+3|Quel peintre s'est coupé une partie de l'oreille ?|Vincent van Gogh|Paul Gauguin|Paul Cézanne|Claude Monet
+3|Quel auteur a écrit « Le Malade imaginaire » ?|Molière|Racine|Corneille|Beaumarchais
+3|Quel sport pratiquait Muhammad Ali ?|La boxe|Le basket|Le football américain|L'athlétisme
+3|Quelle est la monnaie de la Suisse ?|Le franc suisse|L'euro|La couronne|Le mark
+3|Quel est l'ingrédient principal du guacamole ?|L'avocat|La courgette|Le concombre|Le poivron vert
+3|Quelle ville italienne a été ensevelie par le Vésuve en 79 ?|Pompéi|Rome|Naples|Syracuse
+3|Qui a écrit « Les Trois Mousquetaires » ?|Alexandre Dumas|Jules Verne|Victor Hugo|Théophile Gautier
+3|Quel héros rejoint Athos, Porthos et Aramis ?|D'Artagnan|Tréville|Rochefort|Cyrano
+3|Quel gaz fait monter les ballons de fête ?|L'hélium|L'oxygène|L'azote|Le gaz carbonique
+3|Combien de faces a un cube ?|6|4|8|12
+3|Dans quelle ville se trouve le Kremlin le plus célèbre ?|Moscou|Saint-Pétersbourg|Kiev|Minsk
+3|Quelle femme a reçu deux prix Nobel, en physique et en chimie ?|Marie Curie|Rosalind Franklin|Ada Lovelace|Simone Veil
+3|Quel est le nom du cheval ailé de la mythologie grecque ?|Pégase|Bucéphale|Centaure|Cerbère
+3|Quel est le plus long fleuve d'Amérique du Sud ?|L'Amazone|Le Paraná|L'Orénoque|Le Río Negro
+4|Quel écrivain a imaginé « Vingt Mille Lieues sous les mers » ?|Jules Verne|H. G. Wells|Edgar Allan Poe|Jack London
+4|Quelle est la capitale de la Hongrie ?|Budapest|Bucarest|Belgrade|Sofia
+4|Quelle molécule porte notre information génétique ?|L'ADN|L'ATP|L'insuline|Le collagène
+4|En quelle année a eu lieu le premier concours de l'Eurovision ?|1956|1948|1964|1972
+4|Quel compositeur polonais est célèbre pour ses nocturnes ?|Frédéric Chopin|Franz Liszt|Franz Schubert|Robert Schumann
+4|Quelle ville française accueille un célèbre festival de la bande dessinée ?|Angoulême|Avignon|La Rochelle|Deauville
+4|Dans la mythologie, quel est le dieu romain de la guerre ?|Mars|Jupiter|Neptune|Vulcain
+4|Quel pays a pour capitale Nairobi ?|Le Kenya|La Tanzanie|L'Éthiopie|L'Ouganda
+4|Qui a écrit « Madame Bovary » ?|Gustave Flaubert|Guy de Maupassant|Stendhal|Émile Zola
+4|Quelle bataille navale la flotte de Napoléon a-t-elle perdue contre Nelson en 1805 ?|Trafalgar|Aboukir|Waterloo|Lépante
+4|Quel est le nom scientifique de l'espèce humaine ?|Homo sapiens|Homo erectus|Homo habilis|Homo faber
+4|Quelle mer borde la ville d'Odessa ?|La mer Noire|La mer Caspienne|La mer Baltique|La mer d'Azov
+4|Dans quelle ville se trouve le musée de l'Ermitage ?|Saint-Pétersbourg|Moscou|Vienne|Prague
+4|Combien de pièces compte chaque joueur au début d'une partie d'échecs ?|16|12|18|20
+4|Quel poète a écrit « Les Fleurs du mal » ?|Charles Baudelaire|Arthur Rimbaud|Paul Verlaine|Alfred de Musset
+4|Quel est le seul nombre premier pair ?|2|0|4|6
+4|Quelle ville était autrefois appelée Constantinople ?|Istanbul|Athènes|Le Caire|Damas
+4|Quel physicien a énoncé E = mc² ?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck
+4|Quel ingrédient lie la sauce du bœuf Stroganoff ?|La crème|Le vin rouge|La tomate|Le lait de coco
+4|Quel acteur a incarné James Bond dans « Casino Royale » en 2006 ?|Daniel Craig|Pierce Brosnan|Sean Connery|Roger Moore
+4|Qui a sculpté le « David » exposé à Florence ?|Michel-Ange|Donatello|Le Bernin|Rodin
+4|Quel est l'autre nom du chlorure de sodium ?|Le sel|Le sucre|La craie|La soude
+4|Dans quel pays se trouve la ville de Marrakech ?|Le Maroc|La Tunisie|L'Algérie|L'Égypte
+4|Quelle expression désigne la partie du bateau située à l'avant ?|La proue|La poupe|La quille|Le safran
+5|Qui a peint « Les Ménines » ?|Diego Velázquez|Francisco de Goya|Le Greco|Murillo
+5|Quelle est la capitale de l'Ouzbékistan ?|Tachkent|Samarcande|Bichkek|Douchanbé
+5|En quelle année a été signé le traité de Westphalie ?|1648|1598|1713|1815
+5|Quel est le numéro atomique du carbone ?|6|8|12|14
+5|Quel écrivain russe a écrit « Le Maître et Marguerite » ?|Mikhaïl Boulgakov|Fiodor Dostoïevski|Nikolaï Gogol|Anton Tchekhov
+5|Quelle est la capitale du Bhoutan ?|Thimphou|Katmandou|Paro|Lhassa
+5|Quel empereur romain a légalisé le christianisme avec l'édit de Milan en 313 ?|Constantin|Théodose|Dioclétien|Néron
+5|Dans quel pays se trouve le site d'Angkor ?|Le Cambodge|La Thaïlande|Le Laos|Le Vietnam
+5|Qui a composé « Le Sacre du printemps » ?|Igor Stravinsky|Sergueï Prokofiev|Dmitri Chostakovitch|Maurice Ravel
+5|Quel mathématicien a démontré le dernier théorème de Fermat dans les années 1990 ?|Andrew Wiles|Grigori Perelman|Terence Tao|Cédric Villani
+5|Quelle bataille de 1346 a vu la défaite des Français face aux archers anglais ?|Crécy|Azincourt|Poitiers|Bouvines
+5|Quel architecte a dessiné la pyramide du Louvre ?|Ieoh Ming Pei|Jean Nouvel|Renzo Piano|Le Corbusier
+5|Quel est le plus grand lac d'eau douce du monde en volume ?|Le lac Baïkal|Le lac Supérieur|Le lac Victoria|Le lac Tanganyika
+5|Qui a écrit « Ulysse », publié en 1922 ?|James Joyce|Marcel Proust|Virginia Woolf|Homère
+5|Quelle unité mesure la pression dans le Système international ?|Le pascal|Le newton|Le joule|Le tesla
+5|Quelle bataille de 1453 marque la fin de la guerre de Cent Ans ?|Castillon|Orléans|Patay|Formigny
+5|De quel territoire Nuuk est-elle la capitale ?|Le Groenland|Les îles Féroé|La Norvège|Le Svalbard
+5|Quel philosophe grec a été condamné à boire la ciguë ?|Socrate|Platon|Aristote|Diogène
+5|Quel métal est le meilleur conducteur d'électricité ?|L'argent|L'or|Le cuivre|L'aluminium
+5|Quelle est la plus haute chute d'eau du monde ?|Le Salto Ángel|Les chutes Victoria|Les chutes du Niagara|Les chutes d'Iguazú

@@ -1,0 +1,123 @@
+1|Cinéma|Dans « Le Monde de Nemo », quel poisson accompagne Marin dans sa recherche ?|Dory|Polochon|Bruce|Gill
+1|Cinéma|Quel est le métier de Rémy dans « Ratatouille » ?|Cuisinier|Serveur|Boulanger|Critique
+1|Cinéma|Comment s'appelle la petite fille dans « Monstres et Cie » ?|Bouh|Agnès|Vaiana|Riley
+1|Cinéma|Dans « Titanic », quel est le prénom du personnage de Leonardo DiCaprio ?|Jack|Will|Tom|Cal
+2|Cinéma|Quel acteur joue le Joker dans « The Dark Knight » ?|Heath Ledger|Jared Leto|Joaquin Phoenix|Jack Nicholson
+2|Cinéma|Dans « Matrix », quelle couleur de pilule Neo choisit-il ?|Rouge|Bleue|Verte|Blanche
+2|Cinéma|Qui joue le rôle principal dans « Gladiator », sorti en 2000 ?|Russell Crowe|Brad Pitt|Mel Gibson|Gerard Butler
+2|Cinéma|Dans « Le Dîner de cons », avec quoi François Pignon fait-il ses maquettes ?|Des allumettes|Des cure-dents|Des Lego|Des bouchons
+3|Cinéma|Qui a réalisé « Psychose » ?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder
+3|Cinéma|Quel film coréen a reçu l'Oscar du meilleur film en 2020 ?|Parasite|Old Boy|Minari|Dernier train pour Busan
+3|Cinéma|Dans quel pays se déroule principalement « Lost in Translation » ?|Le Japon|La Chine|La Corée du Sud|La Thaïlande
+3|Cinéma|Qui a composé la musique de « Star Wars » ?|John Williams|Hans Zimmer|Ennio Morricone|Danny Elfman
+1|Sport|De quelle couleur est la carte qui exclut un joueur au foot ?|Rouge|Jaune|Bleue|Noire
+1|Sport|Dans quel sport marque-t-on des essais ?|Le rugby|Le handball|Le hockey|Le volley
+1|Sport|Combien d'anneaux y a-t-il sur le drapeau olympique ?|5|4|6|7
+1|Sport|Quel sport se pratique avec un arc ?|Le tir à l'arc|L'escrime|Le javelot|Le curling
+2|Sport|Combien de points vaut un essai au rugby à XV, sans la transformation ?|5|3|4|7
+2|Sport|Dans quelle ville se joue le tournoi de Wimbledon ?|Londres|Manchester|Liverpool|Dublin
+2|Sport|Combien de quilles y a-t-il au bowling ?|10|9|12|8
+2|Sport|De quel pays vient le sumo ?|Le Japon|La Chine|La Mongolie|La Corée
+2|Sport|Quel maillot porte le meilleur grimpeur du Tour de France ?|Blanc à pois rouges|Vert|Jaune|Blanc
+2|Sport|Combien de temps dure un combat de boxe professionnelle en 12 rounds, sans les pauses ?|36 minutes|24 minutes|48 minutes|60 minutes
+3|Sport|Dans quel pays le karaté est-il né ?|Le Japon|La Chine|La Corée|La Thaïlande
+3|Sport|Quel est le seul pays à avoir participé à toutes les Coupes du monde de foot jusqu'en 2026 ?|Le Brésil|L'Allemagne|L'Italie|L'Argentine
+3|Sport|Combien mesure un panier de basket en diamètre, environ ?|45 cm|35 cm|55 cm|60 cm
+3|Sport|Quelle ville a accueilli les Jeux olympiques d'été de 1992 ?|Barcelone|Séoul|Atlanta|Sydney
+1|Géographie|Quelle est la capitale du Royaume-Uni ?|Londres|Dublin|Édimbourg|Manchester
+1|Géographie|Dans quel pays se trouve Barcelone ?|L'Espagne|L'Italie|Le Portugal|Le Mexique
+1|Géographie|Quel pays a un drapeau blanc avec un rond rouge ?|Le Japon|La Suisse|Le Canada|La Turquie
+1|Géographie|Quelle île française est surnommée l'île de Beauté ?|La Corse|La Réunion|L'île de Ré|Belle-Île
+2|Géographie|Quelle est la capitale de l'Autriche ?|Vienne|Berne|Prague|Munich
+2|Géographie|Dans quel pays se trouve la ville de Dubaï ?|Les Émirats arabes unis|Le Qatar|L'Arabie saoudite|Oman
+2|Géographie|Quel est le plus grand État des États-Unis ?|L'Alaska|Le Texas|La Californie|Le Montana
+2|Géographie|Dans quel département se trouve la ville de Nice ?|Les Alpes-Maritimes|Le Var|Les Bouches-du-Rhône|Le Vaucluse
+2|Géographie|Quel pays est entre l'Espagne et la France ?|Andorre|Monaco|Saint-Marin|Le Luxembourg
+2|Géographie|Quelle est la capitale de la Pologne ?|Varsovie|Cracovie|Prague|Budapest
+3|Géographie|Quelle est la capitale du Sri Lanka, officiellement ?|Sri Jayawardenapura|Katmandou|Malé|Dacca
+3|Géographie|Quel pays n'a aucune frontière avec l'Allemagne ?|La Hongrie|La Pologne|Le Danemark|L'Autriche
+3|Géographie|Dans quel océan se trouvent les Seychelles ?|L'océan Indien|L'Atlantique|Le Pacifique|L'Arctique
+3|Géographie|Quel est le plus petit département de France métropolitaine en superficie ?|Paris|Les Hauts-de-Seine|Le Val-de-Marne|Le Territoire de Belfort
+3|Géographie|Quelle est la capitale du Vietnam ?|Hanoï|Hô Chi Minh-Ville|Hué|Da Nang
+1|Musique|Combien de musiciens comptaient les Beatles ?|4|3|5|6
+1|Musique|Quel instrument joue un batteur ?|La batterie|La basse|Le violon|La flûte
+1|Musique|Quel chanteur était surnommé « le roi de la pop » ?|Michael Jackson|Elvis Presley|Prince|Freddie Mercury
+2|Musique|De quel pays viennent les Beatles ?|L'Angleterre|Les États-Unis|L'Irlande|L'Australie
+2|Musique|Quelle chanteuse était surnommée « la Môme » ?|Édith Piaf|Dalida|Barbara|Juliette Gréco
+2|Musique|Combien de lignes y a-t-il sur une portée de musique ?|5|4|6|7
+2|Musique|Quel rappeur marseillais fait le « signe Jul » ?|Jul|SCH|Soprano|Alonzo
+3|Musique|Quel groupe a sorti l'album « The Dark Side of the Moon » ?|Pink Floyd|Led Zeppelin|The Doors|Genesis
+3|Musique|De quel instrument jouait Jimi Hendrix ?|La guitare|La basse|Le piano|La batterie
+3|Musique|Quel compositeur a écrit « La Lettre à Élise » ?|Beethoven|Mozart|Chopin|Schubert
+1|Sciences|Quel gaz respire-t-on pour vivre ?|L'oxygène|L'hélium|Le méthane|Le chlore
+1|Sciences|Sur quelle planète vivons-nous ?|La Terre|Mars|Vénus|Saturne
+1|Sciences|Quelle planète a de grands anneaux bien visibles ?|Saturne|Mars|Mercure|Vénus
+2|Sciences|Combien d'yeux a une abeille ?|5|2|4|8
+2|Sciences|Quelle est la planète la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre
+2|Sciences|À quelle température l'eau gèle-t-elle ?|0 °C|4 °C|−10 °C|−4 °C
+2|Sciences|Quel appareil mesure les tremblements de terre ?|Le sismographe|Le baromètre|L'altimètre|L'anémomètre
+2|Sciences|Quel métal attire un aimant ?|Le fer|L'or|L'aluminium|Le cuivre
+3|Sciences|Combien de paires de côtes a un humain, en général ?|12|10|14|8
+3|Sciences|Quel est le symbole chimique du sodium ?|Na|So|S|Sd
+3|Sciences|Quelle partie de l'œil lui donne sa couleur ?|L'iris|La pupille|La cornée|La rétine
+3|Sciences|Qui a classé les éléments chimiques dans un tableau en 1869 ?|Mendeleïev|Lavoisier|Marie Curie|Pasteur
+1|Animaux|Quel animal a une trompe ?|L'éléphant|La girafe|Le rhinocéros|L'hippopotame
+1|Animaux|Quel oiseau ne vole pas et vit en Antarctique ?|Le manchot|Le pélican|La mouette|Le perroquet
+1|Animaux|Comment s'appelle la maison des abeilles ?|La ruche|La niche|Le terrier|Le clapier
+2|Animaux|Quel est le plus grand félin du monde ?|Le tigre|Le lion|Le jaguar|Le léopard
+2|Animaux|Comment s'appelle le petit de la jument ?|Le poulain|Le veau|Le faon|Le marcassin
+2|Animaux|Combien de bosses a un dromadaire ?|1|2|3|0
+2|Animaux|Quel mammifère dort la tête en bas ?|La chauve-souris|Le koala|Le paresseux|L'écureuil
+2|Animaux|Comment s'appelle le petit du sanglier ?|Le marcassin|Le porcelet|Le faon|Le louveteau
+3|Animaux|Combien de poches compte l'estomac d'une vache ?|4|2|3|1
+3|Animaux|Chez l'hippocampe, qui porte les bébés ?|Le mâle|La femelle|Les deux|Personne
+3|Animaux|Quel est l'oiseau le plus lourd du monde ?|L'autruche|L'aigle royal|Le condor|L'émeu
+1|Histoire|Quel empereur français portait un célèbre bicorne ?|Napoléon|Charlemagne|Louis XIV|Clovis
+1|Histoire|Quel jour fête-t-on la fête nationale en France ?|Le 14 juillet|Le 8 mai|Le 11 novembre|Le 1er mai
+1|Histoire|Quel peuple a construit les pyramides de Gizeh ?|Les Égyptiens|Les Grecs|Les Romains|Les Mayas
+2|Histoire|Qui a été brûlée vive à Rouen en 1431 ?|Jeanne d'Arc|Marie-Antoinette|Aliénor d'Aquitaine|Catherine de Médicis
+2|Histoire|Quel jour est célébré l'armistice de 1918 ?|Le 11 novembre|Le 8 mai|Le 14 juillet|Le 18 juin
+2|Histoire|Quel chef gaulois a affronté César à Alésia ?|Vercingétorix|Clovis|Ambiorix|Brennus
+2|Histoire|Quel roi a été guillotiné en 1793 ?|Louis XVI|Louis XIV|Louis XVIII|Charles X
+3|Histoire|Qui a succédé à Charles de Gaulle à la présidence ?|Georges Pompidou|Valéry Giscard d'Estaing|François Mitterrand|René Coty
+3|Histoire|En quelle année Christophe Colomb est-il arrivé en Amérique ?|1492|1515|1453|1498
+3|Histoire|Dans quelle ville John Kennedy a-t-il été assassiné ?|Dallas|Washington|New York|Houston
+3|Histoire|Quelle reine d'Égypte a eu une histoire avec Jules César ?|Cléopâtre|Néfertiti|Hatchepsout|Isis
+1|Cuisine|Quel est l'ingrédient principal des frites ?|La pomme de terre|La carotte|Le maïs|Le blé
+1|Cuisine|De quel pays viennent les sushis ?|Le Japon|La Chine|La Thaïlande|Le Vietnam
+1|Cuisine|Quelle boisson fait-on avec du raisin ?|Le vin|La bière|Le cidre|Le rhum
+2|Cuisine|Que met-on dans une quiche lorraine ?|Des lardons|Du thon|Du poulet|Du saumon
+2|Cuisine|Quel fruit trouve-t-on dans une tarte Tatin ?|La pomme|La poire|L'abricot|La prune
+2|Cuisine|Avec quel fruit fait-on le cidre ?|La pomme|La poire|Le raisin|La cerise
+2|Cuisine|De quelle ville vient la bouillabaisse ?|Marseille|Bordeaux|Brest|Nice
+3|Cuisine|Dans quel pays la feta est-elle fabriquée ?|La Grèce|L'Italie|La Turquie|L'Espagne
+3|Cuisine|Quelle céréale sert à faire la polenta ?|Le maïs|Le blé|Le riz|L'orge
+3|Cuisine|Quel alcool met-on dans un mojito ?|Le rhum|La vodka|Le gin|La tequila
+3|Cuisine|Quel poisson utilise-t-on pour la brandade ?|La morue|Le thon|La sardine|Le saumon
+1|Télé|Dans « Les Simpson », comment s'appelle le père ?|Homer|Bart|Ned|Moe
+1|Télé|De quelle couleur est Bob l'éponge ?|Jaune|Vert|Bleu|Orange
+2|Télé|Dans quelle émission des candidats survivent-ils sur une île ?|Koh-Lanta|Pékin Express|Fort Boyard|Top Chef
+2|Télé|Que cherchent les candidats à la fin de « Fort Boyard » ?|Des boyards|Des clés|Des diamants|Des lingots
+2|Télé|Dans « Stranger Things », quel est le nom de la fille aux pouvoirs ?|Onze|Max|Robin|Nancy
+2|Télé|Quel est le métier du Dr House ?|Médecin|Avocat|Policier|Professeur
+3|Télé|Dans « La Casa de Papel », quel peintre inspire les masques ?|Salvador Dalí|Pablo Picasso|Joan Miró|Goya
+3|Télé|Dans quelle ville se passe la série « Peaky Blinders » ?|Birmingham|Londres|Liverpool|Manchester
+3|Télé|Dans « The Office » version américaine, que vend l'entreprise ?|Du papier|Des ordinateurs|Des assurances|Des meubles
+1|Mots|Quel est le contraire de « rapide » ?|Lent|Fort|Petit|Vieux
+1|Mots|Comment dit-on « merci » en anglais ?|Thank you|Please|Sorry|Goodbye
+2|Mots|Quel est le pluriel de « œil » ?|Yeux|Œils|Oeils|Yeuxs
+2|Mots|Comment appelle-t-on un habitant de Marseille ?|Un Marseillais|Un Massilien|Un Marsois|Un Phocéanien
+2|Mots|Que veut dire « hola » en espagnol ?|Bonjour|Merci|Au revoir|Pardon
+2|Mots|Quel mot désigne la peur des araignées ?|L'arachnophobie|La claustrophobie|L'agoraphobie|L'acrophobie
+3|Mots|Comment appelle-t-on un habitant de Saint-Étienne ?|Un Stéphanois|Un Étiennois|Un Saint-Étiennais|Un Forézois
+3|Mots|Quel mot prend deux « r » ?|Courrier|Courir|Mourir|Parole
+3|Mots|Que signifie « idem » ?|La même chose|Au contraire|Par exemple|Environ
+1|Vie pratique|Combien de minutes y a-t-il dans une demi-heure ?|30|15|45|60
+1|Vie pratique|Dans quelle poubelle jette-t-on les bouteilles en verre ?|Le bac à verre|Le compost|Le bac jaune|La poubelle normale
+2|Vie pratique|Combien de grammes dans un kilo ?|1 000|100|10 000|500
+2|Vie pratique|À quel âge peut-on voter en France ?|18 ans|16 ans|20 ans|21 ans
+2|Vie pratique|Combien de points a un permis de conduire complet en France ?|12|10|6|20
+2|Vie pratique|Combien coûte une douzaine d'œufs vendus 25 centimes pièce ?|3 €|2,50 €|3,50 €|4 €
+3|Vie pratique|Combien de points a un permis probatoire au départ ?|6|8|10|12
+3|Vie pratique|Quelle est la vitesse maximale sur autoroute par temps de pluie en France ?|110 km/h|100 km/h|120 km/h|130 km/h
+3|Vie pratique|Quel est l'indicatif téléphonique de la France ?|+33|+34|+32|+44

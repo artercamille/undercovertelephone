@@ -1,0 +1,177 @@
+1967|San Francisco|Scott McKenzie|int
+1972|San Francisco|Maxime Le Forestier|fr
+1964|You Really Got Me|The Kinks|int
+1965|My Generation|The Who|int
+1967|A Whiter Shade of Pale|Procol Harum|int
+1967|Penny Lane|The Beatles|int
+1969|Bad Moon Rising|Creedence Clearwater Revival|int
+1969|Whole Lotta Love|Led Zeppelin|int
+1970|Your Song|Elton John|int
+1971|Stairway to Heaven|Led Zeppelin|int
+1972|Rocket Man|Elton John|int
+1972|Smoke on the Water|Deep Purple|int
+1973|Angie|The Rolling Stones|int
+1973|Knockin' on Heaven's Door|Bob Dylan|int
+1974|Sweet Home Alabama|Lynyrd Skynyrd|int
+1975|Love to Love You Baby|Donna Summer|int
+1976|Hotel California|Eagles|int
+1976|Daddy Cool|Boney M.|int
+1977|I Feel Love|Donna Summer|int
+1977|Heroes|David Bowie|int
+1978|I Will Survive|Gloria Gaynor|int
+1978|Roxanne|The Police|int
+1978|Night Fever|Bee Gees|int
+1979|Message in a Bottle|The Police|int
+1979|Born to Be Alive|Patrick Hernandez|int
+1980|The Winner Takes It All|ABBA|int
+1980|Could You Be Loved|Bob Marley|int
+1981|Start Me Up|The Rolling Stones|int
+1981|In the Air Tonight|Phil Collins|int
+1982|Billie Jean|Michael Jackson|int
+1982|Should I Stay or Should I Go|The Clash|int
+1983|Let's Dance|David Bowie|int
+1983|Total Eclipse of the Heart|Bonnie Tyler|int
+1983|Holiday|Madonna|int
+1983|Flashdance... What a Feeling|Irene Cara|int
+1984|Dancing in the Dark|Bruce Springsteen|int
+1984|I Want to Break Free|Queen|int
+1984|I Just Called to Say I Love You|Stevie Wonder|int
+1984|Careless Whisper|George Michael|int
+1985|Everybody Wants to Rule the World|Tears for Fears|int
+1985|The Power of Love|Huey Lewis & The News|int
+1986|The Final Countdown|Europe|int
+1986|Walk Like an Egyptian|The Bangles|int
+1986|Kiss|Prince|int
+1987|Sweet Child O' Mine|Guns N' Roses|int
+1987|La Isla Bonita|Madonna|int
+1987|(I've Had) The Time of My Life|Bill Medley|int
+1988|Fast Car|Tracy Chapman|int
+1989|Another Day in Paradise|Phil Collins|int
+1989|Lambada|Kaoma|int
+1990|Wind of Change|Scorpions|int
+1990|U Can't Touch This|MC Hammer|int
+1991|Everything I Do (I Do It for You)|Bryan Adams|int
+1992|Killing in the Name|Rage Against the Machine|int
+1992|November Rain|Guns N' Roses|int
+1994|All I Want for Christmas Is You|Mariah Carey|int
+1995|Back for Good|Take That|int
+1995|You Oughta Know|Alanis Morissette|int
+1996|Killing Me Softly|Fugees|int
+1996|Macarena|Los del Río|int
+1996|Don't Speak|No Doubt|int
+1997|Everybody (Backstreet's Back)|Backstreet Boys|int
+1997|Torn|Natalie Imbruglia|int
+1998|Music Sounds Better with You|Stardust|int
+1998|Iris|Goo Goo Dolls|int
+1999|I Want It That Way|Backstreet Boys|int
+1999|Mambo No. 5|Lou Bega|int
+1999|Blue (Da Ba Dee)|Eiffel 65|int
+1999|Genie in a Bottle|Christina Aguilera|int
+2000|Bye Bye Bye|*NSYNC|int
+2000|Stan|Eminem|int
+2001|Clint Eastwood|Gorillaz|int
+2001|Fallin'|Alicia Keys|int
+2001|Whenever, Wherever|Shakira|int
+2002|Dilemma|Nelly|int
+2003|Where Is the Love?|The Black Eyed Peas|int
+2003|Toxic|Britney Spears|int
+2003|Numb|Linkin Park|int
+2004|Mr. Brightside|The Killers|int
+2004|Dragostea din tei|O-Zone|int
+2005|You're Beautiful|James Blunt|int
+2005|Fix You|Coldplay|int
+2006|Rehab|Amy Winehouse|int
+2006|Irreplaceable|Beyoncé|int
+2007|Relax, Take It Easy|Mika|int
+2007|Bleeding Love|Leona Lewis|int
+2007|D.A.N.C.E.|Justice|int
+2008|Single Ladies (Put a Ring on It)|Beyoncé|int
+2008|Hot n Cold|Katy Perry|int
+2008|I'm Yours|Jason Mraz|int
+2009|Empire State of Mind|JAY-Z|int
+2010|Rolling in the Deep|Adele|int
+2010|Love the Way You Lie|Eminem|int
+2010|Baby|Justin Bieber|int
+2011|We Found Love|Rihanna|int
+2011|Somebody That I Used to Know|Gotye|int
+2011|Video Games|Lana Del Rey|int
+2012|Call Me Maybe|Carly Rae Jepsen|int
+2012|Radioactive|Imagine Dragons|int
+2012|Locked Out of Heaven|Bruno Mars|int
+2013|Wrecking Ball|Miley Cyrus|int
+2013|Roar|Katy Perry|int
+2013|Take Me to Church|Hozier|int
+2014|Chandelier|Sia|int
+2014|All About That Bass|Meghan Trainor|int
+2014|Stay with Me|Sam Smith|int
+2015|Hotline Bling|Drake|int
+2015|Can't Feel My Face|The Weeknd|int
+2015|Love Yourself|Justin Bieber|int
+2016|This Girl|Kungs|int
+2016|One Dance|Drake|int
+2016|24K Magic|Bruno Mars|int
+2017|Humble.|Kendrick Lamar|int
+2017|Perfect|Ed Sheeran|int
+2017|New Rules|Dua Lipa|int
+2018|One Kiss|Calvin Harris|int
+2018|Sweet but Psycho|Ava Max|int
+2019|Dance Monkey|Tones and I|int
+2021|Good 4 U|Olivia Rodrigo|int
+2021|Easy on Me|Adele|int
+2022|Calm Down|Rema|int
+2024|Birds of a Feather|Billie Eilish|int
+2024|Good Luck, Babe!|Chappell Roan|int
+1964|Amsterdam|Jacques Brel|fr
+1966|Et moi, et moi, et moi|Jacques Dutronc|fr
+1966|La Poupée qui fait non|Michel Polnareff|fr
+1968|Initials B.B.|Serge Gainsbourg|fr
+1970|L'Aigle noir|Barbara|fr
+1974|Le Téléphone pleure|Claude François|fr
+1976|Gabrielle|Johnny Hallyday|fr
+1986|Ouragan|Stéphanie de Monaco|fr
+1986|T'en va pas|Elsa|fr
+1987|Là-bas|Jean-Jacques Goldman|fr
+1987|Boys Boys Boys|Sabrina|int
+1988|Pourvu qu'elles soient douces|Mylène Farmer|fr
+1989|Casser la voix|Patrick Bruel|fr
+1997|Savoir aimer|Florent Pagny|fr
+1998|Laisse pas traîner ton fils|Suprême NTM|fr
+2002|Marie|Johnny Hallyday|fr
+2005|Caravane|Raphael|fr
+2005|Un monde parfait|Ilona Mitrecey|fr
+2008|Tired of Being Sorry|Enrique Iglesias|int
+2010|Désolé|Sexion d'Assaut|fr
+2012|Avant qu'elle parte|Sexion d'Assaut|fr
+2014|Tourner dans le vide|Indila|fr
+2014|Color gitano|Kendji Girac|fr
+2016|DKR|Booba|fr
+2016|Je m'en vais|Vianney|fr
+2017|Réseaux|Niska|fr
+2017|Mwaka Moon|Kalash|fr
+2018|Ramenez la coupe à la maison|Vegedream|fr
+2019|Ne reviens pas|Gradur|fr
+2021|Petrouchka|Soso Maness|fr
+1959|Milord|Édith Piaf|fr
+1964|Les Copains d'abord|Georges Brassens|fr
+1977|Alexandrie Alexandra|Claude François|fr
+1977|Magnolias for Ever|Claude François|fr
+1985|Quelque chose de Tennessee|Johnny Hallyday|fr
+1972|Le Lundi au soleil|Claude François|fr
+1977|Allô maman bobo|Alain Souchon|fr
+1980|Couleur menthe à l'eau|Eddy Mitchell|fr
+1982|Afrique adieu|Michel Sardou|fr
+1984|Envole-moi|Jean-Jacques Goldman|fr
+1984|Encore un matin|Jean-Jacques Goldman|fr
+1984|Un autre monde|Téléphone|fr
+1987|Sans contrefaçon|Mylène Farmer|fr
+1993|Je danse le Mia|IAM|fr
+1984|Forever Young|Alphaville|int
+1985|Take On Me|a-ha|int
+1973|Message personnel|Françoise Hardy|fr
+1973|Je suis venu te dire que je m'en vais|Serge Gainsbourg|fr
+1981|Être une femme|Michel Sardou|fr
+1981|Chacun fait (c'qui lui plaît)|Chagrin d'amour|fr
+1974|No Woman, No Cry|Bob Marley|int
+2007|Double je|Christophe Willem|fr
+1985|Running Up That Hill|Kate Bush|int
+2018|La même|Maître Gims|fr

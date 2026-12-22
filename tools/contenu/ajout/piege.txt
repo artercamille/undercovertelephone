@@ -1,0 +1,50 @@
+Combien de pizzas peux-tu manger en une soirée ?|Combien de paires de chaussettes as-tu ?
+Quel est ton jour préféré de la semaine ?|Quel jour de la semaine te sens-tu le plus fatigué ?
+Quel animal aimerais-tu avoir chez toi ?|De quel animal as-tu le plus peur ?
+Où aimerais-tu vivre ?|Où n'irais-tu jamais en vacances ?
+Quelle célébrité inviterais-tu à dîner ?|Quelle célébrité t'agace le plus ?
+Quel plat pourrais-tu manger tous les jours ?|Quel plat as-tu déjà vomi ?
+À quelle heure te couches-tu en semaine ?|À quelle heure rentres-tu d'une bonne soirée ?
+Combien d'enfants aimerais-tu avoir ?|Combien de cafés bois-tu par jour ?
+Quel métier te faisait rêver petit ?|Quel métier ne ferais-tu jamais ?
+Quel prénom donnerais-tu à ton enfant ?|Quel prénom donnerais-tu à ton chien ?
+Combien es-tu prêt à payer pour un concert ?|Combien dépenses-tu en livraisons par mois ?
+Quel superpouvoir choisirais-tu ?|Quel superpouvoir serait le plus dangereux entre tes mains ?
+Quelle chanson chantes-tu sous la douche ?|Quelle chanson ne supportes-tu plus ?
+Combien de temps passes-tu sous la douche ?|Combien de temps tiendrais-tu sans parler ?
+Quel objet sauverais-tu d'un incendie ?|Quel objet as-tu déjà volé, même petit ?
+Quel est ton film préféré ?|Quel film t'a fait dormir ?
+Quelle appli utilises-tu le plus ?|Quelle appli aurais-tu honte qu'on ouvre devant tout le monde ?
+Que ferais-tu avec un million d'euros ?|Que ferais-tu s'il te restait 24 heures à vivre ?
+Quelle est ta plus grande qualité ?|Qu'est-ce que tes parents te reprochent le plus ?
+Quel pays rêves-tu de visiter ?|Dans quel pays te cacherais-tu si tu étais recherché ?
+Combien de messages envoies-tu par jour ?|Combien de contacts as-tu dans ton téléphone ?
+Quel est le meilleur moment de Noël ?|Quel est le pire moment d'un repas de famille ?
+Quel cadeau aimerais-tu recevoir ?|Quel cadeau as-tu déjà revendu ou redonné ?
+Quel mot utilises-tu tout le temps ?|Quel mot t'énerve quand les autres le disent ?
+Quel sport aimerais-tu essayer ?|Quel sport trouves-tu ridicule ?
+Quel âge aimerais-tu avoir pour toujours ?|À quel âge comptes-tu prendre ta retraite ?
+Quelle est ta boisson préférée ?|Quelle boisson t'a déjà rendu malade ?
+Combien de fois par semaine fais-tu du sport ?|Combien de fois par semaine manges-tu mal ?
+Quel personnage de fiction aimerais-tu être ?|Quel personnage de fiction te ressemble le plus ?
+Quelle est la première chose que tu fais le matin ?|Quelle est la dernière chose que tu fais le soir ?
+Quel est ton plus beau souvenir d'enfance ?|Quelle est ta plus grosse bêtise d'enfance ?
+Combien vaut ta tenue de ce soir ?|Combien as-tu sur toi en liquide ?
+Quelle matière aimais-tu à l'école ?|Dans quelle matière trichais-tu ?
+Que commandes-tu au fast-food ?|Que manges-tu à 3 heures du matin ?
+Qu'est-ce qui te fait rire à coup sûr ?|Qu'est-ce qui te met mal à l'aise ?
+Quelle est la durée idéale des vacances ?|Combien de temps supportes-tu ta famille ?
+De quelle couleur repeindrais-tu ta chambre ?|De quelle couleur ne teindrais-tu jamais tes cheveux ?
+Quel est le meilleur dessin animé ?|Quel dessin animé te faisait peur ?
+Combien d'heures peux-tu passer sur un jeu ?|Combien d'heures de sommeil te faut-il ?
+Quelle star est la plus belle ?|À quelle star te compare-t-on ?
+Quel lieu choisirais-tu pour un premier rendez-vous ?|Quel lieu choisirais-tu pour rompre ?
+Quelle qualité cherches-tu chez un ami ?|Quel défaut ne pardonnes-tu pas ?
+Que mets-tu toujours dans ta valise ?|Qu'oublies-tu toujours en voyage ?
+Quel est ton dessert préféré ?|Quel dessert refuses-tu à chaque fois ?
+Combien de selfies prends-tu par semaine ?|Combien de fois par jour te regardes-tu dans un miroir ?
+Quel bruit t'énerve le plus ?|Quel bruit fais-tu qui énerve les autres ?
+Quel est ton plus grand rêve ?|Quel est ton cauchemar le plus fréquent ?
+Qui appelles-tu quand tout va mal ?|Qui appelles-tu en dernier quand tu as une mauvaise nouvelle ?
+Quel vêtement portes-tu le plus ?|Quel vêtement regrettes-tu d'avoir acheté ?
+Avec quel personnage historique dînerais-tu ?|Quel personnage historique aurais-tu détesté ?

@@ -1,0 +1,102 @@
+0|Combien font 7 fois 6 ?|42
+0|Combien font 25 + 25 ?|50
+0|Le triple de 11 ?|33
+0|Combien font 90 − 45 ?|45
+0|Combien font 8 × 8 ?|64
+0|La moitié de 70 ?|35
+0|Le petit de la vache ?|Le veau
+0|Le petit du mouton ?|L'agneau
+0|Le mâle de la poule ?|Le coq
+0|Capitale de la Chine ?|Pékin
+0|Capitale de la Russie ?|Moscou
+0|Capitale des États-Unis ?|Washington
+0|Contraire de « haut » ?|Bas
+0|Contraire de « ouvert » ?|Fermé
+0|Contraire de « plein » ?|Vide
+0|Couleur du sang ?|Rouge
+0|Couleur d'un citron ?|Jaune
+0|Fruit de la vigne ?|Le raisin
+0|Fruit du cerisier ?|La cerise
+0|Le héros au chapeau et au fouet au cinéma ?|Indiana Jones
+0|La fée de Peter Pan ?|Clochette
+0|Le singe du « Roi Lion » ?|Rafiki
+0|Le phacochère du « Roi Lion » ?|Pumbaa
+0|Le génie sort de quoi, dans « Aladin » ?|D'une lampe
+0|Le cow-boy de « Toy Story » ?|Woody
+0|Le nain de Blanche-Neige qui éternue ?|Atchoum
+0|Marque de poupées aux cheveux blonds ?|Barbie
+0|Marque de briques à assembler ?|Lego
+0|L'instrument du DJ ?|Les platines
+0|Le pays du sirop d'érable ?|Le Canada
+0|Le pays de la paella ?|L'Espagne
+0|Le pays du fado ?|Le Portugal
+0|Le sport de LeBron James ?|Le basket
+0|Le sport de Tiger Woods ?|Le golf
+0|Le sport de Kelly Slater ?|Le surf
+0|Combien de pattes a un crabe, pinces comprises ?|10
+0|Le verbe quand on dort bruyamment ?|Ronfler
+0|On le met au four pour l'anniversaire ?|Un gâteau
+0|Le chien de garde des Enfers ?|Cerbère
+0|Le fromage de la raclette ?|La raclette
+0|Le jour avant samedi ?|Vendredi
+0|Le mois de Noël ?|Décembre
+0|La saison des feuilles mortes ?|L'automne
+0|L'appareil qui chauffe le pain ?|Le grille-pain
+0|Le pluriel de « bijou » ?|Bijoux
+0|Le pluriel de « travail » ?|Travaux
+0|Combien de zéros dans mille ?|3
+0|Le numéro de la police en France ?|17
+0|Le numéro du SAMU en France ?|15
+1|Combien font 14 × 5 ?|70
+1|Combien font 17 × 3 ?|51
+1|Combien font 144 divisé par 12 ?|12
+1|Combien font 250 × 4 ?|1 000
+1|20 % de 150 ?|30
+1|La racine carrée de 169 ?|13
+1|Le carré de 15 ?|225
+1|Capitale du Chili ?|Santiago
+1|Capitale de la Croatie ?|Zagreb
+1|Capitale du Sénégal ?|Dakar
+1|Capitale de la Côte d'Ivoire ?|Yamoussoukro
+1|Capitale de la Serbie ?|Belgrade
+1|Capitale de la Colombie ?|Bogota
+1|Capitale de l'Équateur ?|Quito
+1|Capitale du Liban ?|Beyrouth
+1|Auteur de « Candide » ?|Voltaire
+1|Auteur de « L'Avare » ?|Molière
+1|Auteur de « 1984 » ?|George Orwell
+1|Auteur du « Seigneur des anneaux » ?|J. R. R. Tolkien
+1|Auteur de « Bel-Ami » ?|Maupassant
+1|Auteur du « Père Goriot » ?|Balzac
+1|Autrice de « Harry Potter » ?|J. K. Rowling
+1|Peintre du « Baiser », tout en or ?|Gustav Klimt
+1|Peintre de « La Jeune Fille à la perle » ?|Vermeer
+1|Compositeur du « Lac des cygnes » ?|Tchaïkovski
+1|Compositeur de « La Traviata » ?|Verdi
+1|Réalisateur des « Dents de la mer » ?|Steven Spielberg
+1|Réalisateur de « Shining » ?|Stanley Kubrick
+1|Réalisateur du « Grand Bleu » ?|Luc Besson
+1|Femelle du sanglier ?|La laie
+1|Femelle du cerf ?|La biche
+1|Petit de l'oie ?|L'oison
+1|Petit du lièvre ?|Le levraut
+1|Dieu grec des Enfers ?|Hadès
+1|Dieu grec du vin ?|Dionysos
+1|Déesse romaine de la chasse ?|Diane
+1|Symbole chimique de l'argent ?|Ag
+1|Symbole chimique du plomb ?|Pb
+1|Le plus long os du bras ?|L'humérus
+1|Année de la chute du mur de Berlin ?|1989
+1|Année du sacre de Charlemagne ?|800
+1|Le roi décapité pendant la Révolution ?|Louis XVI
+1|L'île où Napoléon est mort ?|Sainte-Hélène
+1|Le détroit entre l'Espagne et le Maroc ?|Gibraltar
+1|Le volcan qui domine Naples ?|Le Vésuve
+1|Le volcan de la Sicile ?|L'Etna
+1|Le lac entre Genève et Évian ?|Le Léman
+1|La plus grande ville du Canada ?|Toronto
+1|Le pays dont la capitale est Doha ?|Le Qatar
+1|Le pays dont la capitale est Riyad ?|L'Arabie saoudite
+1|Le numéro du département de Paris ?|75
+1|Le département 83 ?|Le Var
+1|Le département 06 ?|Les Alpes-Maritimes

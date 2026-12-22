@@ -1,0 +1,92 @@
+imagine|Un truc à crier sur un toit : le plus sage : le plus fou
+imagine|Un cadeau de Secret Santa : le plus raté : le plus réussi
+imagine|Un film de Noël : le plus niais : le plus culte
+imagine|Un pull de Noël : le plus sobre : le plus moche
+imagine|Une bonne résolution : la plus facile à tenir : la plus impossible
+imagine|Un truc à dire en ratant un penalty : le plus digne : le plus honteux
+imagine|Un objet à offrir à un extraterrestre : le plus inutile : le plus utile
+imagine|Une odeur dans le métro : la plus supportable : la pire
+imagine|Une façon de demander l'heure : la plus polie : la plus agressive
+imagine|Un surnom pour un prof : le plus gentil : le plus méchant
+imagine|Un gage pour le perdant de ce soir : le plus doux : le plus cruel
+imagine|Une punition d'enfance : la plus légère : la plus dure
+imagine|Un truc à trouver dans son assiette : le plus rassurant : le plus effrayant
+imagine|Une réaction en voyant une souris : la plus calme : la plus hystérique
+imagine|Une excuse pour ne pas faire la vaisselle : la plus nulle : la plus imparable
+imagine|Un truc à faire dans un ascenseur en panne : le plus sage : le plus fou
+imagine|Une raison d'être en retard au travail un lundi : la plus banale : la plus improbable
+imagine|Un nom de parti politique : le plus sérieux : le plus absurde
+imagine|Un héros pour sauver le monde : le moins qualifié : le plus qualifié
+imagine|Une phrase dans un biscuit chinois : la plus déprimante : la plus motivante
+imagine|Un truc à perdre en vacances : le moins grave : le plus grave
+imagine|Un repas à servir à son pire ennemi : le plus sympa : le plus immonde
+imagine|Une tenue pour aller chercher le pain : la plus discrète : la plus remarquée
+imagine|Un truc à dire à un bébé qui pleure : le plus inutile : le plus efficace
+imagine|Une catastrophe pendant un mariage : la plus petite : la plus terrible
+imagine|Un métier pour un chat : le moins adapté : le plus adapté
+imagine|Un truc à écrire sur une banderole de stade : le plus gentil : le plus provocateur
+imagine|Un objet à trouver au fond de la mer : le plus décevant : le plus incroyable
+imagine|Une musique pour se réveiller : la plus horrible : la plus agréable
+imagine|Un message sur une carte postale : le plus ennuyeux : le plus drôle
+imagine|Un voisin d'avion : le meilleur : le pire
+imagine|Une invention pour les flemmards : la moins utile : la plus géniale
+imagine|Un truc à dire à la police : le plus malin : le plus stupide
+imagine|Une bêtise d'enfant : la plus mignonne : la plus grave
+imagine|Un sport à inventer : le plus ennuyeux : le plus dingue
+imagine|Un parfum de chips : le plus normal : le plus infect
+imagine|Une destination de lune de miel : la pire : la plus belle
+imagine|Une technique pour faire taire quelqu'un : la plus douce : la plus radicale
+imagine|Un truc à trouver sous l'oreiller : le plus agréable : le plus flippant
+imagine|Une façon de quitter une réunion : la plus discrète : la plus spectaculaire
+imagine|Un titre de livre sur ta vie : le plus modeste : le plus prétentieux
+imagine|Une star à inviter à un barbecue : la moins drôle : la plus drôle
+imagine|Un superpouvoir pour faire le ménage : le plus nul : le plus pratique
+imagine|Un animal pour garder ta maison : le moins efficace : le plus dissuasif
+imagine|Une phrase de coach sportif : la plus molle : la plus motivante
+imagine|Une panne : la moins gênante : la plus gênante
+imagine|Un truc à acheter à la brocante : la pire affaire : l'affaire du siècle
+imagine|Un prix à recevoir : le plus honteux : le plus prestigieux
+imagine|Un mensonge sur un CV : le plus petit : le plus gros
+imagine|Une activité avec tes grands-parents : la plus calme : la plus extrême
+imagine|Une réponse à « ça va ? » : la plus triste : la plus joyeuse
+imagine|Une chose à faire avec de la neige : la plus banale : la plus originale
+imagine|Un moyen de draguer au supermarché : le plus lourd : le plus charmant
+imagine|Un méchant de dessin animé : le moins méchant : le plus méchant
+imagine|Une chose qui énerve en voiture : à peine : à en klaxonner
+imagine|Un truc à dire en ouvrant une porte : le plus banal : le plus dramatique
+imagine|Une bêtise à faire au bureau : la plus légère : celle qui te fait virer
+imagine|Un truc à collectionner : le plus barbant : le plus cool
+imagine|Une cachette pour ton argent : la plus évidente : la plus géniale
+imagine|Un nom de planète : le plus nul : le plus classe
+scene|Ouvre une porte de film d'horreur : tranquille : mort de peur
+scene|Annonce que le repas est prêt : doucement : en hurlant
+scene|Fais semblant de porter un canapé : léger : écrasant
+scene|Applaudis un spectacle : par politesse : debout, en larmes
+scene|Refuse une part de gâteau : poliment : scandalisé
+scene|Découvre que tu as gagné au loto : sobre : hystérique
+scene|Fais ton cri de guerre : timide : terrifiant
+scene|Raconte ton week-end : ennuyeux à mourir : comme une épopée
+scene|Marche dans le vent : une brise : un ouragan
+scene|Sors d'une piscine d'eau froide : à peine frais : congelé
+scene|Commande un café : timidement : comme un roi
+scene|Dis « il est où mon téléphone ? » : calme : en panique
+scene|Imite un moteur qui démarre : tout doux : une Formule 1
+scene|Félicite quelqu'un : jaloux : sincèrement ému
+scene|Chasse une guêpe : zen : en gesticulant partout
+scene|Tombe amoureux au premier regard : à peine troublé : foudroyé
+scene|Présente tes excuses : du bout des lèvres : à genoux
+scene|Imite un chien qui aboie : un chihuahua : un énorme molosse
+scene|Gagne à un jeu de société : modeste : insupportable
+scene|Fais semblant de dormir : très mal joué : digne d'un Oscar
+ose|Une phrase à dire en sortant de la douche : la plus innocente : la plus provocante
+ose|Un endroit pour se faire surprendre en train d'embrasser quelqu'un : le moins gênant : le plus gênant
+ose|Une tenue de Saint-Valentin : la plus sage : la plus osée
+ose|Un vocal à envoyer à son crush : le plus sage : le plus chaud
+ose|Une réponse à « t'es seul ce soir ? » : la plus froide : la plus aguicheuse
+ose|Un secret sur ton ex : le plus anodin : le plus croustillant
+ose|Un gage à faire avec ton voisin de droite : le plus soft : le plus hot
+ose|Une chose à murmurer à l'oreille : la moins romantique : la plus brûlante
+ose|Un regret d'une soirée arrosée : le plus petit : le plus honteux
+ose|Une façon de dire non à un rencard : la plus douce : la plus cruelle
+ose|Une chose à cacher à son partenaire : la moins grave : la plus grave
+ose|Un déguisement pour pimenter une soirée : le moins excitant : le plus excitant

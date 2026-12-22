@@ -1,0 +1,100 @@
+Un truc qu'on met sur des crêpes|Sucre;Nutella;Confiture;Miel;Citron;Chantilly;Caramel;Beurre salé;Banane
+Un parfum de glace|Vanille;Chocolat;Fraise;Pistache;Citron;Café;Caramel;Coco;Menthe
+Un parfum de yaourt|Fraise;Vanille;Framboise;Pêche;Abricot;Citron;Coco;Myrtille;Cerise
+Un poisson|Saumon;Thon;Truite;Sardine;Dorade;Bar;Cabillaud;Requin;Maquereau
+Un fruit de mer|Huître;Moule;Crevette;Crabe;Homard;Coquille Saint-Jacques;Langoustine;Bulot;Oursin
+Un champignon|Champignon de Paris;Cèpe;Girolle;Morille;Truffe;Amanite;Bolet;Pleurote;Shiitake
+Un arbre|Chêne;Sapin;Olivier;Pin;Palmier;Platane;Bouleau;Peuplier;Cerisier
+Une fleur|Rose;Tulipe;Marguerite;Tournesol;Muguet;Lys;Violette;Orchidée;Coquelicot
+Une race de chien|Labrador;Berger allemand;Chihuahua;Caniche;Bulldog;Husky;Golden retriever;Teckel;Dalmatien
+Un animal à fourrure|Ours;Renard;Lapin;Chat;Vison;Loup;Panda;Écureuil;Hamster
+Un animal qui vit la nuit|Hibou;Chauve-souris;Hérisson;Renard;Moustique;Loup;Chouette;Blaireau;Raton laveur
+Un reptile|Serpent;Lézard;Crocodile;Tortue;Iguane;Caméléon;Alligator;Gecko;Varan
+Une pâte italienne|Spaghetti;Penne;Tagliatelle;Coquillette;Lasagne;Ravioli;Farfalle;Macaroni;Fusilli
+Un truc dans une salade composée|Tomate;Maïs;Œuf;Thon;Avocat;Fromage;Olive;Concombre;Poulet
+Une viande|Bœuf;Poulet;Porc;Agneau;Veau;Canard;Dinde;Lapin;Cheval
+Une charcuterie|Jambon;Saucisson;Chorizo;Rillettes;Pâté;Coppa;Mortadelle;Bacon;Rosette
+Un truc qu'on trempe dans le café|Croissant;Biscuit;Tartine;Madeleine;Sucre;Biscotte;Brioche;Spéculoos;Pain au chocolat
+Une chaîne de télé|TF1;France 2;France 3;Canal+;M6;Arte;W9;TMC;BFM TV
+Un animateur télé|Nagui;Arthur;Cyril Hanouna;Denis Brogniart;Jean-Luc Reichmann;Laurence Boccolini;Stéphane Plaza;Karine Le Marchand;Michel Drucker
+Un humoriste français|Gad Elmaleh;Jamel Debbouze;Florence Foresti;Coluche;Kev Adams;Franck Dubosc;Fary;Blanche Gardin;Élie Semoun
+Un président de la République|Emmanuel Macron;François Hollande;Nicolas Sarkozy;Jacques Chirac;François Mitterrand;Valéry Giscard d'Estaing;Georges Pompidou;Charles de Gaulle;René Coty
+Un roi ou une reine|Louis XIV;Louis XVI;Marie-Antoinette;Henri IV;François Ier;Elizabeth II;Charles III;Cléopâtre;Clovis
+Un inventeur ou un savant|Einstein;Marie Curie;Newton;Edison;Pasteur;Galilée;Léonard de Vinci;Archimède;Nikola Tesla
+Un peintre|Picasso;Van Gogh;Monet;Léonard de Vinci;Dalí;Cézanne;Renoir;Matisse;Rembrandt
+Un écrivain|Victor Hugo;Molière;Émile Zola;Jules Verne;Balzac;J. K. Rowling;Shakespeare;Stephen King;Voltaire
+Un roman ou un livre célèbre|Le Petit Prince;Harry Potter;Les Misérables;L'Étranger;1984;Germinal;Le Seigneur des anneaux;Madame Bovary;La Bible
+Un film avec un super-héros|Spider-Man;Batman;Iron Man;Avengers;Superman;Thor;Black Panther;Wonder Woman;Captain America
+Un film qui fait pleurer|Titanic;Le Roi Lion;Bambi;Hatchi;La Ligne verte;Là-haut;Coco;Nos étoiles contraires;La Liste de Schindler
+Un film d'horreur|Ça;Scream;Saw;L'Exorciste;Shining;Conjuring;Paranormal Activity;Annabelle;Halloween
+Un film avec Louis de Funès|La Grande Vadrouille;Le Gendarme de Saint-Tropez;Rabbi Jacob;L'Aile ou la Cuisse;La Soupe aux choux;Fantômas;Le Corniaud;Oscar;Hibernatus
+Un film Pixar|Toy Story;Cars;Le Monde de Nemo;Ratatouille;Là-haut;Vice-Versa;Les Indestructibles;Coco;WALL-E
+Un personnage de sitcom américaine|Ross;Rachel;Joey;Chandler;Monica;Phoebe;Barney;Ted;Sheldon
+Un gadget ou un objet de James Bond|Voiture;Montre;Pistolet;Smoking;Stylo;Oreillette;Martini;Jet-pack;Valise
+Un sorcier ou une sorcière|Harry Potter;Hermione;Gandalf;Merlin;Dumbledore;Sabrina;Maléfique;Voldemort;Mary Poppins
+Une créature imaginaire|Dragon;Licorne;Fantôme;Vampire;Zombie;Sirène;Fée;Troll;Loup-garou
+Un dieu ou une déesse|Zeus;Poséidon;Aphrodite;Athéna;Hadès;Thor;Odin;Arès;Apollon
+Un truc de Harry Potter|Baguette;Balai;Chouette;Potion;Cape d'invisibilité;Vif d'or;Choixpeau;Cicatrice;Quidditch
+Un truc de cow-boy|Chapeau;Cheval;Lasso;Bottes;Pistolet;Santiags;Éperons;Saloon;Étoile de shérif
+Un truc de pirate|Bandeau sur l'œil;Perroquet;Trésor;Crochet;Jambe de bois;Sabre;Rhum;Drapeau noir;Carte
+Un truc de magicien|Baguette;Chapeau;Lapin;Cartes;Cape;Foulards;Colombe;Assistante;Scie
+Un truc de pompier|Casque;Camion;Échelle;Lance;Sirène;Hache;Calendrier;Extincteur;Bottes
+Un truc de médecin|Stéthoscope;Blouse;Seringue;Ordonnance;Thermomètre;Masque;Gants;Tensiomètre;Marteau à réflexes
+Un truc de coiffeur|Ciseaux;Peigne;Sèche-cheveux;Miroir;Shampooing;Brosse;Tondeuse;Bigoudis;Laque
+Un truc dans un cabinet de dentiste|Fauteuil;Roulette;Miroir;Masque;Gants;Lampe;Seringue;Gobelet;Radio
+Un truc dans une salle de cinéma|Écran;Fauteuils;Pop-corn;Lunettes 3D;Projecteur;Ticket;Boisson;Sortie de secours;Haut-parleurs
+Un truc dans une boulangerie|Baguette;Croissant;Four;Farine;Caisse;Vitrine;Éclair;Pain au chocolat;Boulangère
+Un truc dans une ferme|Vache;Tracteur;Poule;Foin;Grange;Cochon;Œufs;Fermier;Clôture
+Un truc dans une salle de sport|Haltères;Tapis de course;Vélo;Miroir;Vestiaire;Banc;Serviette;Coach;Rameur
+Un truc dans un cartable|Trousse;Cahier;Livre;Agenda;Goûter;Règle;Stylo;Calculatrice;Classeur
+Un truc dans un portefeuille|Billets;Carte bancaire;Carte d'identité;Photo;Permis;Pièces;Carte Vitale;Ticket;Carte de fidélité
+Un truc dans les poches d'un jean|Téléphone;Clés;Mouchoir;Monnaie;Ticket;Écouteurs;Chewing-gum;Briquet;Portefeuille
+Un truc dans une maison de grand-mère|Napperon;Horloge;Photos;Bonbons;Tricot;Canapé fleuri;Chat;Buffet;Confiture
+Un truc dans un sac de plage|Serviette;Crème solaire;Lunettes;Livre;Bouteille d'eau;Maillot;Chapeau;Raquettes;Goûter
+Un truc dans un sac de sport|Baskets;Gourde;Serviette;Short;Déodorant;Tee-shirt;Gel douche;Écouteurs;Chaussettes
+Un truc dans un grenier|Poussière;Cartons;Vieux jouets;Toiles d'araignée;Photos;Malle;Livres;Vêtements;Souris
+Un truc sur un bureau d'ado|Ordinateur;Stylos;Cahiers;Téléphone;Verre sale;Lampe;Chargeur;Miettes;Manette
+Un truc sur un gâteau d'anniversaire|Bougies;Crème;Prénom;Chocolat;Fraises;Sucre glace;Smarties;Figurine;Pâte d'amande
+Un truc sur une table de fête|Nappe;Assiettes;Bougies;Verres;Fleurs;Champagne;Pain;Serviettes;Confettis
+Un truc sur un bateau|Voile;Ancre;Gouvernail;Capitaine;Cabine;Bouée;Mât;Corde;Moteur
+Un truc sur un vélo|Roue;Pédale;Guidon;Selle;Chaîne;Frein;Sonnette;Panier;Phare
+Un truc de la rentrée|Cartable;Cahiers;Nouvelle classe;Prof;Vaccins;Stress;Copains;Emploi du temps;Photo de classe
+Un cadeau pour la fête des Mères|Collier de pâtes;Fleurs;Parfum;Dessin;Bijou;Poème;Chocolats;Petit-déjeuner au lit;Bougie
+Un cadeau pour un ado|Téléphone;Jeu vidéo;Argent;Vêtements;Casque;Baskets;Console;Place de concert;Parfum
+Un cadeau raté|Chaussettes;Pull moche;Vase;Gel douche;Livre de cuisine;Cravate;Bougie;Puzzle;Aspirateur
+Un truc qu'on fait à Noël|Ouvrir les cadeaux;Manger;Décorer le sapin;Voir la famille;Chanter;Boire;Regarder un film;Aller à la messe;Digérer
+Un truc qu'on dit à Noël|Joyeux Noël;Il ne fallait pas;C'est prêt;Encore un peu ?;Bonne année;J'ai trop mangé;Qui veut du fromage ?;Merci;À l'année prochaine
+Une dispute de famille classique|Politique;Argent;Héritage;Vaisselle;Télécommande;Vacances;Le chauffage;Le téléphone à table;Le retard
+Un truc qu'on dit à son chien|Assis;Couché;Donne la patte;Viens;Non;Va chercher;C'est qui le bon chien ?;Pas bouger;Au pied
+Un truc qu'on dit à la salle de sport|Allez;Encore une;J'en peux plus;T'as fini ?;Combien de séries ?;Pousse;J'ai des courbatures;Où est ma serviette ?;Demain j'arrête
+Un truc qu'on crie dans un stade|But;Allez;Hors-jeu;Arbitre;Carton;Penalty;Aux armes;Tire;Remboursez
+Un truc que dit un prof|Silence;Sortez une feuille;Au tableau;Tu te calmes;C'est noté;Rangez vos téléphones;La sonnerie ne dicte pas la fin du cours;Asseyez-vous;Levez la main
+Un truc que disent les vieux|De mon temps;C'était mieux avant;À mon âge;Les jeunes d'aujourd'hui;J'ai mal au dos;Mets un pull;Tu as maigri;Parle plus fort;Ça nous rajeunit pas
+Un truc que dit un commentateur de foot|But;Quelle frappe;Occasion;Hors-jeu;Corner;Carton jaune;Poteau;Quel arrêt;C'est terminé
+Une excuse pour ne pas rendre un devoir|Le chien l'a mangé;Je l'ai oublié;Imprimante en panne;J'étais malade;Je n'ai pas compris;Je l'ai perdu;Pas d'internet;C'était pour aujourd'hui ?;Problème familial
+Une excuse pour annuler une soirée|Malade;Fatigué;Travail;Plus de batterie;Famille;Pas d'argent;Mal à la tête;Pas de voiture;J'avais oublié
+Une raison de changer de trottoir|Un ex;Un chien;Des travaux;Une échelle;L'ombre;Une bagarre;Une connaissance;Un clown;Un démarcheur
+Une raison d'appeler la police|Un vol;Une bagarre;Un accident;Du bruit;Un cambriolage;Une agression;Une disparition;Un voisin louche;Une menace
+Une raison de pleurer|Tristesse;Oignon;Film;Rupture;Joie;Douleur;Défaite;Fatigue;Mariage
+Une chose qu'on fait avec les pieds|Marcher;Courir;Jouer au foot;Danser;Pédaler;Taper;Nager;Sauter;Freiner
+Une chose qu'on fait avec la bouche|Manger;Parler;Embrasser;Siffler;Chanter;Bâiller;Boire;Souffler;Crier
+Une chose qu'on fait dans son lit|Dormir;Lire;Regarder une série;Rêver;Manger;Téléphoner;Réfléchir;Ronfler;Traîner
+Une chose qu'on fait dans un avion|Dormir;Manger;Regarder un film;Lire;Regarder par le hublot;Écouter de la musique;Aller aux toilettes;Avoir peur;Discuter
+Une chose qu'on fait quand il neige|Bonhomme de neige;Bataille;Luge;Ski;Photos;Glisser;Déneiger;Rester au chaud;Boire un chocolat chaud
+Une chose qu'on fait quand il pleut|Prendre un parapluie;Courir;Rester chez soi;Regarder un film;Sauter dans les flaques;Dormir;Mettre un imperméable;Cuisiner;Râler
+Une chose noire|Nuit;Charbon;Corbeau;Encre;Café;Pneu;Chat noir;Réglisse;Olive
+Une chose bleue|Ciel;Mer;Schtroumpf;Jean;Myrtille;Sonic;Stitch;Stylo;Facebook
+Une chose rose|Cochon;Flamant rose;Barbie;Fleur;Barbe à papa;Panthère rose;Malabar;Peppa Pig;Tutu
+Une chose orange|Orange;Carotte;Citrouille;Mandarine;Nemo;Tigre;Abricot;Feu;Gilet
+Une chose molle|Coussin;Guimauve;Pâte à modeler;Éponge;Beurre;Camembert;Peluche;Matelas;Chewing-gum
+Une chose qui colle|Colle;Scotch;Chewing-gum;Miel;Pansement;Autocollant;Super Glue;Timbre;Barbe à papa
+Une chose qui brille|Étoile;Diamant;Or;Paillettes;Soleil;Boule à facettes;Bijou;Miroir;Guirlande
+Une chose lourde|Éléphant;Camion;Frigo;Piano;Rocher;Voiture;Enclume;Armoire;Machine à laver
+Une chose qui s'allume|Lampe;Bougie;Télé;Téléphone;Feu;Cigarette;Voiture;Ordinateur;Four
+Une chose qu'on plie|Linge;Papier;Serviette;Parapluie;Carte routière;Table;Jambe;Chaise;Lettre
+Une chose qu'on lave|Voiture;Vaisselle;Linge;Mains;Cheveux;Dents;Vitres;Sol;Légumes
+Une chose qu'on partage|Pizza;Gâteau;Repas;Taxi;Secret;Chambre;Mot de passe;Photo;Addition
+Une chose qu'on prête|Livre;Voiture;Argent;Pull;Stylo;Chargeur;Outil;Vélo;DVD
+Une chose qu'on compte|Argent;Moutons;Points;Jours;Calories;Étoiles;Pas;Amis;Likes
+Une chose qui se mange avec les doigts|Frites;Pizza;Burger;Chips;Sushi;Tacos;Fruits;Bonbons;Poulet
+Une chose qui commence par « Z »|Zèbre;Zoo;Zéro;Zorro;Zombie;Zone;Zigzag;Zeste;Zizanie

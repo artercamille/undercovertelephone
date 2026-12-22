@@ -1,0 +1,105 @@
+## maison
+Citez quelque chose qu'on répare soi-même | Un robinet 26 ; Un vélo 22 ; Une étagère 18 ; Une prise 14 ; Un pantalon 11 ; Une chasse d'eau 7
+Citez quelque chose qu'on trouve sur un balcon | Des plantes 38 ; Une chaise 20 ; Du linge 16 ; Un vélo 11 ; Un cendrier 8 ; Un barbecue 5
+Citez un bruit que font les voisins | De la musique 34 ; Des disputes 20 ; La perceuse 17 ; Des talons 12 ; Des enfants qui courent 9 ; L'aspirateur 5
+Citez quelque chose qu'on fait avant de partir en vacances | Fermer les volets 27 ; Faire sa valise 24 ; Couper l'eau 16 ; Vider le frigo 13 ; Arroser les plantes 11 ; Donner les clés à un voisin 6
+Citez quelque chose qu'on cache quand des invités arrivent | Le linge sale 38 ; Le bazar 22 ; La vaisselle 15 ; Les papiers 9 ; Les médicaments 7 ; Le bon vin 5
+Citez quelque chose qui se perd dans une machine à laver | Une chaussette 64 ; Un bouton 11 ; Un mouchoir 9 ; De la monnaie 7 ; Un billet 4 ; Un soutien-gorge 2
+Citez un objet qu'on trouve chez tous les grands-parents | Un napperon 27 ; Une horloge 22 ; Des photos de famille 20 ; Un vieux téléphone 12 ; Un service en porcelaine 9 ; Une boîte à biscuits 7
+Citez quelque chose qu'on ne jette jamais | Les photos 34 ; Des câbles 21 ; Des sacs 15 ; Des vieux vêtements 13 ; Des boîtes vides 9 ; Des lettres d'amour 6
+Citez quelque chose qu'on fait devant la télé | Manger 36 ; Dormir 26 ; Regarder son téléphone 18 ; Repasser 8 ; Commenter 6 ; Tricoter 4
+Citez une chose qui traîne toujours dans l'entrée | Les chaussures 46 ; Les clés 16 ; Les manteaux 14 ; Un sac 10 ; Le courrier 8 ; Un parapluie 4
+## table
+Citez quelque chose qu'on mange quand on est triste | Du chocolat 42 ; De la glace 28 ; Des gâteaux 10 ; Une pizza 8 ; Des pâtes 6 ; Des chips 4
+Citez un aliment qui donne mauvaise haleine | L'ail 48 ; L'oignon 22 ; Le fromage 13 ; Le café 8 ; Le poisson 5 ; Le saucisson 2
+Citez un plat que tout le monde sait faire | Des pâtes 52 ; Une omelette 17 ; Des œufs au plat 10 ; Un croque-monsieur 8 ; Du riz 7 ; Une salade 4
+Citez quelque chose qu'on met dans un barbecue végétarien | Des courgettes 27 ; Des poivrons 24 ; Du maïs 18 ; Des champignons 13 ; Du halloumi 9 ; Des tomates 6
+Citez quelque chose qu'on mange chez sa grand-mère | Un gâteau 26 ; Un gratin 20 ; De la soupe 18 ; Un pot-au-feu 14 ; Des crêpes 12 ; De la confiture 7
+Citez un aliment qui tache | La sauce tomate 40 ; Le vin rouge 24 ; Le chocolat 12 ; Les cerises 9 ; Le ketchup 7 ; Le curry 5
+Citez un aliment qu'on coupe en tranches | Le pain 28 ; Le saucisson 26 ; Le jambon 15 ; La tomate 12 ; Le gâteau 9 ; La pastèque 7
+Citez quelque chose qu'on mange en cachette | Du chocolat 41 ; Des bonbons 21 ; Du Nutella 16 ; Du fromage 9 ; Des gâteaux 8 ; Le goûter des enfants 3
+Citez une spécialité du sud de la France | La bouillabaisse 28 ; La ratatouille 24 ; Le cassoulet 16 ; L'aïoli 11 ; La socca 9 ; Les calissons 8
+Citez un truc qu'on dit quand le plat est raté | C'est original 26 ; C'est mangeable 22 ; J'ai plus très faim 18 ; C'est un peu cuit 14 ; On commande ? 12 ; C'est bon ! 6
+## loisirs
+Citez une chanson que tout le monde connaît par cœur | Joyeux anniversaire 30 ; La Marseillaise 20 ; Les Lacs du Connemara 16 ; Libérée, délivrée 13 ; La Macarena 9 ; Frère Jacques 8
+Citez une star qui fait craquer tout le monde | Brad Pitt 27 ; George Clooney 20 ; Beyoncé 16 ; Rihanna 13 ; Omar Sy 11 ; Leonardo DiCaprio 9
+Citez quelque chose qu'on fait à un concert | Chanter 34 ; Danser 22 ; Filmer 18 ; Crier 12 ; Applaudir 7 ; Pousser les gens 4
+Citez un jeu télé | Les 12 Coups de midi 24 ; Une famille en or 22 ; N'oubliez pas les paroles 19 ; Questions pour un champion 14 ; Qui veut gagner des millions ? 11 ; Le Maillon faible 7
+Citez un personnage de jeu vidéo | Mario 48 ; Sonic 14 ; Pikachu 12 ; Lara Croft 10 ; Link 7 ; Pac-Man 6
+Citez une raison de regarder une série toute la nuit | Le suspense 34 ; Une insomnie 18 ; C'est le week-end 16 ; L'ennui 12 ; Tout le monde en parle 11 ; On s'est promis un seul épisode 6
+Citez quelque chose qu'on fait à une brocante | Négocier 38 ; Chiner 20 ; Acheter un truc inutile 16 ; Vendre 11 ; Manger une saucisse 8 ; Rentrer les mains vides 4
+Citez quelque chose qu'on trouve dans une salle d'arcade | Des bornes 30 ; Un baby-foot 20 ; Un flipper 18 ; Un billard 13 ; Un jeu de danse 10 ; Des enfants 6
+Citez un objet qu'on brandit dans un concert | Un téléphone 52 ; Un briquet 20 ; Une pancarte 13 ; Un drapeau 7 ; Un soutien-gorge 4 ; Un enfant 2
+Citez un film avec une voiture célèbre | Fast and Furious 30 ; Taxi 22 ; Retour vers le futur 18 ; Cars 12 ; James Bond 11 ; La Coccinelle 5
+## gens
+Citez un mensonge qu'on dit à ses parents | J'ai fait mes devoirs 32 ; Je dors chez un copain 26 ; J'ai pas bu 16 ; Je suis déjà rentré 11 ; C'est pas moi 8 ; Tout le monde y va 5
+Citez une raison de se réconcilier | L'amour 30 ; Les enfants 22 ; Une excuse 18 ; Un cadeau 12 ; La solitude 9 ; Un bon repas 6
+Citez un surnom qu'on donne à son amoureux | Mon cœur 28 ; Chéri 24 ; Bébé 19 ; Mon amour 14 ; Doudou 8 ; Poussin 4
+Citez une chose qu'on fait quand les parents sont partis | Une fête 36 ; Inviter des copains 22 ; Dormir tard 14 ; Manger n'importe quoi 12 ; Fouiller 8 ; Monter le son 6
+Citez quelque chose que dit une belle-mère | T'as maigri 24 ; C'est pour quand le bébé ? 23 ; Moi je fais autrement 18 ; Mon fils n'aime pas ça 15 ; Vous venez dimanche ? 12 ; Il y a de la poussière 6
+Citez une bêtise d'enfant classique | Dessiner sur les murs 36 ; Casser un vase 18 ; Se couper les cheveux 15 ; Sonner et s'enfuir 13 ; Manger du savon 8 ; Vider la farine 7
+Citez une chose gênante dans un ascenseur | Un pet 32 ; Le silence 26 ; Croiser son ex 14 ; La panne 12 ; Une odeur de parfum 8 ; Un inconnu qui parle 6
+Citez une phrase qu'on dit en quittant un repas de famille | Merci pour tout 28 ; On se rappelle 20 ; Faut qu'on y aille 19 ; C'était très bon 15 ; On a de la route 11 ; La prochaine fois chez nous 5
+Citez une chose qu'on fait au premier rendez-vous | Manger 28 ; Boire un verre 26 ; Parler de soi 16 ; Stresser 12 ; Rire 9 ; S'embrasser 7
+Citez une raison d'être jaloux | Un ex 34 ; Un message 22 ; Un like 14 ; Un collègue 12 ; Un regard 9 ; Une belle voiture 6
+## voyage
+Citez une phrase qu'on dit en voiture avec des enfants | On arrive bientôt 34 ; Arrêtez de vous disputer 22 ; Qui veut faire pipi ? 17 ; Attachez-vous 13 ; Je vais m'arrêter ! 8 ; Regardez les vaches 4
+Citez quelque chose qu'on achète dans un aéroport | Du parfum 28 ; Un sandwich 22 ; Un magazine 16 ; Du chocolat 13 ; De l'alcool 11 ; Un coussin de voyage 7
+Citez un pays où l'on mange bien | L'Italie 38 ; La France 24 ; Le Japon 13 ; L'Espagne 10 ; La Thaïlande 8 ; Le Maroc 5
+Citez un pays qui a la réputation d'être cher | La Suisse 42 ; Le Japon 16 ; La Norvège 13 ; Les États-Unis 11 ; Monaco 9 ; L'Islande 7
+Citez une ville de France où il pleut souvent | Brest 38 ; Lille 20 ; Rennes 14 ; Rouen 10 ; Paris 9 ; Nantes 5
+Citez une ville de France où il fait beau | Marseille 32 ; Nice 28 ; Montpellier 14 ; Toulon 10 ; Perpignan 7 ; Ajaccio 6
+Citez une chose qu'on fait dès l'arrivée à l'hôtel | Se jeter sur le lit 30 ; Regarder la vue 20 ; Prendre une douche 17 ; Demander le wifi 15 ; Fouiller les tiroirs 9 ; Ouvrir le minibar 6
+Citez une raison de rester bloqué à la douane | De la drogue 28 ; Un passeport périmé 24 ; Un couteau 16 ; De l'alcool 12 ; De la nourriture 10 ; Une erreur de nom 6
+Citez quelque chose qu'on voit dans le désert | Du sable 38 ; Un chameau 24 ; Des dunes 12 ; Un palmier 10 ; Un mirage 8 ; Un scorpion 5
+Citez un accent français qu'on imite | L'accent marseillais 48 ; L'accent ch'ti 22 ; L'accent alsacien 10 ; L'accent de Toulouse 9 ; L'accent suisse 5 ; L'accent parisien 4
+## boulot
+Citez une phrase qu'on écrit dans tous les mails | Cordialement 42 ; Bonjour 18 ; Comme convenu 13 ; En pièce jointe 12 ; Je reviens vers vous 9 ; Bonne réception 4
+Citez un métier où l'on se lève tôt | Boulanger 52 ; Éboueur 13 ; Agriculteur 11 ; Infirmier 8 ; Facteur 7 ; Poissonnier 6
+Citez un métier où l'on ment beaucoup | Politicien 48 ; Avocat 17 ; Vendeur 13 ; Agent immobilier 9 ; Acteur 7 ; Garagiste 4
+Citez un métier qui demande de la patience | Professeur 36 ; Infirmier 16 ; Nounou 15 ; Pêcheur 12 ; Horloger 10 ; Psychologue 8
+Citez quelque chose qu'on fait quand le prof a le dos tourné | Bavarder 32 ; Tricher 22 ; Lancer une boulette 18 ; Regarder son téléphone 14 ; Manger 7 ; Faire des grimaces 5
+Citez une bêtise qu'on fait à l'école | Tricher 26 ; Sécher les cours 23 ; Lancer des boulettes 17 ; Se battre 13 ; Écrire sur la table 12 ; Imiter une signature 7
+Citez un truc qu'on vole au bureau | Des stylos 54 ; Du papier 16 ; Des Post-it 11 ; Du café 8 ; Du papier toilette 5 ; Une agrafeuse 3
+Citez une raison de détester le lundi | Le réveil 32 ; Le travail 28 ; La fin du week-end 18 ; Les collègues 9 ; Les embouteillages 7 ; Les réunions 4
+Citez un métier que les enfants ne comprennent pas | Consultant 26 ; Comptable 22 ; Notaire 17 ; Trader 14 ; Informaticien 11 ; Assureur 7
+Citez quelque chose qu'on dit à son collègue le vendredi | Bon week-end 56 ; Enfin ! 14 ; Tu fais quoi ce week-end ? 12 ; On va boire un verre ? 9 ; À lundi 5 ; Je pars plus tôt 2
+## sport
+Citez une excuse de sportif qui a perdu | L'arbitre 34 ; La fatigue 18 ; Une blessure 16 ; La chaleur 11 ; Le terrain 10 ; La malchance 8
+Citez un joueur de foot français | Zidane 30 ; Mbappé 28 ; Griezmann 12 ; Henry 11 ; Platini 9 ; Giroud 6
+Citez un joueur ou une joueuse de tennis | Federer 28 ; Nadal 25 ; Djokovic 16 ; Serena Williams 12 ; Noah 9 ; Monfils 6
+Citez quelque chose qu'on crie au tennis | Out ! 34 ; Ace ! 20 ; Allez ! 18 ; Let 11 ; Faute 9 ; Jeu, set et match 6
+Citez un geste que fait un footballeur après un but | Glisser sur les genoux 32 ; Pointer le ciel 18 ; Embrasser son écusson 15 ; Danser 13 ; Enlever son maillot 12 ; Un cœur avec les mains 7
+Citez un sport où l'on tombe beaucoup | Le ski 28 ; Le skateboard 22 ; Le patinage 17 ; Le judo 13 ; Le rugby 10 ; Le vélo 7
+Citez un sport cher | Le golf 34 ; Le ski 24 ; L'équitation 17 ; La Formule 1 11 ; La voile 8 ; Le polo 4
+Citez un sport ennuyeux à la télé | Le golf 32 ; Le curling 18 ; Le cyclisme 16 ; La Formule 1 12 ; Le billard 10 ; La pétanque 9
+Citez quelque chose qui se passe pendant la troisième mi-temps | On boit 50 ; On chante 18 ; On mange 12 ; On refait le match 9 ; On danse 6 ; On casse quelque chose 3
+Citez une partie du corps que les sportifs se blessent | Le genou 34 ; La cheville 26 ; La cuisse 14 ; L'épaule 11 ; Le dos 8 ; Le mollet 5
+## tout
+Citez quelque chose de très petit | Une fourmi 34 ; Un grain de sable 18 ; Un atome 15 ; Une puce 13 ; Un microbe 10 ; Une aiguille 6
+Citez quelque chose de très lourd | Un éléphant 34 ; Un camion 18 ; Un piano 14 ; Une baleine 13 ; Un avion 10 ; Un frigo 7
+Citez quelque chose de mou | Un oreiller 26 ; De la guimauve 20 ; Du beurre 16 ; Un matelas 14 ; Du camembert 12 ; Une limace 7
+Citez quelque chose de transparent | Une vitre 38 ; L'eau 30 ; Un verre 14 ; Du scotch 7 ; Une méduse 5 ; Un sac plastique 4
+Citez quelque chose qui a des cordes | Une guitare 46 ; Un bateau 14 ; Un violon 12 ; Un ring 10 ; Une raquette 9 ; Une balançoire 5
+Citez quelque chose qui gratte | Un pull en laine 32 ; Un moustique 26 ; Des poux 14 ; Une étiquette 11 ; Le sable 8 ; Un ticket à gratter 6
+Citez quelque chose qu'on attend avec impatience | Les vacances 38 ; Noël 16 ; La paie 14 ; Le week-end 13 ; Un colis 11 ; Un bébé 5
+Citez quelque chose qu'on peut pousser | Une porte 28 ; Un caddie 22 ; Une poussette 17 ; Une voiture en panne 14 ; Un cri 10 ; Un ami dans la piscine 6
+Citez quelque chose qui se transmet | Une maladie 32 ; Un héritage 20 ; Un secret 15 ; Une recette 13 ; Un message 10 ; Un prénom 6
+Citez une chose qu'on fait les yeux fermés | Dormir 40 ; Embrasser 22 ; Conduire jusqu'à chez soi 10 ; Méditer 10 ; Se laver les cheveux 9 ; Faire un vœu 6
+Citez une chose qui disparaît toujours | Les chaussettes 34 ; Les clés 18 ; L'argent 16 ; Les stylos 13 ; Les élastiques à cheveux 9 ; Le chargeur 7
+Citez un objet qu'on utilisait il y a trente ans | Une cassette 28 ; Une cabine téléphonique 22 ; Un Walkman 17 ; Un Minitel 14 ; Une disquette 10 ; Une carte routière 7
+Citez quelque chose que font les gens riches | Voyager 28 ; Acheter un yacht 20 ; Jouer au golf 15 ; Avoir une piscine 14 ; Boire du champagne 11 ; Ne pas payer d'impôts 8
+Citez quelque chose qu'on demande à un génie | De l'argent 38 ; L'amour 16 ; La santé 14 ; D'autres vœux 13 ; Être beau 9 ; Voler 7
+Citez une raison de crier | La peur 32 ; La colère 24 ; Un but 14 ; La douleur 13 ; Une araignée 9 ; La joie 6
+Citez quelque chose que fait un fantôme | Hanter 28 ; Traverser les murs 24 ; Faire « bouh » 20 ; Faire peur 13 ; Bouger des objets 8 ; Porter un drap 5
+Citez quelque chose que ferait un homme invisible | Voler 30 ; Espionner 26 ; Entrer au cinéma gratuitement 14 ; Faire peur aux gens 13 ; Entrer dans un vestiaire 10 ; Tricher 5
+Citez une odeur que tout le monde aime | Le pain chaud 28 ; L'herbe coupée 18 ; Le café 16 ; La pluie d'été 13 ; La vanille 12 ; L'essence 9
+Citez une chose qu'on fait avec un ballon de baudruche | Le gonfler 30 ; Le faire éclater 28 ; Décorer 14 ; Aspirer l'hélium 11 ; Le frotter sur ses cheveux 9 ; Une bombe à eau 6
+Citez une chose qu'on ne comprend jamais | Les impôts 26 ; Les femmes 17 ; Les hommes 15 ; Les maths 15 ; La notice Ikea 14 ; La politique 10
+## potes
+Citez un défaut du conducteur désigné | Il râle 26 ; Il veut partir tôt 24 ; Il a quand même bu 18 ; Il roule trop vite 13 ; Il met sa musique 11 ; Il se perd 6
+Citez une phrase de quelqu'un de bourré | Je suis pas bourré 38 ; Je t'aime, toi 24 ; C'est la dernière 14 ; On va en boîte ? 10 ; J'appelle mon ex 8 ; Tu sais quoi ? 4
+Citez une chose qu'on fait dans le dos d'un pote | Organiser son anniversaire 24 ; Parler de lui 23 ; Se moquer 18 ; Le prendre en photo 14 ; Boire dans son verre 11 ; Draguer son crush 7
+Citez une chose qu'on fait en vacances entre potes | Faire la fête 32 ; Dormir 17 ; Se baigner 16 ; Se disputer pour les courses 13 ; Faire des photos 11 ; Un barbecue 8
+Citez une raison de se disputer entre potes | L'argent 30 ; Un crush en commun 22 ; Un retard 15 ; Un jeu de société 13 ; Un secret répété 12 ; La politique 6
+Citez un truc que tout le monde fait sur un groupe WhatsApp | Envoyer des memes 26 ; Ne pas répondre 24 ; Mettre en silencieux 20 ; Envoyer un vocal trop long 14 ; Demander « on fait quoi ce soir ? » 10 ; Quitter le groupe 4

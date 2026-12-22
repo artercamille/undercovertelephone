@@ -1,0 +1,60 @@
+0|Ton animal préféré ?|L'animal préféré de {n} ?|Chat;Chien;Cheval;Dauphin
+0|Tu préfères la mer ou… ?|Où {n} se sent le mieux ?|À la mer;À la montagne;À la campagne;En ville
+0|Ta saison préférée ?|La saison préférée de {n} ?|Printemps;Été;Automne;Hiver
+0|Le petit-déjeuner parfait ?|Le petit-déjeuner parfait de {n} ?|Sucré;Salé;Juste un café;Rien du tout
+0|Ton moment préféré de la journée ?|Le moment préféré de {n} ?|Le matin;Le midi;L'après-midi;La nuit
+0|Ton genre de film ?|Le genre de film préféré de {n} ?|Comédie;Action;Horreur;Romance
+0|Ton genre de musique ?|La musique préférée de {n} ?|Rap;Pop;Rock;Électro
+0|Ta pire corvée ?|La pire corvée de {n} ?|La vaisselle;Le repassage;Les toilettes;Les poussières
+0|Que fais-tu dès que tu t'ennuies ?|Que fait {n} pour passer le temps ?|Téléphone;Sieste;Manger;Appeler quelqu'un
+0|Ton dessert préféré ?|Le dessert préféré de {n} ?|Tiramisu;Fondant au chocolat;Tarte aux fruits;Glace
+0|Tu gagnes 1 000 € : que fais-tu ?|{n} gagne 1 000 € : que fait {n} ?|Je voyage;Je me fais plaisir;Je mets de côté;Je partage
+0|Ta plus grande peur ?|La plus grande peur de {n} ?|Les araignées;Le vide;Le noir;Parler en public
+0|Le superpouvoir que tu choisirais ?|Le superpouvoir de {n} ?|Voler;Être invisible;Lire les pensées;Remonter le temps
+0|Ton pire défaut ?|Selon {n}, son pire défaut ?|Têtu;En retard;Râleur;Désordonné
+0|Ta plus grande qualité ?|Selon {n}, sa plus grande qualité ?|Drôle;Généreux;Fidèle;Courageux
+0|Ta pizza préférée ?|La pizza préférée de {n} ?|Margherita;Quatre fromages;Reine;Avec de l'ananas
+0|Le sport que tu regardes le plus ?|Le sport que {n} regarde le plus ?|Foot;Tennis;Rugby;Aucun
+0|Ta boisson en soirée ?|La boisson de {n} en soirée ?|Bière;Vin;Cocktail;Sans alcool
+0|Tu arrives à une soirée comment ?|{n} arrive en soirée comment ?|En avance;À l'heure;Un peu en retard;Très en retard
+0|Que fais-tu en premier le matin ?|Que fait {n} en premier le matin ?|Je regarde mon téléphone;Je file à la douche;Je bois un café;Je me rendors
+0|Ton rapport à la cuisine ?|{n} en cuisine, c'est… ?|Un vrai chef;Trois recettes;Pâtes au beurre;Livraison
+0|Ce qui t'énerve le plus ?|Ce qui énerve le plus {n} ?|Les retards;Le bruit;Les menteurs;Les gens lents
+0|Ton rêve de gosse ?|Le rêve d'enfant de {n} ?|Devenir sportif;Devenir célèbre;Sauver des gens;Aller dans l'espace
+0|Tu perds à un jeu : ta réaction ?|{n} perd à un jeu : sa réaction ?|Je boude;Je veux ma revanche;Je m'en fiche;J'accuse les autres
+0|Ta façon de voyager ?|La façon de voyager de {n} ?|Tout planifié;À l'aventure;Club tout compris;En van
+0|Combien de réveils tu mets ?|Combien de réveils met {n} ?|Un seul;Deux ou trois;Plus de cinq;Aucun
+0|Ton plat réconfort ?|Le plat réconfort de {n} ?|Pâtes;Raclette;Soupe;Burger
+0|Ton style vestimentaire ?|Le style de {n} ?|Sportif;Chic;Confortable;Original
+0|Ta place préférée en voiture ?|La place préférée de {n} en voiture ?|Au volant;À côté du conducteur;Derrière, à la fenêtre;Le coffre s'il pouvait
+0|Que ferais-tu sur une île déserte ?|Que ferait {n} sur une île déserte ?|Une cabane;Une sieste;Paniquer;Chercher à manger
+0|Ton réseau social préféré ?|Le réseau préféré de {n} ?|Instagram;TikTok;YouTube;Aucun
+0|Tu chantes sous la douche ?|{n} chante sous la douche ?|Tous les jours;Parfois;Jamais;Oui, et très mal
+0|Tu croises une star : ta réaction ?|{n} croise une star : sa réaction ?|Une photo;Rien, trop timide;Un cri;Comme si de rien n'était
+0|Le cadeau qui te ferait le plus plaisir ?|Le cadeau qui ferait le plus plaisir à {n} ?|Un voyage;Un bijou ou une montre;Un truc high-tech;Un truc fait main
+0|Ton café ?|Le café de {n} ?|Noir;Au lait;Très sucré;Je préfère le thé
+0|Ta soirée idéale ?|La soirée idéale de {n} ?|Canapé et film;Resto;Boîte de nuit;Jeux entre potes
+0|Ton rapport à l'argent ?|{n} et l'argent ?|Économe;Dépensier;Ça dépend du mois;Radin
+0|Tu préfères recevoir… ?|{n} préfère recevoir… ?|Un compliment;Un câlin;Un cadeau;De l'aide
+0|Ta phrase favorite ?|La phrase que {n} dit le plus ?|J'arrive;J'ai faim;Je suis fatigué;C'est pas moi
+0|Quel élève étais-tu ?|Quel élève était {n} ?|Premier de la classe;Au fond près du radiateur;Bavard;Absent
+0|Qui invites-tu à dîner, mort ou vivant ?|Qui {n} inviterait à dîner ?|Un sportif;Un chanteur;Un personnage historique;Un membre de sa famille
+0|Ton fast-food préféré ?|Le fast-food préféré de {n} ?|McDo;Burger King;KFC;Kebab du coin
+0|Quand tu es malade, tu… ?|Quand {n} est malade… ?|Agonise;Ne dit rien;Va quand même bosser;Dort trois jours
+0|Tu dors dans quelle position ?|{n} dort comment ?|Sur le dos;Sur le ventre;Sur le côté;En étoile
+0|Ton avis sur l'ananas sur la pizza ?|{n} et l'ananas sur la pizza ?|J'adore;Un crime;Ça passe;Jamais goûté
+1|Où vous voyez-vous dans dix ans ?|Où {n} vous voit dans dix ans ?|Même ville, même canapé;À l'étranger;À la campagne;Avec plein d'enfants
+1|Qui a dit « je t'aime » en premier ?|Selon {n}, qui a dit « je t'aime » en premier ?|@
+1|Qui cuisine le mieux ?|Selon {n}, qui cuisine le mieux ?|@
+1|Qui met le plus de temps à se préparer ?|Selon {n}, qui met le plus de temps à se préparer ?|@
+1|Qui choisit le film ?|Selon {n}, qui choisit le film ?|@
+1|Qui ronfle le plus ?|Selon {n}, qui ronfle le plus ?|@
+1|Qui s'excuse en premier après une dispute ?|Selon {n}, qui s'excuse en premier ?|@
+1|Qui prend le plus de place dans le lit ?|Selon {n}, qui prend le plus de place dans le lit ?|@
+1|Qui est le plus jaloux ?|Selon {n}, qui est le plus jaloux ?|@
+1|Votre sujet de dispute numéro un ?|Selon {n}, votre sujet de dispute numéro un ?|Le ménage;L'argent;La belle-famille;Le téléphone
+1|Votre premier rendez-vous, c'était où ?|Selon {n}, votre premier rendez-vous, c'était où ?|Au resto;Dans un bar;Chez quelqu'un;En balade
+1|Ce que tu préfères chez l'autre ?|Ce que {n} préfère chez toi ?|Le sourire;Les yeux;L'humour;La gentillesse
+1|Votre week-end en amoureux idéal ?|Le week-end en amoureux idéal de {n} ?|Spa;Capitale européenne;Cabane perdue;Sous la couette
+1|Qui dépense le plus ?|Selon {n}, qui dépense le plus ?|@
+1|Qui conduit le mieux ?|Selon {n}, qui conduit le mieux ?|@

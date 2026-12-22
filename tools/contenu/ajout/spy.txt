@@ -1,0 +1,60 @@
+La bijouterie|Vendeur;Client riche;Futur marié;Vigile;Horloger;Cambrioleur en repérage
+Le salon du chocolat|Chocolatier;Visiteur gourmand;Hôtesse d'accueil;Journaliste;Enfant barbouillé;Vigile
+La chocolaterie de Willy Wonka|Willy Wonka;Oompa-Loompa;Charlie;Grand-père Joe;Enfant gâté;Parent inquiet
+Le plateau de « Fort Boyard »|Père Fouras;Passe-Partout;Candidat;Animateur;Cameraman;Dompteuse de tigres
+Poudlard|Directeur;Élève de Gryffondor;Professeur de potions;Fantôme;Garde-chasse;Joueur de Quidditch
+Le village d'Astérix|Chef;Druide;Barde;Poissonnier;Légionnaire romain;Tailleur de menhirs
+L'atelier du Père Noël|Père Noël;Lutin emballeur;Lutin en pause;Mère Noël;Renne;Responsable du courrier
+La remontée mécanique|Perchman;Skieur;Snowboardeur;Débutant paniqué;Moniteur;Enfant
+Le chalet de montagne|Propriétaire;Skieur fatigué;Cuisinier de raclette;Enfant;Voisin;Chien
+L'arbre de Noël de l'entreprise|Patron déguisé;Enfant;Employé;Traiteur;Magicien;Comptable
+Le salon de tatouage|Tatoueur;Client nerveux;Ami qui accompagne;Pierceur;Accueil;Mineur refusé
+Le studio de radio|Animateur;Invité;Technicien;Auditeur gagnant;Chroniqueur;Stagiaire
+Le studio de podcast|Présentateur;Invité;Ingénieur du son;Sponsor;Monteur;Curieux
+Le salon de l'agriculture|Éleveur;Vache;Président de la République;Enfant;Vendeur de saucisson;Journaliste
+La maison hantée|Fantôme;Visiteur;Majordome;Chasseur de fantômes;Enfant perdu;Propriétaire
+Le manoir de Dracula|Dracula;Majordome;Victime;Chasseur de vampires;Loup-garou;Touriste
+La salle de vente aux enchères|Commissaire-priseur;Acheteur;Vendeur;Expert;Vigile;Curieux
+Le tournage d'un clip de rap|Rappeur;Danseuse;Réalisateur;Figurant;Loueur de voitures;Manager
+La montgolfière|Pilote;Passager;Passager qui a le vertige;Photographe;Amoureux;Équipe au sol
+Le vaisseau spatial extraterrestre|Commandant;Humain enlevé;Mécanicien;Savant;Navigateur;Clone
+La Lune|Astronaute;Commandant;Ingénieur;Touriste spatial;Extraterrestre;Journaliste en direct
+Le barrage hydraulique|Ingénieur;Gardien;Plongeur;Touriste;Technicien;Pêcheur
+La centrale nucléaire|Ingénieur;Agent de sécurité;Technicien;Inspecteur;Visiteur scolaire;Cuisinier de la cantine
+Le toit d'un gratte-ciel|Touriste;Laveur de vitres;Pilote d'hélicoptère;Amoureux;Technicien;Super-héros
+La course de Formule 1|Pilote;Mécanicien;Commentateur;Spectateur;Commissaire de piste;Sponsor
+Le Tour de France|Coureur;Directeur sportif;Spectateur au bord de la route;Motard;Commentateur;Caravane publicitaire
+Roland-Garros|Joueur;Arbitre;Ramasseur de balles;Spectateur VIP;Entraîneur;Juge de ligne
+Le vestiaire de foot|Entraîneur;Gardien;Buteur;Remplaçant;Kiné;Président du club
+La salle d'arcade|Champion;Enfant;Gérant;Parent;Réparateur;Adolescent
+Le tournoi d'échecs|Joueur;Arbitre;Spectateur;Champion;Entraîneur;Enfant prodige
+Le concours de sosies|Sosie de Johnny;Présentateur;Jury;Spectateur;Coiffeur;Vraie star incognito
+Le casting de téléréalité|Candidat;Producteur;Assistant;Cameraman;Candidat recalé;Psychologue
+Le mariage à Las Vegas|Marié;Mariée;Faux Elvis;Témoin inconnu;Photographe;Ex qui débarque
+La croisière sur le Nil|Guide;Touriste;Capitaine;Archéologue;Cuisinier;Vendeur de souvenirs
+La pyramide|Pharaon;Momie;Archéologue;Touriste;Esclave;Pilleur de tombes
+Le colisée antique|Gladiateur;Empereur;Lion;Spectateur;Vendeur;Entraîneur
+Le château fort|Roi;Chevalier;Cuisinier;Prisonnier;Fou du roi;Archer
+Le saloon|Shérif;Cow-boy;Barman;Pianiste;Hors-la-loi;Joueur de poker
+La diligence|Cocher;Banquier;Bandit;Dame;Shérif;Voyageur
+Le camp viking|Chef;Guerrier;Forgeron;Barde;Navigateur;Prisonnier
+La grotte préhistorique|Chasseur;Peintre;Chaman;Enfant;Gardien du feu;Mammouth
+Le bal masqué|Hôte;Danseur;Musicien;Invité mystérieux;Voleur de bijoux;Serveur
+La cérémonie des Oscars|Acteur nommé;Présentateur;Journaliste;Styliste;Perdant qui sourit;Réalisateur
+Le défilé de mode|Mannequin;Créateur;Maquilleur;Journaliste;Star au premier rang;Habilleuse
+La manifestation|Manifestant;Policier;Journaliste;Syndicaliste;Commerçant;Passant bloqué
+Le bureau de vote|Président du bureau;Électeur;Assesseur;Candidat;Observateur;Électeur sans carte
+Le bureau des objets trouvés|Employé;Client distrait;Voleur;Policier;Touriste;Collègue curieux
+La crèche|Puéricultrice;Bébé;Parent en retard;Directrice;Cuisinier;Stagiaire
+Le parc à chiens|Maître;Labrador;Chihuahua;Vétérinaire;Promeneur;Éducateur canin
+La clinique vétérinaire|Vétérinaire;Chat en colère;Maître inquiet;Assistante;Lapin;Livreur de croquettes
+La ruche|Reine;Ouvrière;Apiculteur;Faux bourdon;Ours;Promeneur piqué
+Le magasin de jouets|Vendeur;Enfant;Parent ruiné;Père Noël;Livreur;Collectionneur
+L'usine de bonbons|Ouvrier;Goûteur;Directeur;Inspecteur;Enfant en visite;Mécanicien
+Le magasin de bricolage|Vendeur;Bricoleur du dimanche;Artisan;Couple qui se dispute;Caissier;Vigile
+Le stand de tir de la fête foraine|Forain;Enfant;Amoureux;Tireur d'élite;Gagnant d'une peluche;Jaloux
+Le toboggan aquatique|Maître-nageur;Enfant;Parent;Adolescent;Peureux;Réparateur
+La cabane de pêcheur|Pêcheur;Voisin;Touriste perdu;Goéland;Marin;Acheteur de poisson
+Le refuge de haute montagne|Gardien;Alpiniste;Randonneur;Secouriste;Photographe;Touriste en tongs
+Le tribunal|Juge;Avocat;Accusé;Témoin;Greffier;Juré
+Le plateau du journal télévisé|Présentateur;Invité;Cadreur;Maquilleuse;Réalisateur;Envoyé spécial

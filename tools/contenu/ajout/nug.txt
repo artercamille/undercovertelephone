@@ -1,0 +1,41 @@
+0|Combien de doigts a Mickey à chaque main ?|4|5|3|Ça dépend du gant
+0|Quel animal est Peppa ?|Un cochon|Un hamster|Un mouton|Un sèche-cheveux
+0|Que veut dire « LOL » ?|Laughing out loud|Lots of love|Living on lasagna|Le oncle Luc
+0|Quel légume Popeye mange-t-il pour devenir fort ?|Des épinards|Des brocolis|Des poireaux|De la créatine
+0|Combien d'yeux a un cyclope ?|1|2|3|Un et demi
+0|Quel est l'ingrédient principal de la purée ?|La pomme de terre|La carotte|Le chou|La tristesse
+0|Dans « La Reine des neiges », comment s'appelle la sœur d'Elsa ?|Anna|Hélène|Raiponce|Picard
+0|Quel fromage a des trous ?|L'emmental|Le camembert|Le chèvre|La Vache qui rit, si on la mord
+0|Quel est le cri du canard ?|Il cancane|Il glousse|Il caquette|Il fait des claquettes
+0|Quel jeu consiste à dire « échec et mat » ?|Les échecs|Les dames|Le backgammon|Le code de la route
+0|Quelle chaîne de fast-food a pour mascotte un clown ?|McDonald's|KFC|Burger King|Flunch
+0|Quel objet Cendrillon perd-elle en partant du bal ?|Une pantoufle|Un collier|Un gant|Son téléphone
+0|Combien de côtés a un triangle ?|3|4|2|Ça dépend de l'angle
+0|Dans quelle ville habite Emily dans la série de Netflix ?|Paris|Londres|Rome|Guingamp
+0|Quelle marque vend des meubles à monter soi-même et vient de Suède ?|Ikea|Conforama|But|Volvo
+0|Que fête-t-on le 1er avril ?|Le poisson d'avril|Pâques|La fête du Travail|La fête du slip
+0|Quel animal est réputé pour sa mémoire ?|L'éléphant|Le poisson rouge|La poule|Mon ex
+0|Quelle est la première lettre de l'alphabet grec ?|Alpha|Bêta|Gamma|Feta
+0|Quel est le vrai prénom de Squeezie ?|Lucas|Théo|Kévin|Squeezard
+0|Quel aliment est interdit aux vampires ?|L'ail|L'oignon|Le citron|Le boudin
+0|Quel super-héros a un marteau ?|Thor|Iron Man|Captain America|Bob le bricoleur
+0|Avec quoi fait-on du vin blanc ?|Du raisin|De la pomme|Du riz|Du vin rouge délavé
+0|Quel est le nom du monstre du loch écossais ?|Nessie|Bessie|Jessie|Messi
+1|Quelle est la phobie du vendredi 13 ?|La paraskevidékatriaphobie|La triskaïdékaphobie|La coulrophobie|La phobie administrative
+1|Quel animal est à l'origine du mot « muscle » en latin ?|La souris|Le taureau|Le lion|Arnold Schwarzenegger
+1|Combien de temps dure un éternuement, à peu près ?|Moins d'une seconde|2 secondes|5 secondes|Le temps de trouver un mouchoir
+1|Quel est le seul aliment qui ne se périme presque jamais ?|Le miel|Le riz cuit|Le lait|Le Big Mac
+1|De quelle nationalité était Cléopâtre par sa famille ?|Grecque macédonienne|Nubienne|Perse|Belge
+1|Quel est l'animal national de l'Écosse ?|La licorne|Le cerf|Le monstre du loch Ness|Le cornemuseur
+1|Que collectionne un philatéliste ?|Des timbres|Des pièces|Des papillons|Des philatélies
+1|Que collectionne un numismate ?|Des monnaies|Des timbres|Des étiquettes de fromage|Des numéros de téléphone
+1|Dans quel pays a été inventé le croissant, d'après la tradition ?|L'Autriche|La France|L'Italie|La Lune
+1|Quel animal ne peut pas sauter ?|L'éléphant|Le kangourou|La grenouille|Le trampoline
+1|Quel fruit flotte parce qu'il contient environ 25 % d'air ?|La pomme|La poire|La cerise|Le melon en brassards
+1|Quel sport a été pratiqué sur la Lune ?|Le golf|Le tennis|Le foot|Le curling
+1|Combien d'heures par jour dort un paresseux en liberté, environ ?|10 heures|20 heures|5 heures|Il attend la réponse
+1|Quel est le record d'âge vérifié d'un être humain, détenu par Jeanne Calment ?|122 ans|118 ans|130 ans|Trop
+1|Dans quelle ville est né le hamburger, selon son nom ?|Hambourg|New York|Chicago|Hammamet
+1|Quel est le prénom de monsieur Nobel ?|Alfred|Albert|Gustave|Prix
+1|Quel président français est mort à l'Élysée en 1899 en galante compagnie ?|Félix Faure|Sadi Carnot|Jules Grévy|René Coty, mais de fatigue
+1|Quel est le nom de la peur des clowns ?|La coulrophobie|La clownophobie|La mimophobie|Le bon sens

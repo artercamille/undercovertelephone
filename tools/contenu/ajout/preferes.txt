@@ -1,0 +1,96 @@
+classique|Pouvoir parler à ton toi de 10 ans|Pouvoir parler à ton toi de 80 ans
+classique|Ne plus jamais dormir l'après-midi|Ne plus jamais faire de grasse matinée
+classique|Avoir une maison immense en banlieue|Avoir un studio en plein centre
+classique|Perdre tous tes souvenirs d'enfance|Perdre tous tes souvenirs des cinq dernières années
+classique|Être le plus drôle de la pièce|Être le plus intelligent de la pièce
+classique|Vivre 200 ans tout seul|Vivre 60 ans très bien entouré
+classique|Toujours dire ce que tu penses|Ne plus jamais donner ton avis
+classique|Être célèbre de ton vivant puis oublié|Être inconnu puis célèbre après ta mort
+classique|Vivre sans ascenseur au 10e étage|Vivre au rez-de-chaussée à côté d'une boîte de nuit
+classique|Avoir toujours froid aux pieds|Avoir toujours chaud à la tête
+classique|Refaire le lycée|Commencer ta retraite demain
+classique|Ne plus pouvoir mentir|Croire tout ce qu'on te dit
+soiree|Être le premier à partir|Être le dernier à ranger
+soiree|Choisir la musique toute la nuit|Boire gratuitement toute la nuit
+soiree|Perdre ton téléphone en soirée|Perdre tes clés en soirée
+soiree|Danser seul au milieu de la piste|Chanter seul au karaoké
+soiree|Une soirée avec 5 amis proches|Une soirée avec 200 inconnus
+soiree|Te réveiller chez quelqu'un que tu ne connais pas|Te réveiller dans un train pour l'étranger
+soiree|Ne plus jamais boire d'alcool|Boire un verre d'alcool tous les matins au réveil
+soiree|Porter un déguisement ridicule toute la nuit|Être le seul non déguisé
+soiree|Passer le Nouvel An tout seul|Passer le Nouvel An avec ton ex
+soiree|Que ta mère débarque en pleine soirée|Que ton patron débarque en pleine soirée
+amour|Un partenaire qui ne rit à aucune de tes blagues|Un partenaire qui rit à tout, tout le temps
+amour|Connaître la date de votre rupture|Ne jamais savoir pourquoi vous avez rompu
+amour|Un premier rendez-vous au kebab|Un premier rendez-vous chez ses parents
+amour|Que l'autre lise tous tes messages|Que l'autre lise toutes tes pensées une heure par jour
+amour|Être avec quelqu'un de très en retard|Être avec quelqu'un de très en avance
+amour|Une demande en mariage dans un stade|Une demande en mariage par message
+amour|Vivre avec ta belle-mère|Vivre avec ton ex
+amour|Ne plus jamais avoir de câlin|Ne plus jamais avoir de bisou
+amour|Sortir avec ton sosie|Sortir avec le sosie de ton prof de maths
+amour|Un amour de vacances inoubliable|Un amour banal qui dure toute la vie
+galere|Être coincé dans un ascenseur avec ton patron|Être coincé dans un ascenseur avec ton ex
+galere|Oublier ton maillot à la piscine municipale|Oublier ta serviette
+galere|Rater ton avion à cinq minutes|Rester six heures assis dans l'avion sans décoller
+galere|Envoyer un vocal gênant au groupe familial|Liker une photo de ton ex vieille de cinq ans
+galere|Craquer ton pantalon en public|Avoir de la salade entre les dents toute la journée
+galere|Ne plus avoir de papier toilette|Ne plus avoir d'eau en plein shampooing
+galere|Tomber dans la rue devant tout le monde|Saluer quelqu'un qui ne te saluait pas
+galere|Une semaine sans internet|Une semaine sans eau chaude
+galere|Perdre ta valise à l'aller|Perdre ton passeport au retour
+galere|Avoir un caillou dans ta chaussure toute ta vie|Avoir un moustique dans ta chambre toutes les nuits
+boulot|Un travail passionnant mal payé|Un travail ennuyeux très bien payé
+boulot|Travailler la nuit toute ta vie|Travailler tous les week-ends toute ta vie
+boulot|Avoir ton meilleur ami comme patron|Être le patron de ton meilleur ami
+boulot|Une réunion de 4 heures chaque jour|80 mails urgents chaque matin
+boulot|Dormir en cours et te faire filmer|Être interrogé au tableau tous les jours
+boulot|Une heure de trajet dans un métro bondé|Trois heures de trajet assis au calme
+boulot|Appeler ton prof « papa » devant la classe|Envoyer « bisous » à ton patron
+boulot|Quatre jours par semaine de dix heures|Six jours par semaine de quatre heures
+extreme|Sauter en parachute|Plonger avec des requins
+extreme|Dormir une nuit dans un cimetière|Dormir une nuit dans une forêt inconnue
+extreme|Traverser l'Atlantique à la rame|Traverser le Sahara à pied
+extreme|Passer un an seul sur Mars|Passer un an seul au fond de l'océan
+extreme|Vivre un an sans parler|Vivre un an sans voir personne
+extreme|Combattre un canard de la taille d'un cheval|Combattre cent chevaux de la taille d'un canard
+extreme|Ne plus jamais voir les couleurs|Ne plus jamais entendre de musique
+extreme|Remonter en 1500 sans rien|Aller en 2500 sans pouvoir revenir
+extreme|Te raser la tête ce soir|Te teindre les cheveux en vert pendant un an
+extreme|Manger seulement du riz pendant un an|Ne boire que de l'eau tiède toute ta vie
+degueu|Marcher pieds nus dans des toilettes publiques|Serrer cent mains moites
+degueu|Avoir toujours les doigts qui collent|Avoir toujours les cheveux gras
+degueu|Boire l'eau d'un vase de fleurs|Lécher une barre de métro
+degueu|Trouver un cheveu dans chaque plat|Trouver un insecte dans un plat par mois
+degueu|Sentir le fromage toute ta vie|Que tout sente le fromage autour de toi
+degueu|Dormir dans des draps sales d'hôtel|Utiliser la brosse à dents d'un inconnu
+degueu|Transpirer du ketchup|Pleurer de la mayonnaise
+degueu|Un chewing-gum déjà mâché|Une cuillère trouvée par terre
+pouvoirs|Parler toutes les langues|Parler à tous les animaux
+pouvoirs|Mettre le monde sur pause|Revenir dix minutes en arrière
+pouvoirs|Ne plus jamais avoir besoin de dormir|Ne plus jamais avoir besoin de manger
+pouvoirs|Te téléporter seulement chez toi|Te téléporter partout, mais tout nu
+pouvoirs|Lire dans les pensées sans pouvoir l'arrêter|Être invisible sans pouvoir l'arrêter
+pouvoirs|Avoir toujours une place de parking|Avoir toujours le feu vert
+pouvoirs|Faire apparaître 20 euros par jour|Faire disparaître une personne par an une semaine
+pouvoirs|Connaître la fin de tous les films|Pouvoir effacer un film de ta mémoire pour le revoir
+pouvoirs|Contrôler le feu|Contrôler la météo
+pouvoirs|Gagner tous les jeux de société|Gagner toutes les disputes
+bouffe|Ne plus jamais manger de fromage|Ne plus jamais manger de dessert
+bouffe|Manger toujours trop salé|Manger toujours sans sel
+bouffe|Une raclette en plein été|Une salade de tomates en plein hiver
+bouffe|Un chef étoilé à la maison une fois par an|Un kebab gratuit toutes les semaines
+bouffe|Ne plus jamais boire de café ou de thé|Ne plus jamais boire de soda
+bouffe|Des pâtes tous les jours|Du riz tous les jours
+bouffe|Ne manger qu'avec les mains|Ne manger qu'à la petite cuillère
+bouffe|Renoncer à la sauce|Renoncer au pain
+bouffe|Toujours manger froid|Toujours te brûler la langue
+bouffe|Partager toutes tes frites à vie|Ne plus jamais avoir de frites
+ose|Que tes parents trouvent ton compte Tinder|Trouver le compte Tinder de tes parents
+ose|Envoyer une photo gênante au groupe famille|Recevoir une photo gênante de ton patron
+ose|Embrasser la personne à ta droite|Embrasser la personne à ta gauche
+ose|Raconter ton pire rencard en détail|Montrer tes derniers messages à la table
+ose|Une nuit parfaite sans lendemain|Dix rendez-vous sans jamais un bisou
+ose|Crier le mauvais prénom|Entendre le mauvais prénom
+ose|Faire un strip-tease devant tes amis|Regarder tes amis en faire un
+ose|Que tout le monde connaisse ton nombre d'ex|Que tout le monde connaisse ton plus gros râteau

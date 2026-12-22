@@ -1,0 +1,19 @@
+0|Un prénom de Schtroumpf|Un défaut d'enfant|Farceur:A;Boudeur:B;Costaud:A;Capricieux:B;Coquet:A;Menteur:B;Bricoleur:A;Désobéissant:B;Gourmand:A;Insolent:B
+0|Un meuble Ikea|Un joueur de foot suédois ou danois|Billy:A;Zlatan:B;Malm:A;Eriksen:B;Kallax:A;Larsson:B;Pax:A;Ljungberg:B;Ektorp:A;Schmeichel:B
+0|Une pâte italienne|Un joueur italien|Farfalle:A;Buffon:B;Rigatoni:A;Totti:B;Penne:A;Chiellini:B;Linguine:A;Verratti:B;Orecchiette:A;Donnarumma:B
+0|Un fromage|Un village imaginaire de film ou de BD|Comté:A;Mordor:B;Reblochon:A;Poudlard:B;Morbier:A;Gotham:B;Langres:A;Springfield:B;Munster:A;Bikini Bottom:B
+0|Un animal|Une marque de voiture ou de moto|Puma:A;Skoda:B;Ocelot:A;Suzuki:B;Tapir:A;Dacia:B;Ibis:A;Seat:B;Okapi:A;Ducati:B
+0|Un mot d'argot|Une ville de France|Daron:A;Niort:B;Relou:A;Guéret:B;Blase:A;Vesoul:B;Seum:A;Cholet:B;Bagnole:A;Bourges:B
+0|Une planète du système solaire|Une barre chocolatée|Neptune:A;Milky Way:B;Vénus:A;Twix:B;Saturne:A;Lion:B;Uranus:A;Bounty:B;Jupiter:A;Snickers:B
+0|Un renne du Père Noël|Une danse|Comète:A;Tango:B;Cupidon:A;Salsa:B;Tornade:A;Rumba:B;Fringant:A;Valse:B;Éclair:A;Polka:B
+0|Un chanteur français|Un vin français|Vianney:A;Chablis:B;Corneille:A;Saumur:B;Slimane:A;Sancerre:B;Renaud:A;Margaux:B;Calogero:A;Pomerol:B
+0|Une épreuve olympique|Un exercice de salle|Le javelot:A;Le squat:B;Le pentathlon:A;La planche:B;Le steeple:A;Les pompes:B;L'aviron:A;Le burpee:B;L'escrime:A;Le curl:B
+1|Un médicament|Un personnage du « Seigneur des anneaux »|Celebrex:A;Celeborn:B;Zyrtec:A;Elrond:B;Tamiflu:A;Faramir:B;Levothyrox:A;Isildur:B;Lexomil:A;Théoden:B
+1|Un philosophe|Un joueur de tennis|Spinoza:A;Wawrinka:B;Kant:A;Murray:B;Hegel:A;Tsonga:B;Hume:A;Agassi:B;Pascal:A;Gasquet:B
+1|Une île|Un fromage|Paros:A;Pélardon:B;Bora-Bora:A;Banon:B;Tinos:A;Valençay:B;Groix:A;Livarot:B;Gorée:A;Époisses:B
+1|Un os|Une ville romaine ou antique|Cubitus:A;Carthage:B;Tibia:A;Lutèce:B;Sacrum:A;Troie:B;Radius:A;Éphèse:B;Coccyx:A;Sparte:B
+1|Un dinosaure|Un groupe de rock ou de metal|Diplodocus:A;Metallica:B;Stégosaure:A;Slayer:B;Ankylosaure:A;Motörhead:B;Iguanodon:A;Rammstein:B;Allosaure:A;Megadeth:B
+1|Un écrivain français|Un fleuve ou une rivière de France|Balzac:A;Le Doubs:B;Colette:A;La Meuse:B;Gide:A;Le Cher:B;Duras:A;La Vienne:B;Perec:A;L'Adour:B
+1|Un cocktail|Un État américain|Manhattan:A;Delaware:B;Mojito:A;Idaho:B;Daiquiri:A;Nebraska:B;Cosmopolitan:A;Vermont:B;Bellini:A;Utah:B
+1|Un instrument de musique du monde|Un plat du monde|Sitar:A;Goulash:B;Balafon:A;Ceviche:B;Kora:A;Bibimbap:B;Didgeridoo:A;Moussaka:B;Oud:A;Pho:B
+1|Un mathématicien|Un compositeur|Euler:A;Haydn:B;Gauss:A;Liszt:B;Fermat:A;Bizet:B;Galois:A;Ravel:B;Thalès:A;Satie:B

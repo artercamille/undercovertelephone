@@ -1,0 +1,195 @@
+Bus|chauffeur;arrêt;ticket;passagers;transport
+Pilote|avion;cockpit;voler;conduire;aéroport
+Parachute|sauter;avion;tomber;ciel;toile
+Montgolfière|ballon;ciel;voler;panier;air chaud
+Hélicoptère|hélice;voler;pilote;atterrir;secours
+Scooter|deux-roues;casque;moto;ado;livreur
+Trottinette|roues;électrique;trottoir;guidon;enfant
+Camion|gros;route;chauffeur;transporter;poids lourd
+Tour de France|vélo;maillot jaune;juillet;course;étape
+Roland-Garros|tennis;Paris;terre battue;Nadal;tournoi
+Pétanque|boule;cochonnet;Marseille;sud;pastis
+Escalade|grimper;mur;corde;montagne;mains
+Judo|kimono;ceinture;Teddy Riner;tatami;combat
+Trampoline|sauter;rebondir;jardin;enfant;haut
+Surf|vague;planche;mer;Hawaï;debout
+Plongée|sous l'eau;bouteille;poisson;masque;palmes
+Padel|raquette;tennis;vitre;mur;Espagne
+Arbitre|sifflet;match;carton;règles;faute
+Penalty|foot;tirer;gardien;but;surface
+Gardien de but|foot;gants;arrêter;cages;ballon
+Supporter|équipe;stade;crier;maillot;encourager
+Podium|premier;marche;médaille;gagnant;trois
+Trophée|coupe;gagner;champion;victoire;soulever
+Vestiaire|sport;changer;douche;équipe;match
+Coach|sport;entraîner;équipe;conseil;salle
+Courbature|sport;muscle;mal;lendemain;douleur
+Pompes|bras;muscle;sol;exercice;musculation
+Massage|dos;détente;mains;huile;spa
+Sauna|chaud;transpirer;Finlande;vapeur;bois
+Crème solaire|peau;bronzer;plage;protection;brûler
+Bouée|flotter;eau;gonfler;piscine;nager
+Coquillage|plage;mer;ramasser;sable;moule
+Phare|mer;lumière;bateau;tour;gardien
+Marée|mer;monter;descendre;lune;plage
+Méduse|mer;piquer;gélatine;nager;tentacules
+Homard|rouge;pinces;mer;luxe;crustacé
+Huître|Noël;mer;perle;coquille;citron
+Baleine bleue|grand;mer;animal;mammifère;géant
+Orque|noir;blanc;baleine;Willy;dauphin
+Phoque|mer;banquise;moustaches;otarie;bébé
+Autruche|oiseau;courir;tête;sable;gros œuf
+Flamant rose|oiseau;couleur;Camargue;patte;rose
+Paon|plumes;roue;couleurs;queue;oiseau
+Cygne|lac;blanc;canard;oiseau;long cou
+Écureuil|noisette;arbre;queue;roux;grimper
+Taupe|trou;jardin;aveugle;terre;creuser
+Hérisson|piquants;boule;animal;jardin;nuit
+Coccinelle|rouge;points;insecte;voler;chance
+Fourmi|insecte;petite;travail;cigale;reine
+Cigale|chanter;été;Provence;insecte;fourmi
+Ver de terre|terre;pluie;pêche;long;jardin
+Caméléon|couleur;changer;lézard;langue;cacher
+Paresseux|lent;dormir;arbre;animal;griffes
+Lama|cracher;Pérou;laine;animal;Andes
+Bison|cornes;Amérique;Indien;gros;troupeau
+Vétérinaire|animaux;docteur;soigner;chien;chat
+Pharmacien|médicament;croix verte;ordonnance;malade;vendre
+Kiné|dos;massage;blessure;muscle;séance
+Chirurgien|opération;hôpital;bistouri;médecin;bloc
+Psychologue|parler;problème;divan;tête;séance
+Notaire|maison;signer;héritage;acte;testament
+Avocat au tribunal|défendre;juge;robe noire;client;procès
+Architecte|maison;plan;dessiner;bâtiment;construire
+Plombier|tuyau;fuite;eau;Mario;réparer
+Électricien|courant;fil;lumière;ampoule;réparer
+Facteur|lettre;courrier;vélo;boîte;distribuer
+Éboueur|poubelle;camion;ramasser;déchets;matin
+Baby-sitter|enfant;garder;soir;parents;argent
+Mannequin|mode;défilé;vêtements;beau;podium
+Influenceur|Instagram;abonnés;placement de produit;réseaux;Dubaï
+Streamer|Twitch;jeux vidéo;direct;caméra;abonnés
+Journaliste|info;article;télé;interview;presse
+Paparazzi|photo;star;cacher;magazine;appareil
+Garde du corps|protéger;star;costume;oreillette;muscles
+Bourreau|tête;hache;mort;cagoule;guillotine
+Guillotine|tête;couper;Révolution;Louis XVI;lame
+Révolution française|1789;roi;Bastille;peuple;guillotine
+Cléopâtre|Égypte;reine;César;nez;pharaon
+Jeanne d'Arc|brûlée;Rouen;Anglais;voix;Orléans
+Christophe Colomb|Amérique;1492;bateau;découvrir;Indes
+Jules César|Rome;empereur;Gaule;Brutus;Astérix
+Einstein|relativité;génie;cheveux;langue;savant
+Picasso|peintre;Guernica;Espagne;cubisme;tableau
+Mozart|musique;compositeur;piano;enfant;Autriche
+Molière|théâtre;pièce;L'Avare;mort sur scène;auteur
+Victor Hugo|Les Misérables;écrivain;barbe;Notre-Dame;poète
+Dracula|vampire;sang;Transylvanie;dents;comte
+Frankenstein|monstre;docteur;créature;boulons;vert
+King Kong|singe;gorille;géant;Empire State Building;film
+Godzilla|monstre;Japon;détruire;lézard;film
+E.T.|extraterrestre;maison;téléphone;doigt;Spielberg
+Terminator|robot;Schwarzenegger;futur;lunettes;I'll be back
+Indiana Jones|fouet;chapeau;aventurier;archéologue;Harrison Ford
+Rocky|boxe;Stallone;escaliers;combat;film
+Joker|Batman;clown;rire;carte;méchant
+Hulk|vert;colère;Marvel;fort;géant
+Iron Man|armure;Marvel;Tony Stark;Robert Downey Jr;voler
+Captain America|bouclier;étoile;Marvel;États-Unis;Avengers
+Gandalf|magicien;barbe;Seigneur des anneaux;bâton;gris
+Gollum|précieux;anneau;Seigneur des anneaux;créature;maigre
+Yoda|Star Wars;vert;petit;maître;Jedi
+Dark Vador|Star Wars;casque;noir;père;respirer
+Pinocchio|nez;bois;mentir;marionnette;Geppetto
+Cendrillon|pantoufle;bal;minuit;citrouille;prince
+Blanche-Neige|nains;pomme;miroir;sorcière;sept
+Peter Pan|Clochette;voler;Crochet;grandir;pays imaginaire
+Aladin|lampe;génie;tapis;Jasmine;vœux
+Raiponce|cheveux;tour;longs;princesse;Disney
+Olaf|neige;carotte;Reine des neiges;été;bonhomme
+Minion|jaune;banane;Gru;lunettes;Moi, moche et méchant
+Sonic|hérisson;bleu;vite;Sega;anneaux
+Zelda|Link;Nintendo;princesse;épée;Triforce
+Tetris|blocs;ligne;jeu;tomber;briques
+Pac-Man|jaune;fantôme;manger;labyrinthe;jeu
+GTA|voiture;voler;jeu vidéo;police;Rockstar
+Mario Kart|course;carapace;Nintendo;banane;karting
+Squid Game|Corée;Netflix;jeu;rose;mourir
+Stranger Things|Netflix;Onze;monstre;années 80;gaufre
+Friends|canapé;Ross;série;café;New York
+Game of Thrones|dragon;trône;fer;série;hiver
+La Casa de Papel|braquage;masque;Dalí;rouge;série
+Fort Boyard|père Fouras;clé;île;Passe-Partout;énigme
+The Voice|chanter;fauteuil;coach;retourner;TF1
+Eurovision|chanson;pays;concours;points;Europe
+Oscars|cinéma;statuette;Hollywood;récompense;acteur
+Festival de Cannes|cinéma;marches;palme;tapis rouge;film
+Télécommande|télé;bouton;canapé;changer;chaîne
+Canapé|salon;s'asseoir;coussin;télé;fauteuil
+Tapis|sol;salon;pieds;volant;Aladin
+Rideau|fenêtre;tissu;fermer;lumière;théâtre
+Oreiller|tête;dormir;lit;plumes;coussin
+Couette|lit;chaud;dormir;plumes;hiver
+Machine à laver|linge;sale;lessive;tambour;propre
+Aspirateur|poussière;ménage;sol;bruit;nettoyer
+Micro-ondes|chauffer;cuisine;plat;tourner;minutes
+Grille-pain|toast;chaud;matin;tranche;tartine
+Poubelle|jeter;déchets;sac;ordures;trier
+Éponge|vaisselle;laver;eau;Bob;jaune
+Tire-bouchon|vin;bouteille;ouvrir;tourner;liège
+Passoire|pâtes;eau;trous;égoutter;cuisine
+Marteau|clou;taper;outil;Thor;bricoler
+Échelle|monter;pompier;barreaux;haut;chat noir
+Tondeuse|gazon;herbe;jardin;couper;cheveux
+Piscine municipale|bonnet;chlore;maître-nageur;nager;casier
+Barbecue|viande;été;saucisse;braise;griller
+Pique-nique|nappe;herbe;sandwich;panier;dehors
+Cantine|école;manger;midi;plateau;élèves
+Récréation|école;cour;pause;jouer;cloche
+Bulletin|notes;école;parents;trimestre;moyenne
+Baccalauréat|examen;lycée;philo;juin;diplôme
+Colonie de vacances|enfants;été;animateur;parents;camp
+Boulevard périphérique|Paris;voiture;bouchon;autour;route
+Embouteillage|voitures;route;attendre;klaxon;bouchon
+Radar|vitesse;photo;amende;route;voiture
+Parking|garer;voiture;place;souterrain;ticket
+GPS|route;direction;voiture;tourner;carte
+Passeport|voyage;pays;douane;photo;identité
+Décalage horaire|avion;heure;fatigue;voyage;pays
+Souvenir|vacances;acheter;mémoire;passé;rappeler
+Carte postale|vacances;écrire;envoyer;timbre;plage
+Bretagne|crêpe;pluie;mer;beurre salé;région
+Corse|île;Napoléon;Ajaccio;beauté;Méditerranée
+Belgique|frites;bière;Bruxelles;gaufre;chocolat
+Suisse|chocolat;montre;banque;montagne;fromage
+Las Vegas|casino;États-Unis;jouer;mariage;désert
+Venise|gondole;Italie;eau;canaux;masque
+Grande Muraille|Chine;long;mur;construire;pierres
+Statue de la Liberté|New York;torche;France;couronne;verte
+Pôle Nord|froid;glace;ours;Père Noël;neige
+Aurore boréale|ciel;vert;nord;lumière;nuit
+Éclipse|soleil;lune;cacher;lunettes;noir
+Brouillard|voir;blanc;matin;route;nuage
+Canicule|chaud;été;eau;soleil;température
+Avalanche|neige;montagne;ski;ensevelir;danger
+Chandeleur|crêpe;février;pièce;sauter;poêle
+Galette des rois|fève;couronne;janvier;frangipane;roi
+Poisson d'avril|blague;dos;papier;premier;farce
+14 Juillet|fête;feu d'artifice;Bastille;bal;défilé
+Feu d'artifice|ciel;14 Juillet;couleurs;exploser;nuit
+Calendrier de l'avent|chocolat;décembre;Noël;case;jours
+Bûche|Noël;gâteau;bois;dessert;cheminée
+Lutin|Père Noël;cadeaux;petit;vert;atelier
+Traîneau|Père Noël;rennes;neige;glisser;tirer
+Nouvel An|minuit;décembre;champagne;compte à rebours;bonne année
+Bonne résolution|janvier;arrêter;promesse;Nouvel An;tenir
+Raccrocher|téléphone;appel;fin;parler;bouton
+Spam|mail;publicité;indésirable;boîte;arnaque
+Mot de passe|secret;ordinateur;compte;code;oublier
+Batterie vide|téléphone;charger;chargeur;éteint;pourcentage
+Emoji|sourire;message;jaune;visage;téléphone
+Podcast|écouter;voix;épisode;radio;casque
+Écouteurs|musique;oreilles;fil;Bluetooth;écouter
+Intelligence artificielle|robot;ordinateur;ChatGPT;question;machine
+Drone|voler;hélices;caméra;télécommande;filmer
+Imprimante|papier;encre;feuille;ordinateur;photocopie

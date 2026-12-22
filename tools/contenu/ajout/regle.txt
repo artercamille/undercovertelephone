@@ -1,0 +1,47 @@
+F|Chaque réponse finit par une question.|« Tu aimes le chocolat ? » → « Oui, pourquoi ? »|Écoute la fin de chaque réponse.
+F|Chaque réponse contient un prénom.|« Tu vas bien ? » → « Oui, comme Julien. »|Des gens reviennent souvent dans les réponses…
+F|On répond toujours en exactement trois mots.|« Tu as faim ? » → « Oui, un peu. »|Compte.
+F|Chaque réponse contient un nombre.|« Tu dors bien ? » → « Oui, 8 heures. »|Les maths ne sont pas loin.
+F|On se touche l'oreille avant de répondre.|La main va à l'oreille, puis on parle.|Regarde avant d'écouter.
+F|Chaque réponse contient le mot « demain ».|« Tu travailles ? » → « Pas avant demain. »|Un mot de temps revient toujours.
+F|On répond toujours en chuchotant.|Tout le monde baisse la voix, sans expliquer pourquoi.|Le volume compte.
+F|Chaque réponse contient un animal.|« Tu es fatigué ? » → « Comme un ours. »|C'est la ferme, ici.
+F|Chaque réponse contient un compliment pour l'enquêteur.|« Tu aimes lire ? » → « Oui, et j'adore ta coiffure. »|Tu te sens bien, non ?
+F|On cligne des deux yeux très fort avant de répondre.|Un grand clignement, puis la réponse.|Regarde leurs visages.
+F|Chaque réponse contient le mot « ma mère ».|« Tu cuisines ? » → « Moins bien que ma mère. »|La famille est très présente.
+F|On répond toujours les bras croisés.|Dès qu'on lui parle, le joueur croise les bras.|Regarde la posture.
+F|Chaque réponse commence par le prénom de l'enquêteur.|« Tu as froid ? » → « Paul, non, ça va. »|On t'appelle beaucoup.
+F|Chaque réponse contient quelque chose à manger.|« Tu es heureux ? » → « Comme une frite. »|Tu n'as pas un petit creux ?
+F|On répond toujours en souriant de toutes ses dents.|Grand sourire, même pour une mauvaise nouvelle.|Même les tristes ont l'air contents.
+M|Chacun répond comme s'il était un enfant de 5 ans.|« Tu travailles ? » → « Non, je fais de la pâte à modeler. »|Quel âge ont-ils tous ?
+M|Chacun répond comme s'il était un pirate.|« Tu habites où ? » → « Sur mon navire. »|Tu sens l'air marin ?
+M|On répond comme si on était en vacances à la plage.|« Tu fais quoi demain ? » → « Je bronze. »|Il fait beau, ici.
+M|Chacun répond comme s'il était un chien.|« Tu aimes quoi ? » → « Les balles et les croquettes. »|Pense à leurs passions.
+M|On répond comme si on était au Moyen Âge.|« Tu viens comment ? » → « À cheval. »|Quelle époque !
+M|Chacun répond comme s'il était très riche.|« Tu manges quoi ce soir ? » → « Du caviar, comme hier. »|Ils ne comptent pas.
+M|Chacun répond comme s'il était un vampire.|« Tu te couches à quelle heure ? » → « À l'aube. »|Leur rythme de vie est étrange.
+M|On répond comme si on était amoureux de l'enquêteur.|« Tu as passé une bonne journée ? » → « Meilleure depuis que tu es là. »|Tu ne remarques rien ?
+M|On répond toujours l'inverse de la vérité.|« Tu as des frères ? » → « Non » alors qu'il en a deux.|Pose une question dont tu connais la réponse.
+M|Chacun répond comme s'il était un lutin du Père Noël.|« Tu fais quoi en ce moment ? » → « Des paquets. »|Décembre, c'est chargé.
+M|Chacun répond comme s'il était dans un film d'horreur.|« Ça va ? » → « Chut, il nous écoute. »|L'ambiance est lourde.
+M|Chacun répond comme s'il était un footballeur en interview.|« Tu as aimé le repas ? » → « On a tout donné, on prend les trois points. »|Ils parlent tous pareil…
+M|On répond comme si on était en l'an 3000.|« Tu viens comment ? » → « En téléporteur. »|La technologie a bien évolué.
+M|Chacun répond comme s'il était un chat.|« Tu fais quoi le dimanche ? » → « Je dors et je méprise. »|Ils ont l'air un peu hautains.
+M|Chacun répond comme s'il avait perdu la mémoire.|« Tu t'appelles comment ? » → « Bonne question. »|Personne ne sait plus rien.
+M|On répond comme si on était à un entretien d'embauche.|« Tu as un défaut ? » → « Je suis trop perfectionniste. »|Tu es en position de force.
+M|Chacun répond comme s'il était le père de l'enquêteur.|« Tu as faim ? » → « Et toi, tu as bien mangé ? »|On te parle avec autorité.
+M|On répond comme si on était dans un avion.|« Tu es bien ? » → « Je manque de place pour les jambes. »|Attachez vos ceintures.
+M|Chacun répond comme s'il était un agent secret.|« Tu habites où ? » → « Je ne peux pas te le dire. »|Ils cachent tous quelque chose.
+M|On répond comme si l'enquêteur était une star.|« Ça va ? » → « Oh là là, il m'a parlé ! »|On t'admire beaucoup.
+D|On répond à la question précédente, pas à celle qu'on vient d'entendre.|1re question « Tu as un chien ? », 2e « Tu as quel âge ? » → « Oui, un labrador. »|Les réponses sont en retard.
+D|Ceux qui ont les yeux clairs mentent, les autres disent la vérité.|Les yeux bleus ou verts mentent toujours.|La règle dépend du visage.
+D|On ne répond « oui » que si la question contient la lettre K, W, X, Y ou Z.|« Tu aimes le ski ? » → « Oui. » ; « Tu aimes la mer ? » → « Non. »|Regarde les lettres de tes questions.
+D|Le premier mot de la réponse commence par la dernière lettre de la question.|« Tu aimes le sport ? » → « Toujours. »|Tes questions finissent où leurs réponses commencent.
+D|Les garçons disent la vérité, les filles mentent.|Chacun répond normalement, mais la moitié ment.|Compare deux groupes.
+D|On répond la vérité si l'enquêteur nous regarde dans les yeux, sinon on ment.|S'il lit ou regarde ailleurs, on ment.|Fais attention à toi.
+D|Plus la question est longue, plus la réponse est courte.|Une longue question donne « Non. », une courte donne un grand discours.|Change ta façon de poser.
+D|Chaque réponse contient un mot de la réponse du joueur précédent.|Tom dit « J'aime la mer. » Léa répond ensuite « Non, je préfère la mer au ski. »|Écoute la chaîne, pas chaque réponse.
+D|On répond comme si on était la personne assise en face.|Chacun parle à la place de celui d'en face.|Pose la même question à tout le monde.
+D|Ceux qui portent du noir répondent à l'envers.|Un « oui » en noir veut dire « non ».|Regarde les habits.
+D|On ne dit jamais la lettre « i ».|« Tu aimes les pâtes ? » → « J'adore. » et jamais « oui ».|Quelque chose manque dans leurs mots.
+D|Une réponse sur deux est vraie : vrai, faux, vrai, faux…|Le premier dit vrai, le deuxième ment, et ainsi de suite.|L'ordre compte.
