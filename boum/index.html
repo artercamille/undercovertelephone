@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0891b2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tablée">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tablée">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Tic Tac Boum · Tablée">
+<meta property="og:description" content="Trouve un mot, passe la bombe, et prie pour qu&#x27;elle n&#x27;explose pas chez toi. Jouable avec un seul téléphone pour toute la table, gratuit.">
+<meta property="og:image" content="https://artercamille.github.io/undercovertelephone/og/boum.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://artercamille.github.io/undercovertelephone/boum/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<script id="avph">function avPh(nm){try{if(!window.__ph)window.__ph=JSON.parse(localStorage.getItem("tablee_photos")||"{}");var u=window.__ph[nm];return u?";background:url("+u+") center/cover;color:transparent":""}catch(e){return""}}
+/* réglages généraux, appliqués avant l'affichage pour éviter tout clignotement */
+(function(){var R={son:1,vib:1,theme:"auto",taille:"m",calme:0,saison:1};try{Object.assign(R,JSON.parse(localStorage.getItem("tablee_reglages")||"{}"))}catch(e){}window.REG=R;
+window.applyReg=function(){var h=document.documentElement;if(R.theme==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",R.theme);h.setAttribute("data-taille",R.taille);h.classList.toggle("calme",!!R.calme)};applyReg();
+var A=window.AudioScheduledSourceNode&&AudioScheduledSourceNode.prototype;if(A){var st=A.start,sp=A.stop;A.start=function(){if(!R.son){this.__m=1;return}return st.apply(this,arguments)};A.stop=function(){if(this.__m)return;return sp.apply(this,arguments)}}})();
+</script>
+<title>Tic Tac Boum</title>
+<style>
+
+/* Tablée : un écran = un titre, une consigne, un bouton ; chaque jeu a sa couleur. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --surface-2: #e9e9ed;
+  --ink: #111114;
+  --muted: #6e6e76;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --civil: #16a34a;
+  --under: #e11d48;
+  --white: #71717a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e0e10; --surface: #1c1c20; --surface-2: #2a2a30; --ink: #f4f4f6; --muted: #9a9aa3; --accent: #ff6a33; --civil: #34c06a; --under: #fb5172; --white: #a1a1aa; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 17px; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+input { -webkit-user-select: text; user-select: text; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px;
+  padding-block: 26px 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.logo { text-align: center; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.logo i { font-style: normal; color: var(--accent); }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.12; text-align: center; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); margin-top: -10px; text-wrap: balance; }
+.label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pop { animation: pop .3s ease-out backwards; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0 } }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.btn { width: 100%; min-height: 60px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 1.2rem; font-weight: 600; transition: transform .08s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn.alt, .btn.soft { background: var(--surface); color: var(--ink); }
+.btn:disabled { opacity: .35; }
+.link { color: var(--muted); font-weight: 500; font-size: .95rem; padding: 10px; }
+.links { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+
+.box { background: var(--surface); border-radius: 18px; padding: 2px 16px; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 62px; }
+.line + .line { border-top: 1px solid var(--surface-2); }
+.line .name { flex: 1; font-weight: 600; }
+.line .name small { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); font-size: 1.3rem; font-weight: 600; }
+.step button:active { transform: scale(.9); }
+.step span { min-width: 54px; text-align: center; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.big { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.big .step { gap: 20px; }
+.big .step button { width: 56px; height: 56px; font-size: 1.7rem; background: var(--surface); }
+.big .step span.count { font-size: 4.2rem; font-weight: 700; min-width: 90px; line-height: 1; }
+.chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.chip { font-size: .88rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--surface); }
+.chip.civil { color: var(--civil); } .chip.undercover { color: var(--under); } .chip.white { color: var(--white); }
+
+/* cartes */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--accent); color: var(--accent-ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px;
+  animation: pop .3s ease-out backwards; transition: transform .1s; }
+.card .q { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.card .num { font-size: .8rem; font-weight: 600; opacity: .8; }
+.card:active { transform: scale(.95); }
+.card.taken { background: var(--surface); color: var(--muted); pointer-events: none; font-weight: 600; font-size: .95rem; text-align: center; overflow-wrap: anywhere; gap: 8px; }
+
+/* qui es-tu */
+input[type=text] { width: 100%; min-height: 58px; border-radius: 16px; border: 2px solid var(--surface-2); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 1.2rem; font-weight: 600; padding: 0 18px; }
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+input::placeholder { color: var(--muted); font-weight: 500; }
+.list { display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; }
+.list:empty { display: none; }
+.who { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 14px; text-align: left; }
+.who + .who { border-top: 1px solid var(--surface-2); }
+.who:active { background: var(--surface-2); }
+.who .t { flex: 1; min-width: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.who .t small { display: block; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.who .go { color: var(--muted); font-size: 1.3rem; }
+.who.new { background: var(--accent); color: var(--accent-ink); }
+.who.new .t small, .who.new .go { color: var(--accent-ink); opacity: .85; }
+.who.sel { background: var(--ink); color: var(--bg); }
+.who.sel .t small, .who.sel .n { color: var(--bg); opacity: .7; }
+.who .n { width: 20px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.av { --c: var(--accent); width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 1.05rem; }
+.av.dead { filter: grayscale(1); opacity: .5; }
+.av.xl { width: 84px; height: 84px; font-size: 2.2rem; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-size: .95rem; text-wrap: balance; }
+
+/* révélations */
+.reveal { background: var(--surface); border-radius: 24px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  animation: pop .3s ease-out backwards; }
+.word { font-size: 2.9rem; font-weight: 700; line-height: 1.05; text-wrap: balance; max-width: 100%; }
+.role { font-size: 2.9rem; font-weight: 700; line-height: 1; }
+.role.civil { color: var(--civil); } .role.undercover { color: var(--under); } .role.white { color: var(--white); }
+.hint { color: var(--muted); font-size: .98rem; text-wrap: balance; }
+.reveal input[type=text] { text-align: center; }
+
+/* fin + stats */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair > div { background: var(--surface); border-radius: 18px; padding: 14px 10px; text-align: center; }
+.pair b { display: block; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; margin-top: 2px; }
+.res { display: flex; align-items: center; gap: 10px; min-height: 60px; font-variant-numeric: tabular-nums; }
+.res + .res { border-top: 1px solid var(--surface-2); }
+.res .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.res .t small { display: block; font-size: .8rem; font-weight: 600; }
+.res.dead .t > span { color: var(--muted); }
+.res .g { font-weight: 700; color: var(--civil); min-width: 34px; text-align: right; }
+.res .win { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.r.civil { color: var(--civil); } .r.undercover { color: var(--under); } .r.white { color: var(--white); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+.tile b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+.bars { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.bar { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; }
+.bar .tr { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; border-radius: 99px; }
+.bar em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; }
+.rank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank.top { color: var(--accent); }
+.statcard { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+@keyframes fade { from { opacity: 0 } }
+.sheet > div { width: min(100%, 440px); background: var(--bg); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto;
+  animation: up .25s ease-out;
+  padding: 24px max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+@keyframes up { from { transform: translateY(40px) } }
+.rules p { margin: 0 0 10px; }
+.rules b { font-weight: 700; }
+/* ---- couche "juste milieu" : relief, dégradés, motif sur les cartes */
+:root { --accent-2: #ff2e63; --glow: rgba(255, 90, 31, .35); --shadow: 0 1px 2px rgba(20,20,30,.06), 0 8px 24px rgba(20,20,30,.08); --panel: #ffffff; --bg-2: #fff1ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; } }
+:root[data-theme="dark"] { --accent-2: #ff3d73; --glow: rgba(255, 106, 51, .3); --shadow: 0 8px 24px rgba(0,0,0,.45); --panel: #1c1c20; --bg-2: #22140f; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--bg-2), var(--bg) 60%) fixed, var(--bg); }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mark { width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; transform: rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 26px var(--glow); }
+.mark svg { width: 46px; height: 46px; }
+.logo { font-size: 2.7rem; }
+.logo i { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px var(--glow); }
+.btn.alt, .btn.soft { background: var(--panel); box-shadow: var(--shadow); }
+.btn:disabled { box-shadow: none; }
+.box, .list, .pair > div, .tile { background: var(--panel); box-shadow: var(--shadow); }
+.who + .who, .line + .line, .res + .res { border-top-color: var(--surface); }
+.step button { background: var(--surface); }
+.big .step button { background: var(--panel); box-shadow: var(--shadow); }
+.big .step span.count { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chip { background: var(--panel); box-shadow: var(--shadow); }
+.card { position: relative; overflow: hidden; border-radius: 18px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px var(--glow); }
+.card::before { content: ""; position: absolute; inset: 6px; border-radius: 13px; border: 2px solid rgba(255,255,255,.35); pointer-events: none; }
+.card .q { width: 54%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 2rem; }
+.card:nth-child(3n+1) { transform: rotate(-2deg); } .card:nth-child(3n) { transform: rotate(2deg); }
+.card:active { transform: scale(.94); }
+.card.taken { background: var(--panel); box-shadow: var(--shadow); transform: none; }
+.card.taken::before { border-color: var(--surface); }
+.av { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #ff2e63)); box-shadow: 0 3px 8px color-mix(in srgb, var(--c) 35%, transparent); }
+.who.new { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.who.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.who.sel .t small, .who.sel .n { color: #fff; }
+.reveal { background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; padding-top: 0; animation: flipIn .5s cubic-bezier(.2,1.2,.4,1) backwards; }
+@keyframes flipIn { from { transform: perspective(900px) rotateY(70deg); opacity: 0 } }
+.reveal::before { content: ""; display: block; align-self: stretch; height: 92px; margin: 0 -20px 4px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.reveal .av.xl { margin-top: -66px; box-shadow: 0 0 0 6px var(--panel), 0 8px 18px rgba(0,0,0,.18); }
+.reveal.civil { --band1: #22c55e; --band2: #0d9488; }
+.reveal.undercover { --band1: #f43f5e; --band2: #be123c; }
+.reveal.white { --band1: #a1a1aa; --band2: #52525b; }
+.reveal.wordcard .word { background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 60%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 4px; }
+.res .win { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile b { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.endhead { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: 24px; color: #fff; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(150deg, var(--band1, var(--accent)), var(--band2, var(--accent-2)));
+  box-shadow: var(--shadow); animation: pop .4s ease-out backwards; }
+.endhead.civils { --band1: #22c55e; --band2: #0d9488; } .endhead.imposteurs { --band1: #f43f5e; --band2: #be123c; } .endhead.white { --band1: #71717a; --band2: #3f3f46; }
+.endhead h2 { color: #fff; }
+.endhead .label { color: rgba(255,255,255,.85); }
+.sheet > div { background: var(--bg); }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---- Tic Tac Boum : rouge → orange */
+:root { --accent: #dc2626; --accent-2: #f97316; --glow: rgba(239, 68, 68, .28); --bg-2: #fff1ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #ef4444; --accent-2: #fb923c; --glow: rgba(239, 68, 68, .26); --bg-2: #210f0c; } }
+:root[data-theme="dark"] { --accent: #ef4444; --accent-2: #fb923c; --glow: rgba(239, 68, 68, .26); --bg-2: #210f0c; }
+body.live { background: radial-gradient(100% 70% at 50% 58%, #7f1d1d, #2a0808 70%, #160404) fixed !important; color: #fff; overflow: hidden; }
+body.live::before { opacity: 0; }
+body.live #app { padding-bottom: 14px; gap: 12px; min-height: 100vh; min-height: 100dvh; }
+.bz { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; color: #fff; text-align: center; touch-action: manipulation; border-radius: 26px; }
+.die { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 22px 10px; border-radius: 20px; font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: .04em; color: #fff; transform: rotate(-3deg); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), 0 12px 22px -10px rgba(0,0,0,.6); }
+.die small { font-size: .82rem; font-weight: 600; letter-spacing: 0; }
+.die.m0 { background: linear-gradient(150deg, #2563eb, #06b6d4); } .die.m1 { background: linear-gradient(150deg, #7c3aed, #db2777); } .die.m2 { background: linear-gradient(150deg, #dc2626, #f97316); } .die.th { background: linear-gradient(150deg, #059669, #65a30d); }
+.syl { font-size: clamp(4.4rem, 27vw, 7.4rem); font-weight: 700; line-height: .95; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 6px 0 rgba(0,0,0,.28); }
+.syl i { font-style: normal; opacity: .4; }
+.syl.long { font-size: 2.3rem; line-height: 1.1; text-transform: none; letter-spacing: 0; text-wrap: balance; padding: 0 6px; }
+.bomb { width: min(56vw, 30vh, 250px); aspect-ratio: 1; animation: bump .62s ease-in-out infinite; }
+.bomb svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 20px rgba(0,0,0,.5)); }
+.bomb.big { width: min(60vw, 240px); }
+@keyframes bump { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.05) rotate(2deg); } }
+.spark { transform-origin: 92px 14px; animation: spark .22s steps(2) infinite; } @keyframes spark { 50% { transform: rotate(38deg) scale(1.3); } }
+.holder { display: flex; align-items: center; gap: 12px; font-size: 1.9rem; font-weight: 700; line-height: 1; } .holder .av { width: 52px; height: 52px; font-size: 1.4rem; box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+.holder.in { animation: hin .22s cubic-bezier(.2, 1.4, .4, 1); } @keyframes hin { from { transform: translateX(46px); opacity: 0; } }
+.tapme { font-weight: 600; opacity: .85; font-size: 1.02rem; } .tapme b { font-weight: 700; }
+.lbar { display: flex; justify-content: center; gap: 8px; } .lbar button { min-height: 44px; padding: 0 16px; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff; font-weight: 600; font-size: .95rem; } .lbar button:disabled { opacity: .35; }
+.kab { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0 12%, #fde047 24%, #f97316 44%, rgba(220, 38, 38, .9) 62%, rgba(127, 29, 29, 0) 84%); animation: kab .75s ease-out forwards; }
+@keyframes kab { 0% { transform: scale(.1); opacity: 1; } 35% { transform: scale(2.4); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+.boomt { font-size: 4.2rem; font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.25); animation: boomt .5s cubic-bezier(.2, 1.8, .4, 1); } @keyframes boomt { from { transform: scale(.2) rotate(-14deg); } }
+.exw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .exw span { padding: 6px 14px; border-radius: 99px; background: var(--panel); box-shadow: var(--shadow); font-weight: 600; } .exw b { color: var(--accent); }
+.cardsn { display: inline-flex; gap: 3px; } .cardsn i { width: 11px; height: 16px; border-radius: 3px; background: linear-gradient(150deg, var(--accent), var(--accent-2)); }
+.fixer { justify-content: center; padding: 0; } .pchip.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+
+/* ---- éléments communs aux nouveaux jeux */
+.endhead.main { --band1: var(--accent); --band2: var(--accent-2); }
+.reveal.main { --band1: var(--accent); --band2: var(--accent-2); }
+.place-name { font-size: 2.2rem; font-weight: 700; line-height: 1.08; text-wrap: balance; max-width: 100%; }
+.teambox { background: var(--panel); box-shadow: var(--shadow); border-radius: 20px; overflow: hidden; }
+.teamhead { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; color: #fff; font-weight: 700; font-size: 1.1rem;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--band1, var(--accent)), var(--band2, var(--accent-2))); }
+.teamhead small { font-weight: 600; opacity: .9; font-size: .85rem; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.pchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .98rem; }
+.pchip .av { width: 30px; height: 30px; font-size: .85rem; }
+.pchip i { font-style: normal; color: var(--muted); font-size: 1.2rem; margin-left: 2px; }
+.pchip.add { padding: 0 16px; min-height: 38px; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--surface-2); }
+.res .tot { font-weight: 700; font-size: 1.25rem; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+.tdot { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--band1), var(--band2)); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .btn { font-size: 1.05rem; min-height: 56px; }
+.toggle { width: 100%; text-align: left; }
+.toggle .name { flex: 1; }
+.sw { width: 48px; height: 28px; border-radius: 99px; background: var(--surface-2); position: relative; transition: background .2s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.sw.on { background: var(--accent); } .sw.on::after { transform: translateX(20px); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; background: var(--surface); border-radius: 14px; padding: 4px; }
+.seg button { min-height: 44px; border-radius: 11px; font-weight: 600; color: var(--muted); padding: 0 6px; }
+.seg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 4px 12px var(--glow); }
+.rolebox { background: var(--surface); border-radius: 14px; padding: 10px 16px; font-weight: 600; }
+.rolebox small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.clock { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; }
+.clock b { font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clock.low b { background: none; color: var(--under); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .4 } }
+.clock .row { display: flex; gap: 8px; margin-top: 8px; }
+.clock .row button { padding: 8px 16px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: .95rem; }
+
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.endhead.imp { --band1: #334155; --band2: #0f172a; }
+.who .ans { font-size: 1.1rem; max-width: 50%; text-align: right; overflow-wrap: anywhere; }
+.res .g { font-weight: 700; color: var(--civil); min-width: 30px; text-align: right; }
+.rules p { margin: 0 0 10px; }
+
+</style>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../Fredoka.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { overscroll-behavior: none; }
+body.full { overflow: hidden; }
+.backmenu { align-self: flex-start; color: var(--muted); font-weight: 600; text-decoration: none; padding: 6px 2px; margin-bottom: -12px; }
+</style>
+<style id="polish">
+/* finition commune : fond d'ambiance, profondeur, transitions */
+:root { --line: rgba(20, 20, 30, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line: rgba(255, 255, 255, .07); } }
+:root[data-theme="dark"] { --line: rgba(255, 255, 255, .07); }
+body::before { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 38% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(50% 36% at 100% 6%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
+  animation: aurad 26s ease-in-out infinite alternate; }
+@keyframes aurad { to { transform: translate(4%, 3%) scale(1.06); } }
+#app.enter { animation: scrin .34s cubic-bezier(.2, 1, .3, 1); }
+@keyframes scrin { from { opacity: 0; translate: 0 16px; } }
+h2 { letter-spacing: -.01em; }
+.logo { letter-spacing: -.02em; }
+.brand .mark { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 16px 30px -10px var(--glow), 0 6px 12px -6px var(--glow);
+  animation: markin .7s cubic-bezier(.2, 1.4, .3, 1) backwards, markbob 4.5s 1s ease-in-out infinite alternate; }
+.brand .mark::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 55%); }
+@keyframes markin { from { scale: .5; opacity: 0; } }
+@keyframes markbob { to { translate: 0 -6px; } }
+.btn { position: relative; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 14px 26px -12px var(--glow), 0 5px 12px -6px var(--glow);
+  transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), box-shadow .2s, opacity .2s, filter .2s; }
+.btn:active { transform: translateY(2px) scale(.985); }
+.btn:not(.alt):not(.soft):not(:disabled)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%); transform: translateX(-120%); animation: btnshine 5s 1.4s ease-in-out infinite; }
+@keyframes btnshine { 30%, 100% { transform: translateX(120%); } }
+.btn.alt, .btn.soft { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:disabled { filter: grayscale(.55); opacity: .42; box-shadow: none; }
+.box, .list, .teambox, .reveal, .tile, .pair > div { border: 1px solid var(--line); }
+.endhead { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px var(--glow); }
+.endhead::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 48%); }
+.pchip { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1); }
+.pchip:active { transform: scale(.93); }
+.step button { transition: transform .14s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+input[type=text]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.sheet { background: rgba(8, 8, 14, .42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet > div { border-radius: 30px 30px 0 0; border-top: 1px solid var(--line); box-shadow: 0 -24px 60px -24px rgba(0, 0, 0, .4); animation: sheetup .42s cubic-bezier(.2, 1.15, .3, 1); }
+.sheet > div::before { content: ""; flex: none; align-self: center; width: 42px; height: 5px; border-radius: 3px; background: var(--surface-2); margin: -4px 0 0; }
+@keyframes sheetup { from { transform: translateY(100%); } }
+html #xq { background: color-mix(in srgb, var(--panel, var(--surface, #fff)) 78%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .14s; }
+html #xq:active { transform: scale(.92); }
+html #xq.sure { border-color: transparent; }
+.brand { position: relative; overflow: hidden; isolation: isolate; padding: 24px 16px 22px; border-radius: 28px; color: #fff; gap: 10px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(155deg, var(--accent), var(--accent-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .08), 0 22px 38px -20px var(--glow), 0 8px 18px -10px var(--glow);
+  animation: heroin .6s cubic-bezier(.2, 1.1, .3, 1) backwards; }
+.brand::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 50%); }
+@keyframes heroin { from { scale: .94; opacity: 0; } }
+.brand .mark { background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 12px 22px -10px rgba(0, 0, 0, .3); }
+.brand .mark::after { display: none; }
+.brand .logo { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .2), 0 1px 2px rgba(0, 0, 0, .12); }
+.brand .logo i { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: rgba(255, 255, 255, .94); }
+.brand .wm { position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; opacity: .16; transform: rotate(-14deg); z-index: -1; pointer-events: none; }
+.brand .wm.wl { right: auto; left: -40px; top: -46px; bottom: auto; width: 120px; height: 120px; opacity: .1; transform: rotate(16deg); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(hero) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, 1, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+.brand { view-transition-name: hero; }
+.vt .brand, .vt .brand .mark { animation: none; }
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .brand { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .08) 0 10px, transparent 10px 20px), linear-gradient(in oklch 155deg, var(--accent), var(--accent-2)); }
+}
+.reveal .av.xl { position: relative; }
+.reveal .av.xl::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--c, var(--accent)); opacity: 0; pointer-events: none;
+  animation: ring 2.2s .7s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ring { 0% { transform: scale(.92); opacity: .6; } 100% { transform: scale(1.75); opacity: 0; } }
+/* mode soirée : retour au classement */
+#sopill { position: fixed; z-index: 70; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 10px;
+  border-radius: 99px; font-weight: 600; font-size: .8rem; color: #fff; text-decoration: none; background: linear-gradient(135deg, #f59e0b, #9333ea); box-shadow: 0 8px 20px -8px rgba(147, 51, 234, .8); }
+#sopill svg { width: 16px; height: 16px; } #sopill b { padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.22); }
+@media (orientation: landscape) and (max-height: 500px) { #sopill { top: auto; bottom: 10px; right: 12px; } }
+</style>
+<style id="regcss">
+/* réglages généraux */
+html[data-taille="l"] { font-size: 112.5%; } html[data-taille="xl"] { font-size: 125%; }
+html[data-taille="l"] body, html[data-taille="xl"] body { font-size: 1.0625rem; }
+html.calme *, html.calme *::before, html.calme *::after { animation: none !important; transition: none !important; }
+#regb { position: absolute; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 20px); right: max(20px, calc((100vw - 440px) / 2 + 20px)); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line, rgba(127,127,127,.2)); background: var(--panel, #fff); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); cursor: pointer; padding: 0; }
+#regb[hidden] { display: none; } #regb svg { width: 21px; height: 21px; } #regb:active { transform: scale(.92); }
+.rgs { position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center; background: rgba(8,8,14,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rgs > div { width: min(100%, 460px); max-height: 92%; overflow-y: auto; background: var(--bg); color: var(--ink); border-radius: 30px 30px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px;
+  animation: rgup .32s cubic-bezier(.2, 1, .3, 1); }
+@keyframes rgup { from { transform: translateY(60%); opacity: 0; } }
+.rgs h2 { margin: 0; font-size: 1.6rem; text-align: center; }
+.rgs .rb { border-radius: 20px; padding: 2px 16px; background: var(--panel, var(--surface)); border: 1px solid var(--line, rgba(127,127,127,.2)); }
+.rgs .rl { display: flex; align-items: center; gap: 12px; min-height: 60px; width: 100%; padding: 8px 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rgs .rl + .rl { border-top: 1px solid var(--line, rgba(127,127,127,.2)); }
+.rgs .rl.col { flex-direction: column; align-items: stretch; gap: 8px; cursor: default; }
+.rgs .rn { flex: 1; font-weight: 600; } .rgs .rn small { display: block; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.rgs .rs { width: 50px; height: 30px; flex: none; border-radius: 99px; background: var(--surface-2, rgba(127,127,127,.3)); position: relative; transition: background .2s; }
+.rgs .rs::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.rgs .rl[aria-checked="true"] .rs { background: linear-gradient(135deg, var(--accent), var(--accent-2)); } .rgs .rl[aria-checked="true"] .rs::after { transform: translateX(20px); }
+.rgs .rg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); }
+.rgs .rg button { min-height: 42px; border: 0; border-radius: 11px; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+.rgs .rg button.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.rgs .rd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rgs .rk { min-height: 50px; border-radius: 16px; border: 1px solid var(--line, rgba(127,127,127,.2)); background: var(--panel, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.rgs .rk.main { border: 0; color: #fff; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.rgs .rk.del { grid-column: 1 / -1; color: var(--under, #e11d48); }
+.rgs .rm { text-align: center; font-weight: 600; font-size: .92rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sheet"></div>
+<script>
+// ---------- outils communs à tous les jeux Tablée
+const BODY = ["#3b5bff", "#ff5a1f", "#16a34a", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4f46e5", "#ea580c", "#0d9488"];
+const NAME_KEYS = ["auracover_poche5", "auraspy1", "auratime1", "auratete1", "auraloup2", "auraapero1", "tablee_milieu", "tablee_codes", "tablee_preferes", "tablee_artiste", "tablee_motcache", "tablee_piege", "tablee_mdp", "tablee_regle", "tablee_tabou", "tablee_burger", "tablee_chiffre", "tablee_crack", "tablee_classement", "tablee_topten", "tablee_devineuf", "tablee_justone", "tablee_timeline", "tablee_hitster", "tablee_blind", "tablee_tune", "tablee_famille", "tablee_zamours", "tablee_millions", "tablee_maillon", "tablee_drop", "tablee_roue", "tablee_soiree", "tablee_joueurs", "tablee_boum", "tablee_dessin", "tablee_gartic"];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function seedOf(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const av = (nm, cls = "") => `<span class="av ${cls}" style="--c:${BODY[seedOf(nm || "?") % BODY.length]}${avPh(nm)}" aria-hidden="true">${esc((nm.trim()[0] || "?").toUpperCase())}</span>`;
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = n => Math.random() * n | 0;
+function knownNames(own) {
+  const set = new Set(Object.keys(own || {}));
+  for (const k of NAME_KEYS) try { const c = JSON.parse(localStorage.getItem(k) || "{}"); for (const n of Object.keys(c.people || {})) set.add(n); } catch (e) {}
+  return [...set];
+}
+// liste « qui es-tu ? » : prénoms connus filtrés + « nouveau joueur »
+function nameList(q, exclude, people, act) {
+  const f = fold(q), all = knownNames(people), used = new Set(exclude);
+  const list = all.filter(n => !used.has(n) && fold(n).includes(f)).sort((a, b) => ((people[b] || {}).last || 0) - ((people[a] || {}).last || 0) || a.localeCompare(b)).slice(0, 30);
+  const exact = all.some(n => fold(n) === f) || [...used].some(n => fold(n) === f);
+  let h = list.map(n => `<button class="who" data-a="${act}" data-v="${esc(n)}">${av(n)}<span class="t">${esc(n)}</span><span class="go">＋</span></button>`).join("");
+  if (q.trim() && !exact) h = `<button class="who new" data-a="${act}" data-v="${esc(q.trim().slice(0, 16))}">${av(q.trim())}<span class="t">${esc(q.trim())}<small>Nouveau joueur</small></span><span class="go">＋</span></button>` + h;
+  return h || `<div class="empty">Écris un prénom, le jeu s'en souviendra.</div>`;
+}
+const exactName = (v, people) => knownNames(people).find(n => fold(n) === fold(v)) || v.slice(0, 16);
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let c = document.getElementById("fx"); if (!c) { c = document.createElement("canvas"); c.id = "fx"; document.body.appendChild(c); }
+  const x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 80, y: innerHeight * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: BODY[Math.random() * BODY.length | 0] }));
+  const t0 = performance.now(), W = innerWidth, H = innerHeight;
+  (function f(t) {
+    if (innerWidth !== W || innerHeight !== H) { c.width = c.width; return; }
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })(t0);
+}
+let wakeLock = null;
+async function wake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wake(); });
+const step = (act, val, cls = "") => `<div class="step"><button data-a="${act}" data-v="-1" aria-label="Moins">−</button><span class="${cls}">${val}</span><button data-a="${act}" data-v="1" aria-label="Plus">+</button></div>`;
+
+const SY = [["ten","012",0,"existence,contenu,attention|contenu,tente,entendu|entendu,tente,attention"],["ver","012",0,"anniversaire,ouverture,sauver|université,ouverture,anniversaire|anniversaire,arriver,université"],["tan","012",0,"distance,importante,instance|britannique,étant,assistance|britannique,constante,étant"],["ser","012",0,"penser,poser,imposer|désert,service,observer|penser,utiliser,laisser"],["per","012",0,"opération,expérience,espère|supérieur,perdu,personne|opération,période,personne"],["par","012",0,"disparu,épargne,répartition|parfait,parler,parole|départ,parmi,parler"],["man","012",0,"performance,maman,dimanche|manger,manuel,mandat|demande,manière,mandat"],["por","012",0,"comporte,aéroport,remporté|comporte,supporter,aéroport|aéroport,importe,comporte"],["tra","012",0,"retraite,contraire,extrait|contraire,centrale,administration|administration,transport,contraire"],["con","012",0,"garçon,économique,seconde|conseil,contre,économique|rencontre,confiance,économique"],["che","012",0,"chercher,recherche,marché|chemin,cheveux,acheter|chef,proche,recherche"],["cha","012",0,"échange,marchand,rachat|prochaine,chaque,chance|charge,prochaine,chambre"],["tri","012",0,"maîtrise,quatrième,patrimoine|quatrième,actrice,triste|triste,patrimoine,quatrième"],["out","012",0,"doute,soutien,partout|toute,écoute,coûte|outre,doute,soutien"],["ang","012",0,"échange,danger,mélange|changer,mélange,angle|échange,sang,langue"],["age","012",0,"image,pages,usage|partager,tragédie,voyager|image,visage,voyage"],["ail","012",0,"détail,maillot,travail|taille,aille,ailes|aille,détail,ailes"],["eur","012",0,"auteur,coeur,honneur|pleurer,majeure,heure|peur,valeur,directeur"],["ire","012",0,"direction,soirée,nécessaire|retirer,respirer,soirée|faire,soirée,histoire"],["ite","012",0,"droite,sécurité,réalité|dites,limiter,visiter|vite,petite,qualité"],["lan","012",0,"blanc,balance,mélange|langue,balance,mélange|plan,balance,lance"],["ran","012",0,"française,orange,garantie|étranger,orange,dérange|rang,écran,orange"],["res","012",0,"expression,impression,représente|impression,résultat,réseau|impression,après,réseau"],["mer","012",0,"fermer,aimer,américain|remercie,numéro,merveilleux|commerce,merci,aimer"],["tal","012",0,"capitale,occidentale,installer|pantalon,mentale,installer|italien,total,hôpital"],["gra","012",0,"photographe,programme,paragraphe|gratuit,grâce,grave|gras,grave,gratuit"],["pri","012",0,"entreprise,propriété,esprit|surprise,reprise,privé|propriété,prix,reprise"],["sal","12",1,"salle,salut,salaire|causalité,salaire,transversale"],["bal","012",1,"verbal,football,arbalète|balle,football,balance|baleine,balle,football"],["car","012",0,"autocar,lucarne,précarité|écart,carbone,incarne|écart,placard,carnet"],["mar","012",0,"homard,démarche,remarque|mariage,démarche,remarque|démarche,marre,marge"],["fer","012",0,"inférieur,référence,offert|préfère,conférence,transfert|offert,transfert,fera"],["bou","012",0,"bambou,aboutir,débouché|debout,bouquet,bouger|bouche,bouger,debout"],["rou","012",0,"déroule,autoroute,approuvé|groupe,route,rouler|retrouver,trouve,roux"],["pou","012",0,"épouse,repousser,ampoule|repousser,pouvoir,poudre|pousse,pouce,poubelle"],["tou","012",0,"entourage,détour,retour|retour,toute,touche|tout,autour,retour"],["cou","012",0,"acoustique,coucou,recourir|coûte,couverture,écoute|coucher,coût,cours"],["ron","012",0,"couronne,chronique,trône|affronter,couronne,chronique|front,patron,chronique"],["ton","012",0,"bouton,canton,coton|tonton,tondeuse,piétonne|carton,coton,béton"],["mon","012",0,"démontrer,surmonter,poumon|remonter,harmonie,montre|cérémonie,monde,harmonie"],["lon","012",0,"selon,volonté,pantalon|prolonger,volonté,involontaire|volonté,pantalon,ballon"],["son","012",0,"maison,liaison,comparaison|songe,raisonnable,sonne|saison,chanson,sondage"],["vin","012",1,"invincible,alvin,échevin|deviner,vinaigre,divine|divine,vint,deviner"],["lin","012",1,"alinéa,délinquance,déclin|délinquance,sterling,alinéa|linguistique,moulin,malin"],["tin","012",0,"scrutin,matin,destination|marketing,instinct,matinée|routine,bulletin,marketing"],["pin","012",1,"épingle,opinion,copine|pépinière,copine,shopping|sapin,shopping,opinion"],["fin","012",1,"raffiné,briefing,définition|confiné,finir,redéfinir|finale,afin,fini"],["min","012",0,"terminé,chemin,administration|mines,déterminer,ministre|gamin,minute,chemin"],["ble","012",0,"problème,semble,ensemble|faiblesse,assemblée,problème|double,ensemble,impossible"],["tre","012",0,"notre,votre,mettre|rentrer,trésor,montrer|très,contre,mettre"],["vre","012",1,"livre,suivre,ouvre|ivresse,livrer,recouvrer|ouvre,découvre,couvre"],["cre","012",0,"mercredi,consacré,discret|secret,crédit,créée|sacré,mercredi,décret"],["eau","012",0,"château,tableau,nouveau|bureaux,beaucoup,niveaux|beaucoup,bureau,tableau"],["ill","012",0,"ville,juillet,taille|fille,famille,conseiller|famille,ville,bataille"],["oir","012",0,"pouvoir,avoir,territoire|boire,victoire,voire|noir,croire,histoire"],["eil","012",0,"soleil,pareil,conseil|oreille,accueillir,vieille|accueil,conseil,surveillance"],["oup","012",1,"soupe,troupe,poupée|regroupe,découpage,loups|troupe,coup,poupée"],["ach","012",0,"coach,cache,arracher|acheter,achète,tâche|sache,achète,acheter"],["ech","012",0,"empêcher,recherche,réfléchir|sèche,empêcher,recherche|empêcher,technique,échange"],["och","012",1,"poche,reproche,proche|cochon,proche,cloche|roche,reproche,cloche"],["uch","012",1,"gauche,duchesse,mouche|mouche,bouche,touche|cauchemar,coucher,duchesse"],["ard","012",0,"hasard,jardin,égard|sauvegarde,fardeau,regarde|garde,hasard,retard"],["art","012",0,"plupart,quartier,répartition|charte,quartier,répartition|charte,quartier,article"],["ort","012",0,"sortir,porte,effort|rapporte,apporter,sortir|transport,effort,fort"],["ien","012",0,"bientôt,combien,expérience|canadienne,expérience,vient|combien,lien,soutien"],["ion","012",0,"population,région,attention|régional,international,mentionné|région,situation,action"],["ain","012",0,"certain,américain,mains|domaine,certaine,chaîne|semaine,certain,ainsi"],["oin","012",1,"joint,rejoindre,point|point,soins,patrimoine|point,témoin,soin"],["gne","012",0,"montagne,seigneur,règne|signer,seigneur,désigner|gagner,ligne,règne"],["ouc","012",1,"coucher,douce,louche|touche,pouce,louche|pouce,louche,bouche"],["ouv","012",0,"pouvoir,retrouver,nouvelle|nouvelle,pouvoir,ouvrir|nouvelle,ouverture,ouvrir"],["ram","012",1,"caramel,drame,panorama|ramène,drame,pyramide|céramique,pyramide,grammaire"],["cap","12",1,"capsule,capuche,capture|capsule,capable,caprice"],["tab","012",0,"véritable,portable,établir|rétablir,portable,établir|portable,rétablir,stable"],["cal","012",0,"musicale,radical,syndicale|fiscale,locale,escalier|calendrier,fiscale,local"],["pal","12",1,"palpable,palace,principale|principal,municipal,pallier"],["rap","012",0,"géographique,rattraper,attraper|rattraper,rapport,frappe|géographique,frappe,rapide"],["pat","012",0,"préoccupation,émancipation,sympathique|pâtes,patron,patience|occupation,spatiale,patron"],["bat","012",1,"perturbation,abattu,combat|bâton,célibataire,bâtir|bâtir,combat,abattu"],["bar","012",1,"barbarie,embarquer,débarrasser|baron,débarrasser,embarquer|bombardier,barre,barème"],["gar","012",1,"regarde,bulgare,sauvegarde|égard,garçon,garantie|gars,garde,regarde"],["pla","012",0,"applaudir,implantation,replacer|remplacer,plastique,plaisir|remplacer,plastique,plaisir"],["pre","012",0,"représente,après,apprendre|prendre,présente,comprendre|près,présente,impression"],["pro","012",0,"reproduction,copropriété,éprouve|programme,propre,projet|province,propre,produit"],["pru","12",1,"prudence,prune,jurisprudence|prudence,imprudence,emprunter"],["bra","012",1,"cobra,célébration,vibration|bravo,bracelet,embrasser|embrasser,librairie,bracelet"],["bri","012",1,"cambriolage,célébrité,cabriolet|britannique,brise,hybride|rubrique,britannique,hybride"],["cri","012",0,"discrimination,prescription,écrit|inscrit,décrit,crime|critique,décrit,crier"],["cro","012",1,"incroyable,surcroît,micro|accroître,croyait,incroyable|incroyable,surcroît,crois"],["cra","012",1,"écran,aristocratie,scratch|cracher,craquer,écran|démocratie,crayon,lucratif"],["dra","012",1,"prendra,viendra,cathédrale|hydraulique,faudrait,cathédrale|faudra,drapeau,cathédrale"],["dre","012",0,"attendre,rendre,prendre|adrénaline,redresser,encadrer|perdre,cadre,ordre"],["fra","012",1,"infrastructure,rafraîchir,offrait|française,frappe,fraternité|fraude,fraîche,infrastructure"],["fri","12",1,"frise,réfrigérateur,dentifrice|africaine,frise,fric"],["fro","012",1,"effroyable,affronter,confrontation|fromage,frôle,frotter|frôle,froid,confrontation"],["gri","12",1,"griffe,grise,intégrité|maigrir,chagrin,gris"],["gro","12",1,"regroupe,grosse,agronomique|regroupe,agronomique,gros"],["tro","012",0,"étroite,catastrophe,pétrole|patron,trompe,contrôle|trouve,patron,trop"],["tru","012",1,"destruction,reconstruction,monstrueux|détruire,structure,monstrueux|construction,destruction,truc"],["vis","012",0,"audiovisuel,télévision,prévision|visite,télévision,visage|télévision,vise,révision"],["vie","012",0,"survie,clavier,janvier|interview,olivier,vieux|interview,envie,janvier"],["vol","012",1,"évolution,dévolu,révolution|évolution,voltaire,bénévole|volé,révolution,volume"],["vel","012",1,"nouvelle,révélé,révèle|renouveler,cervelle,chevelure|vélo,nouvelle,cervelle"],["mot","12",1,"locomotive,promotion,motard|locomotive,motif,motard"],["pot","012",1,"apôtre,compote,capot|hypothèse,apothéose,papoter|pote,capot,hypothèse"],["pos","012",0,"déposer,exposition,suppose|possible,poste,position|poste,position,disposition"],["ros","012",1,"érosion,carrosserie,brosse|prospérité,érosion,cross|brosse,cross,rosa"],["cos","2",1,"cosse,viscosité,costume"],["col","012",0,"récolte,décollage,protocole|collection,protocole,colère|chocolat,colère,colonel"],["sol","012",1,"absolue,insolite,boussole|solution,soldat,résolution|soleil,solide,résolution"],["rol","012",1,"drôle,astrologie,parole|astrologie,prolonger,pétrole|casserole,troll,pétrole"],["pil","012",1,"compilation,épilepsie,papillon|gaspillage,compilation,pilier|pilier,pilule,pile"],["fil","012",1,"téléfilm,affilée,défilé|filet,infiltration,affilée|film,défilé,profil"],["mil","012",1,"assimilation,similaire,famille|humilité,assimilation,similaire|mille,miles,humilité"],["sil","012",1,"brésilien,désillusion,résiliation|silence,sillage,basilique|missile,fusil,silence"],["til","012",1,"utiliser,outil,hostile|hostile,artillerie,bastille|échantillon,textile,artillerie"],["vil","012",1,"pavillon,privilège,civile|civile,ville,privilège|civile,vilaine,vaudeville"],["vit","012",1,"gravité,exclusivité,créativité|vital,éviter,gravité|éviter,vital,activité"],["lit","012",0,"politique,militaire,possibilité|militaire,personnalité,politique|littérature,conflit,réalité"],["dit","012",0,"expédition,tradition,audition|humidité,condition,interdite|tradition,dites,interdit"],["rit","012",0,"majorité,autorité,sécurité|sécurité,mérite,britannique|sécurité,territoire,autorité"],["bit","012",1,"ambition,prohibition,habitude|débiteur,bitume,ambition|arbitre,bits,cohabitation"],["nit","012",1,"définition,dignité,opportunité|sanitaire,éternité,dignité|humanité,définition,réunit"],["mis","012",0,"commission,remise,chemise|démission,chemise,misère|misère,remise,émission"],["pis","2",1,"tapis,piste,piscine"],["ris","012",0,"surprise,paris,prise|reprise,triste,tourisme|crise,pris,reprise"],["lis","012",0,"colis,journaliste,église|spécialiste,église,socialiste|église,réalisé,journaliste"],["plu","12",1,"plupart,pluriel,parapluie|plutôt,plume,plus"],["flu","012",1,"influence,reflux,enflure|fluide,influence,flûte|affluence,flûte,enflure"],["glo","12",1,"glorieux,global,glossaire|anglophone,glossaire,agglomération"],["flo","12",1,"floue,flotte,renflouer|flop,flore,renflouer"],["fla","12",1,"flanc,enflammer,flatteur|flagrante,flacon,camouflage"],["gla","12",1,"glaçage,anglaise,glaive|sanglante,glauque,glaive"],["cla","012",0,"déclaration,esclave,réclame|claque,clause,réclame|réclame,déclaration,clavier"],["clo","12",1,"clown,clope,encyclopédie|clore,clope,cyclone"],["bla","012",1,"ablation,vraisemblable,ressemblait|black,blason,assemblage|ressemblait,doublage,black"],["blo","12",1,"blonde,houblon,éblouissante|blouse,houblon,débloquer"],["dan","012",1,"condescendance,vidange,abondance|descendance,danger,danse|dépendance,tendance,correspondance"],["den","012",0,"précédente,identité,présidentielle|dénonce,résidence,précédente|dénonce,occidentale,présidentielle"],["din","012",1,"jardin,building,ordinateur|dîner,jardinier,cardinal|extraordinaire,dingue,building"],["don","012",0,"brandon,randonnée,bidon|randonnée,redonner,pardonne|abandonné,donc,ordonnance"],["dur","12",1,"durée,durer,endurance|durée,verdure,procédure"],["dou","12",1,"douce,doute,double|douce,doute,douane"],["cad","012",1,"escadron,rocade,décadence|encadré,façade,académie|arcade,encadré,façade"],["rad","012",1,"traduction,éradiquer,parade|grade,éradiquer,dégradation|contradiction,camarade,éradiquer"],["lad","012",1,"salade,rigolade,escalade|ballade,balade,ladite|lady,salade,accolade"],["mal","012",1,"anomalie,maximale,normal|mâles,malgré,maximale|mali,animal,mâle"],["mel","012",1,"améliorer,semelle,caramel|mêlée,melon,mélange|améliorer,mélange,caramel"],["mol","12",1,"homologue,molle,étymologie|molette,épistémologie,molécule"],["mul","012",1,"dissimuler,cumul,promulgation|émulation,accumulation,formule|cumul,stimuler,accumulation"],["rem","012",0,"suprême,trembler,cérémonie|premier,extrême,remplacer|remise,remettre,crème"],["sem","012",0,"assemblée,dissémination,rassembler|ressemble,rassembler,séminaire|semaine,rassembler,assemblée"],["lem","012",0,"élémentaire,flemme,polémique|supplémentaire,élémentaire,polémique|supplémentaire,polémique,complémentaire"],["tem","012",0,"écosystème,baptême,épistémologie|système,écosystème,départemental|téméraire,témoin,septembre"],["som","12",1,"insomnie,sombre,assomption|chromosome,insomnie,assomption"],["tom","012",1,"retomber,automne,fantôme|retomber,tomate,atomique|atomique,tome,automne"],["com","012",0,"incompréhensible,décompte,vicomte|compte,comte,comité|récompense,comte,accompagné"],["rom","012",0,"corrompu,fromage,interrompre|interrompre,fromage,corrompu|interrompre,syndrome,corrompu"],["dom","12",1,"endommagé,domicile,abdomen|domestique,abdomen,dommage"],["cam","12",1,"caméra,camarade,campagne|cambriolage,camarade,came"],["lam","012",1,"islamiste,flamme,clame|réclame,flamme,inflammation|lama,blâme,lame"],["jou","012",1,"séjour,ajouter,rajouter|jouir,jours,ajouter|séjour,bonjour,rajouter"],["jet","012",1,"objet,rejet,projet|jetait,jetée,sujette|sujet,rejet,trajet"],["ges","02",0,"tiges,gages,juges|juges,âgés,anges"],["gen","012",0,"légende,ingénieur,intelligence|agence,ingénieur,général|gentil,agence,génie"],["ger","012",0,"léger,étranger,danger|dangereux,suggère,gérer|juger,protéger,danger"],["rag","012",1,"encourager,entourage,dragon|tirage,encourager,garage|encourager,ouvrage,courage"],["nag","012",1,"déménager,manager,ménage|voisinage,ménage,déménager|manager,tournage,déménager"],["lag","012",1,"maquillage,plage,recyclage|assemblage,plage,village|maquillage,emballage,recyclage"],["sag","012",1,"passage,visage,paysage|paysage,visage,message|apprentissage,saga,envisager"],["vag","12",1,"rivage,vagabond,lavage|élevage,sauvage,rivage"],["rog","012",1,"abrogation,dérogation,rétrograde|dérogation,rétrograde,programme|rétrograde,programme,dérogation"],["log","012",0,"sociologie,psychologique,idéologie|logique,psychologique,sociologie|écologique,logique,logo"],["igu","012",1,"ambiguïté,aiguille,configuration|figure,aiguille,fatigue|aiguille,ambiguïté,rigueur"],["ogu","012",1,"analogue,homologue,sociologue|dialogue,psychologue,homologue|vogue,synagogue,sociologue"],["egu","012",1,"irrégulière,légume,déguisé|collègue,irrégulière,régulière|relégué,déguisé,irrégulière"],["aug","12",1,"jauge,auguste,augmentation|auguste,jauge,auge"],["ouf","012",1,"touffe,étouffer,camouflage|touffe,camouflage,bouffon|étouffer,loufoque,souffle"],["uff","012",1,"souffle,réchauffer,bouffon|gouffre,souffle,réchauffer|insuffisance,chauffeur,buffet"],["iff","012",1,"coiffure,rediffusion,difficile|griffe,coiffure,déchiffrer|griffe,indifférence,coiffure"],["aff","12",1,"affiche,graffiti,gaffe|affluence,affût,raffiné"],["off","12",1,"offert,étoffe,coffre|officiel,offre,coffre"],["eff","12",1,"chefferie,effusion,effrayé|effusion,chefferie,effrayé"],["oiss","012",1,"angoisse,paroisse,moisson|moisson,poisson,paroisse|boisson,décroissance,froisser"],["uir","012",1,"conduire,séduire,reproduire|introduire,traduire,conduire|produire,fuir,conduire"],["uit","012",0,"quitter,bruit,ensuite|gratuite,suite,fuite|ensuite,produit,huit"],["sui","12",1,"poursuivre,suite,essuie|suicidaire,ensuite,suivre"],["cui","12",1,"biscuit,cuisine,cuillère|cuit,cuivre,biscuit"],["pui","12",1,"appuie,puisque,inépuisable|épuisé,appui,impuissance"],["rui","012",1,"détruire,construire,fruit|ruine,détruire,bruit|détruire,fruit,truite"],["qui","012",0,"maquillage,liquide,mannequin|équipe,quinze,inquiète|inquiète,liquide,tranquille"],["que","012",0,"quelque,presque,laquelle|laquelle,expliquer,quelque|chaque,question,politique"],["qua","012",0,"square,expliquait,équation|quasi,quartier,quatre|remarquable,quatre,cinquante"],["equ","012",0,"fréquence,lequel,séquence|évêque,séquence,fréquence|séquence,fréquence,évêque"],["iqu","012",0,"économique,technique,pratique|république,technique,économique|pratique,musique,économique"],["phi","012",1,"dauphin,philosophie,catastrophique|graphique,philosophie,dauphin|biographie,démographique,graphique"],["pho","012",1,"métaphore,phosphore,francophone|métaphore,anglophone,phoenix|phobie,phoenix,symphonie"],["pha","12",1,"asphalte,phalange,phase|alpha,phalange,pharmacie"],["isme","02",0,"réalisme,mécanisme,journalisme|urbanisme,organisme,capitalisme"],["aire","012",0,"militaire,secrétaire,maire|éclairer,aires,blaireau|faire,affaire,anniversaire"],["ette","012",0,"mette,dette,nette|betterave,regretter,billetterie|regrette,recette,nette"],["elle","012",0,"laquelle,rappelle,nouvelle|intellectuelle,appellera,rappellera|celle,rappelle,elle"],["esse","012",0,"blessé,jeunesse,professeur|intéresser,successeur,ressemble|intéresse,essentiel,jeunesse"],["anc","012",0,"française,blanc,puissance|dimanche,connaissance,puissance|puissance,confiance,française"],["enc","012",0,"rencontre,commence,référence|différence,expérience,science|absence,commence,expérience"],["onc","012",0,"enfoncer,concerne,conçu|renoncer,prononcé,réconciliation|renoncer,conçu,donc"],["inc","012",0,"vaincre,convaincre,distinction|distinction,incroyable,inconnu|incroyable,convaincre,principe"],["ant","012",0,"davantage,santé,suivante|suivante,chanteur,plante|tant,avant,ayant"],["ent","012",0,"représente,vient,rentrer|entendu,représente,attention|entendu,centre,attention"],["ont","012",0,"montre,honte,rencontre|honte,raconte,montre|front,volonté,pont"],["int","012",0,"ceinture,crainte,joint|pointe,atteinte,intérêt|peinture,introduction,intérêt"],["ans","012",0,"jeans,expansion,intransigeance|retransmission,danse,chanson|anse,pans,dans"],["ens","012",0,"dimension,tension,immense|sensible,défense,dimension|défense,ensuite,liens"],["omb","012",0,"tomber,nombre,zombie|zombie,tomber,combien|combien,bombe,tomber"],["amb","012",1,"chambre,hamburger,bambou|chambre,ambulance,jambe|flambeau,ambulance,jambe"],["emb","012",0,"rembourser,ressemble,semble|semble,ensemble,membre|septembre,novembre,rembourser"],["omp","012",0,"récompense,trompe,incompréhensible|incompréhensible,accompagné,trompe|pompe,incompréhensible,accompagné"],["amp","012",1,"campagne,vampire,rampe|amphithéâtre,lampe,vampire|campagne,amphithéâtre,champ"],["emp","012",0,"rédemption,contemporain,trempé|temps,emploi,empereur|remplacer,emploi,empêcher"],["imp","12",0,"impression,impulsion,grimper|impôt,simple,impact"],["ond","012",0,"profondeur,conduit,correspond|répondre,ronde,ondes|correspond,monde,fond"],["and","012",0,"bande,demande,commande|commande,demande,mandat|bande,quand,commande"],["end","012",0,"rendre,prendre,apprendre|comprendre,apprendre,tendance|vendredi,comprendre,tendance"],["ind","012",0,"blindé,rejoindre,plaindre|industrie,plaindre,joindre|rejoindre,indique,atteindre"],["eng","12",1,"englobe,engrenage,engagé|challenge,engrenage,englobe"],["ong","012",1,"éponge,mensonge,ronge|longue,congé,allongé|plongée,ongle,long"],["ing","012",1,"parking,vingt,singe|vingt,singe,distingue|parking,linguistique,marketing"],["ule","012",0,"seule,foule,véhicule|circuler,couleur,boulevard|véhicule,gueule,couleur"],["ula","012",0,"manipulation,annulation,population|cellulaire,manipulation,vocabulaire|annulation,cellulaire,voulait"],["ume","012",0,"fumer,résumé,royaume|assumer,humeur,documentaire|royaume,assumer,fumée"],["una","12",1,"unanimité,communauté,jaunâtre|punaise,jaunâtre,tsunami"],["uni","012",0,"municipal,junior,punir|communication,opportunité,unique|réunion,unis,uniforme"],["une","012",1,"aucune,jaune,chacune|lunette,brunet,déjeuner|commune,lune,déjeuner"],["oui","012",1,"brouillard,réjouir,patrouille|patrouille,bouillon,mouillé|brouillard,mouillé,réjouir"],["ouil","012",1,"brouillard,débrouiller,patrouille|fouille,brouillard,mouillé|fouille,patrouille,rouille"],["aill","012",0,"failli,bataille,détaillé|détaillé,maillot,aille|taille,aille,failli"],["eill","012",0,"meilleur,vieille,bouteille|accueillir,conseiller,surveillance|oreille,meilleur,accueillir"],["agn","012",1,"diagnostic,montagne,espagnol|compagnie,champagne,gagner|accompagné,gagner,compagnie"],["ign","012",0,"digne,design,soigner|enseigne,mignon,ligne|digne,design,témoignage"],["ess","012",0,"professeur,jeunesse,message|presse,vitesse,professeur|professeur,expression,presse"],["iss","012",0,"mission,croissance,commission|naissance,mission,croissance|laisse,commission,connaissance"],["oss","012",1,"grosse,brosse,gosse|gosse,brosse,grosse|grosse,cross,brosse"],["uss","012",1,"discussion,fausse,pousse|aussi,repousser,pousse|discussion,hausse,fausse"],["ass","012",0,"basse,ambassadeur,classe|association,assemblée,assurer|fasse,passe,assurer"],["abl","012",0,"responsable,établir,agréable|établir,table,incroyable|capable,établir,véritable"],["ibl","012",0,"cible,horrible,possible|horrible,faible,terrible|faible,possible,terrible"],["obl","12",1,"obligé,noble,ignoble|problème,noble,obligé"],["ubl","012",1,"inoubliable,double,meuble|double,sublime,public|double,oublier,sublime"],["arb","12",1,"carbone,arbuste,arbre|marbre,arbre,charbon"],["erb","012",1,"herbe,verbe,proverbe|derby,serbe,superbe|derby,herbe,superbe"],["arc","012",0,"parce,garçon,supermarché|supermarché,hiérarchie,farce|démarche,monarchie,farce"],["erc","012",0,"perception,cercle,merci|chercher,exercice,perception|merci,exercice,chercher"],["orc","012",1,"porcelaine,morceaux,divorce|torche,sorcière,divorce|orchestre,force,sorcière"],["erd","012",1,"sacerdoce,emmerder,perdu|interdit,verdict,emmerder|interdit,overdose,verdict"],["ord","012",0,"corde,record,désaccord|ordonnance,coordination,ordinateur|ordre,nord,ordinateur"],["arg","012",1,"surcharge,épargne,recharge|argile,large,argumentation|décharge,argentin,épargne"],["erg","012",1,"convergence,allergique,émergence|envergure,auberge,berger|émergence,auberge,envergure"],["org","12",1,"organisation,borgne,géorgien|forge,organisation,regorge"],["urg","012",1,"métallurgie,liturgie,bourg|fourgon,métallurgie,purge|métallurgie,purge,hamburger"],["arn","012",1,"incarne,carnet,acharné|garnison,incarne,lucarne|charnière,carnet,lucarne"],["ern","012",0,"internet,éternel,dernier|alternative,internet,externe|gouverneur,maternelle,externe"],["orn","012",1,"pornographique,corne,capricorne|licorne,ornée,pornographique|licorne,corne,orne"],["urn","012",1,"journée,détourner,tourner|contourner,retourner,détourner|surnom,contourner,nocturne"],["arr","012",0,"bizarre,barre,narration|marre,débarrasser,barre|barre,arrestation,arracher"],["err","012",0,"interroger,terre,serre|interroger,pierre,serre|ferroviaire,erreur,guerre"],["orr","012",1,"torride,lorrain,hémorragie|torride,incorrect,correspond|horreur,lorrain,torride"],["irr","12",1,"irruption,irrationnel,irresponsable|irruption,irrésistible,irrationnel"],["urr","012",1,"résurrection,insurrection,bourré|courrier,beurre,insurrection|bourré,concurrence,beurre"],["ect","012",0,"direction,protection,respect|lecture,direction,spectacle|respect,direction,spectacle"],["act","012",0,"facteur,réaction,contact|actrice,actuel,réaction|action,contact,rédaction"],["ict","012",1,"juridiction,interdiction,district|bénédiction,contradiction,dictionnaire|victoire,strict,conviction"],["uct","012",1,"construction,conducteur,introduction|réduction,instruction,structure|production,destruction,introduction"],["ept","012",1,"concept,accepter,perception|déception,perception,septembre|accepter,concept,perception"],["apt","012",1,"adaptation,rebaptisé,inapte|adaptation,capture,aptes|réadaptation,rapt,baptême"],["opt","12",1,"option,opter,hélicoptère|opté,opter,adopté"],["ist","012",0,"histoire,administration,journaliste|histoire,triste,artiste|existe,ministre,histoire"],["est","012",0,"gestion,reste,déteste|destination,gestion,reste|gestion,festival,question"],["ost","012",1,"prostituée,diagnostic,booster|costume,pronostic,poste|nostalgie,booster,poste"],["ust","012",1,"illustre,combustion,frustration|illustre,austérité,moustache|industrie,illustre,frustration"],["ast","012",1,"pasteur,plastique,vaste|désastre,plastique,fantastique|plastique,désastre,monastère"],["yst","012",1,"psychanalyste,analyste,système|hystérique,analyste,système|système,écosystème,mystère"],["ex","012",0,"connexion,contexte,complexe|extérieur,contexte,extrême|explique,existe,extrême"],["exa","12",1,"indexation,exaspération,hexagone|exaspération,exagéré,indexation"],["exp","12",0,"expression,expulsion,expert|exposition,inexplicable,explique"],["exc","12",1,"excès,excuse,excéder|exception,excité,excommunication"],["ext","12",1,"extérieur,extorsion,texte|extension,extrême,extase"],["lav","12",1,"slave,clavier,lavoir|lavé,enclave,esclave"],["rav","012",1,"contravention,entrave,télétravail|aggraver,caravane,contravention|grave,travail,aggraver"],["sav","12",1,"saveur,désavantage,savoir|mésaventure,savoir,savait"],["lev","012",1,"soulever,enlève,boulevard|relève,enlève,enlever|lève,enlever,boulevard"],["rev","012",0,"entrevue,brevet,prévu|revoir,rêves,révolution|revanche,revenir,grève"],["ouve","012",0,"nouvelle,trouve,approuvé|ouverture,prouver,découverte|souvenir,gouverneur,couverture"],["ouvr","012",1,"couvre,recouvre,découvrir|découvrir,couvre,ouvrir|découvrir,ouvrir,couvre"],["ivr","012",1,"revivre,délivrer,vivre|vivre,cuivre,livre|revivre,vivre,livre"],["evr","012",1,"lièvre,recevra,devrait|devrait,lèvre,fièvre|février,fièvre,lièvre"],["uv","012",0,"retrouver,trouve,pauvre|trouve,pouvoir,mauvaise|pauvre,ouverture,nouvelle"],["ouss","012",1,"mousse,brousse,repousser|rousseau,trousse,boussole|mousse,rousseau,trousse"],["aus","012",1,"cause,chaussée,fausse|cause,aussi,austérité|chaussée,aussi,clause"],["aud","012",1,"émeraude,vaudrait,applaudir|chaude,audace,faudra|applaudir,audience,vaudrait"],["aut","012",0,"défaut,communauté,sauter|nouveauté,beauté,auteur|haut,communauté,autre"],["auv","012",1,"mauvaise,fauve,chauve|fauve,mauvaise,sauver|sauver,fauve,pauvre"],["eut","012",1,"meute,réutiliser,pharmaceutique|feutre,pharmaceutique,thérapeutique|émeute,promeut,pharmaceutique"],["eux","02",0,"nombreux,cheveux,religieux|yeux,jeux,peux"],["ieu","012",0,"monsieur,sérieux,mieux|religieux,vieux,intérieur|supérieur,vieux,dieu"],["oie","02",1,"envoie,renvoie,emploie|proie,voie,déploie"],["voy","012",1,"envoyer,renvoyer,prévoyait|savoyard,voyelle,voyage|voyelle,envoyer,renvoyer"],["roy","12",1,"broyer,royaume,effroyable|octroyer,incroyable,broyer"],["ray","12",1,"embrayage,crayon,attrayante|enrayer,frayeur,rayer"],["pay","12",1,"paysage,payer,payante|payer,payé,pays"],["hor","12",1,"short,phosphore,horreur|horaire,métaphore,horloge"],["hab","12",1,"alphabet,inhabituel,irréprochable|intouchable,inhabituel,déshabiller"],["hum","12",1,"humide,inhumain,humeur|posthume,inhumain,humble"],["heu","012",1,"bonheur,déclencheur,fraîcheur|bonheur,rocheux,déclencheur|bienheureux,déclencheur,chercheur"],["hot","12",1,"hôtel,psychothérapie,dichotomie|cachot,manchot,photo"],["hai","012",1,"cherchait,chaîne,souhaite|marchait,cherchait,chaîne|prochaine,enchaîné,chaîne"],["jus","12",1,"juste,majuscule,ajuster|ajuster,juste,jusque"],["jur","12",1,"jurer,jurassique,jurés|jury,jure,injure"],["aj","012",1,"rajouter,majuscule,rajeunir|rajeunir,trajet,ajuster|majuscule,majorité,rajouter"]];   // [syllabe, dés possibles (0 pas au début, 1 pas à la fin, 2 partout), 0 facile / 1 corsée, exemples par dé]
+const TH = ["Dans une salle de bain", "Dans un frigo", "Dans un sac à main", "Dans une trousse", "À la plage", "Dans un aéroport", "Dans une boîte de nuit", "À la fête foraine", "Dans un hôpital", "Dans une cuisine", "Dans un garage", "Au supermarché", "À la montagne", "Dans une ferme", "Dans la jungle", "Au fond de la mer", "Dans l'espace", "Dans un château", "Dans un cirque", "Dans un mariage", "Au camping", "Dans une valise", "Au restaurant", "À la piscine", "Dans un stade", "Au cinéma", "Dans une pharmacie", "À l'école", "Au bureau", "Dans un avion", "Sur une pizza", "Dans un sandwich", "Dans un burger", "Des desserts", "Des fruits", "Des légumes", "Des fromages", "Des boissons", "Des parfums de glace", "Des bonbons", "Des épices et des herbes", "Des plats français", "Des plats du monde", "Au petit-déjeuner", "Des animaux à quatre pattes", "Des oiseaux", "Des poissons et des animaux marins", "Des insectes", "Des races de chiens", "Des animaux dangereux", "Des animaux de la savane", "Des arbres et des fleurs", "Des métiers", "Des métiers qu'on fait la nuit", "Des outils", "Des instruments de musique", "Des sports", "Des sports avec un ballon", "Des sports d'hiver", "Des disciplines olympiques", "Des clubs de foot", "Des joueurs de foot", "Des joueurs et joueuses de tennis", "Des marques de voitures", "Des marques de vêtements", "Des moyens de transport", "Des pays d'Europe", "Des pays d'Afrique", "Des pays d'Asie", "Des capitales", "Des villes de France", "Des départements français", "Des îles", "Des fleuves et des rivières", "Des monuments", "Des langues parlées dans le monde", "Des couleurs", "Des vêtements", "Des accessoires et des bijoux", "Des parties du corps", "Des os et des organes", "Des maladies", "Des émotions", "Des défauts", "Des qualités", "Des insultes de grand-mère", "Des mots doux", "Des excuses pour être en retard", "Des prénoms de fille en A", "Des prénoms de garçon en M", "Des prénoms démodés", "Des super-héros", "Des dessins animés", "Des films de Disney", "Des films qui font peur", "Des séries", "Des émissions de télé", "Des humoristes", "Des acteurs et actrices français", "Des rappeurs et rappeuses", "Des chanteurs et chanteuses français", "Des groupes de musique", "Des jeux vidéo", "Des consoles et des marques de tech", "Des applis de téléphone", "Des réseaux sociaux et des sites", "Des jeux de société", "Des jeux de cour de récré", "Des jouets", "Des personnages de contes", "Des créatures imaginaires", "Des méchants de films", "Des personnages historiques", "Des rois et des reines", "Des présidents", "Des inventions", "Des matières scolaires", "Des planètes et des astres", "Des meubles", "Des appareils électriques", "Des choses rondes", "Des choses rouges", "Des choses vertes", "Des choses qui piquent", "Des choses qui brûlent", "Des choses qui collent", "Des choses qui font du bruit", "Des choses qui sentent mauvais", "Des choses qui coûtent cher", "Des choses qu'on perd tout le temps", "Des choses qu'on allume", "Des choses qu'on plie", "Des choses qui roulent", "Des choses qui volent", "Des choses qui ont des dents", "Des choses qu'on fait le dimanche", "Des choses qu'on fait sous la douche", "Des choses interdites", "Des choses qui font peur", "Des choses qu'on offre", "Des choses à Noël", "Des choses à Halloween", "Des choses qu'on fait à la plage", "Des verbes en cuisine", "Des mots qui finissent par « tion »", "Des mots qui commencent par « Z »", "Des mots anglais utilisés en français", "Des mots de trois lettres"];
+const DIE = [["TIC", "pas au début du mot"], ["TAC", "pas à la fin du mot"], ["BOUM", "n'importe où dans le mot"]];
+const FUSE = [["court", "Courte", 8, 28], ["normal", "Normale", 12, 50], ["long", "Longue", 20, 80]];
+const KEY = "tablee_boum";
+const BOMB = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="bg1" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#6b7280"/><stop offset=".4" stop-color="#27272a"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs>
+  <path d="M74 34c4-14 8-20 18-20" fill="none" stroke="#d6a56b" stroke-width="5" stroke-linecap="round"/><rect x="60" y="28" width="24" height="15" rx="4" fill="#3f3f46" transform="rotate(24 72 35)"/><circle cx="54" cy="70" r="42" fill="url(#bg1)"/>
+  <ellipse cx="40" cy="54" rx="11" ry="7" fill="#fff" opacity=".32" transform="rotate(-35 40 54)"/><g class="spark"><path d="M92 0l3 9 9-4-4 9 9 3-9 3 4 9-9-4-3 9-3-9-9 4 4-9-9-3 9-3-4-9 9 4z" fill="#fde047"/><circle cx="92" cy="17" r="5" fill="#fff"/></g>
+  <circle cx="42" cy="72" r="4.5" fill="#fff"/><circle cx="66" cy="72" r="4.5" fill="#fff"/><path d="M42 84q12 12 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M34 62l12 5M74 62l-12 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 14c2-6 4-8 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="28" r="15" fill="#fff"/><path d="M38 1l1.4 3.6L43 6l-3.6 1.4L38 11l-1.4-3.6L33 6l3.6-1.4z" fill="#fde047"/><path d="M13 24q2-6 7-7" fill="none" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+let S = { screen: "home", players: [], rounds: 12, mode: "syl", level: "all", fuse: "normal", people: {}, recent: [], game: null };
+function load() { let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} if (d) for (const k of Object.keys(S)) if (d[k] !== undefined) S[k] = d[k];
+  if (!S.game && S.screen !== "home") S.screen = "home"; if (S.screen === "play") S.screen = "ready"; }   // page rechargée en pleine manche : on la relance
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function person(nm) { return S.people[nm] || (S.people[nm] = { games: 0, wins: 0, booms: 0, last: 0 }); }
+
+// ---------- cartes
+function pool() {
+  const o = [];
+  if (S.mode !== "th") SY.forEach(([s, m, lv]) => { if (S.level === "all" || +(S.level === "hard") === lv) for (const i of m) o.push(`${s}:${i}`); });
+  const t = S.mode === "syl" ? [] : TH.map((_, i) => "#" + i);
+  return S.mode === "mix" ? (rnd(3) ? o : t) : [...o, ...t];
+}
+function pickC() { const all = pool(); let p = all.filter(x => !S.recent.includes(x)); if (!p.length) { S.recent = S.recent.filter(x => !all.includes(x)); p = all; } const c = p[rnd(p.length)]; S.recent = [...S.recent, c].slice(-500); return c; }
+const card = c => { if (c[0] === "#") return { th: true, t: TH[+c.slice(1)] }; const [s, i] = c.split(":"), y = SY.find(x => x[0] === s); return { th: false, s, i: +i, ex: y[3].split("|")[y[1].indexOf(i)].split(",").filter(Boolean) }; };
+const P = i => S.players[((i % S.players.length) + S.players.length) % S.players.length];
+
+// ---------- son : un tic-tac qui s'affole par moments, sans jamais dire combien de temps il reste
+let actx = null;
+function ctx() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} return actx; }
+function beep(fr, d, v, type) { const a = ctx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type; o.frequency.value = fr; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); }
+function boomSnd() { const a = ctx(); if (!a) return; const n = a.sampleRate * 1.3 | 0, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.4);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; s.buffer = b; f.type = "lowpass"; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(90, t + 1.1); g.gain.value = .9; s.connect(f).connect(g).connect(a.destination); s.start(t);
+  const o = a.createOscillator(), h = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(32, t + .7); h.gain.setValueAtTime(.8, t); h.gain.exponentialRampToValueAtTime(.001, t + .9); o.connect(h).connect(a.destination); o.start(t); o.stop(t + .95); }
+
+// ---------- manche
+let left = 0, lastT = 0, tickAt = 0, tock = 0, gap = 560, raf = 0, passAt = 0, paused = false;
+function newGame() { S.game = { round: 0, cur: rnd(S.players.length), loss: Object.fromEntries(S.players.map(n => [n, 0])), hist: [], ended: false }; nextCard(); }
+function nextCard() { S.game.c = pickC(); S.game.victim = null; go("ready"); }
+function light() { const f = FUSE.find(x => x[0] === S.fuse); left = (f[2] + Math.random() * (f[3] - f[2])) * 1000; gap = 560; tickAt = 0; paused = false; lastT = performance.now(); passAt = lastT; S.game.from = S.game.cur; S.game.passes = 0; ctx(); go("play"); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+function loop(t) {
+  if (S.screen !== "play") return;
+  const dt = Math.min(400, t - lastT); lastT = t;
+  if (!paused) { left -= dt; tickAt -= dt;
+    if (tickAt <= 0) { beep(tock++ % 2 ? 880 : 1180, .045, .22, "square"); if (Math.random() < .12) gap = 260 + Math.random() * 420; tickAt = gap; const b = document.querySelector(".bomb"); if (b) b.style.animationDuration = gap * 1.1 + "ms"; }
+    if (left <= 0) return explode(); }
+  raf = requestAnimationFrame(loop);
+}
+function explode() {
+  const g = S.game; g.victim = P(g.cur); g.loss[g.victim]++; g.hist.push([g.c, g.victim]); boomSnd(); try { REG.vib && navigator.vibrate && buzz([200, 60, 320]); } catch (e) {}
+  const k = document.createElement("div"); k.className = "kab"; document.body.appendChild(k); setTimeout(() => k.remove(), 800); go("boom");
+}
+const pause = v => { if (S.screen !== "play" || paused === v) return; paused = v; lastT = performance.now(); render(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
+function finish() {
+  const g = S.game, now = Date.now(), m = Math.min(...S.players.map(n => g.loss[n])); g.ended = true; g.win = S.players.filter(n => g.loss[n] === m);
+  for (const n of S.players) { const p = person(n); p.games++; p.last = now; p.booms += g.loss[n]; if (g.win.includes(n)) p.wins++; }
+  go("end"); confetti();
+}
+
+const app = document.getElementById("app"), sheet = document.getElementById("sheet");
+function go(s) { S.screen = s; save(); render(); scrollTo(0, 0); }
+const mask = c => c.i === 0 ? `<i>…</i>${c.s}` : c.i === 1 ? `${c.s}<i>…</i>` : c.s;
+const dieH = c => c.th ? `<div class="die th">THÈME<small>un mot chacun</small></div>` : `<div class="die m${c.i}">${DIE[c.i][0]}<small>${DIE[c.i][1]}</small></div>`;
+const face = c => c.th ? `<div class="syl long">${esc(c.t)}</div>` : `<div class="syl">${mask(c)}</div>`;
+const cards = n => `<span class="cardsn">${"<i></i>".repeat(Math.min(n, 12))}</span>`;
+const hl = (w, s) => { const f = w.replace(/œ/g, "oe").normalize("NFD"); let b = "", ix = [], out = ""; [...w].forEach((ch, k) => { const x = ch === "œ" ? "oe" : ch.normalize("NFD")[0].toLowerCase(); for (const y of x) { b += y; ix.push(k); } }); const p = b.lastIndexOf(s); if (p < 0) return esc(w); const a = ix[p], z = ix[p + s.length - 1]; return esc(w.slice(0, a)) + "<b>" + esc(w.slice(a, z + 1)) + "</b>" + esc(w.slice(z + 1)); };
+function render() {
+  const g = S.game; let h = "";
+  document.body.classList.toggle("live", S.screen === "play");
+  switch (S.screen) {
+    case "home": {
+      const ok = S.players.length >= 2;
+      h = `<a class="backmenu" href="../">‹ Menu</a><div class="brand"><span class="mark">${MARK}</span><div class="logo">Tic Tac <i>Boum</i></div></div>
+        <div class="sub" style="margin-top:0">Trouve vite un mot, touche l'écran et passe la bombe à ton voisin. Personne ne sait quand elle explose. Celui qui la tient à ce moment-là prend la carte !</div>
+        <div class="teambox"><div class="teamhead"><span>Les joueurs</span><small>dans l'ordre autour de la table</small></div>
+          <div class="chips2">${S.players.map((n, k) => `<button class="pchip" data-a="rm" data-v="${k}">${av(n)}<span>${esc(n)}</span><i>×</i></button>`).join("")}${S.players.length < 12 ? `<button class="pchip add" data-a="add">+ Ajouter</button>` : ""}</div></div>
+        <div class="box">
+          <div class="line" style="flex-direction:column;align-items:stretch;padding:12px 0"><div class="name">Les cartes<small>${S.mode === "syl" ? "Un mot qui contient la syllabe" : S.mode === "th" ? "Un mot qui va avec le thème" : "Surtout des syllabes, parfois un thème"}</small></div><div class="seg">${[["syl", "Syllabes"], ["th", "Thèmes"], ["mix", "Mélange"]].map(([k, l]) => `<button class="${S.mode === k ? "on" : ""}" data-a="mode" data-v="${k}">${l}</button>`).join("")}</div></div>
+          ${S.mode !== "th" ? `<div class="line" style="flex-direction:column;align-items:stretch;padding:12px 0"><div class="name">Difficulté des syllabes</div><div class="seg">${[["easy", "Faciles"], ["all", "Toutes"], ["hard", "Corsées"]].map(([k, l]) => `<button class="${S.level === k ? "on" : ""}" data-a="level" data-v="${k}">${l}</button>`).join("")}</div></div>` : ""}
+          <div class="line" style="flex-direction:column;align-items:stretch;padding:12px 0"><div class="name">Longueur de la mèche<small>Entre ${FUSE.find(f => f[0] === S.fuse).slice(2).join(" et ")} secondes, au hasard</small></div><div class="seg">${FUSE.map(f => `<button class="${S.fuse === f[0] ? "on" : ""}" data-a="fuse" data-v="${f[0]}">${f[1]}</button>`).join("")}</div></div>
+          <div class="line"><div class="name">Cartes<small>Une explosion par carte</small></div>${step("rounds", S.rounds)}</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play" ${ok ? "" : "disabled"}>${ok ? "Jouer" : "Il faut au moins 2 joueurs"}</button>
+        <div class="links"><button class="link" data-a="board">Scores</button><button class="link" data-a="rules">Règles</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+    case "ready": {
+      const n = P(g.cur);
+      h = `<div class="label" style="text-align:center">Carte ${g.round + 1} sur ${S.rounds}</div><div class="spacer"></div>
+        <div style="text-align:center"><div class="bomb big" style="margin:0 auto">${BOMB}</div></div>
+        <div style="text-align:center"><h2>${esc(n)} commence</h2></div>
+        <div class="hint" style="text-align:center">La carte apparaît quand tu allumes la mèche. Dis un mot à voix haute, touche l'écran, passe le téléphone à ${esc(P(g.cur + 1))}. Interdit de répéter un mot déjà dit !</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="light">Allumer la mèche</button>
+        <div class="links"><button class="link" data-a="order">Changer qui commence</button></div>`;
+      break;
+    }
+    case "play": {
+      const c = card(g.c), n = P(g.cur);
+      h = paused ? `<div class="spacer"></div><h2>Pause</h2><div class="hint" style="text-align:center;color:#fecaca">La mèche est éteinte. ${esc(n)} tient la bombe.</div><div class="spacer"></div><button class="btn" data-a="resume">Rallumer</button>`
+        : `<button class="bz" data-a="pass" aria-label="Passer la bombe">${dieH(c)}${face(c)}<div class="bomb">${BOMB}</div><div class="holder ${g.passes ? "in" : ""}">${av(n)}<span>${esc(n)}</span></div><div class="tapme">Mot trouvé ? <b>Touche l'écran</b> et passe à ${esc(P(g.cur + 1))}</div></button>
+        <div class="lbar"><button data-a="back" ${g.passes ? "" : "disabled"}>↩ Mot refusé</button><button data-a="pause">Pause</button></div>`;
+      break;
+    }
+    case "boom": {
+      const c = card(g.c), last = g.round + 1 >= S.rounds;
+      h = `<div class="endhead main"><div class="boomt">BOUM !</div>${av(g.victim, "xl")}<h2>${esc(g.victim)} prend la carte</h2><div class="label">${plural(g.loss[g.victim], "carte")} en tout</div></div>
+        ${c.th ? `<div class="hint" style="text-align:center">Thème : <b>${esc(c.t)}</b></div>` : `<div class="hint" style="text-align:center">Avec « <b>${c.s.toUpperCase()}</b> » ${DIE[c.i][1]}, il y avait par exemple :</div><div class="exw">${c.ex.map(w => `<span>${hl(w, c.s)}</span>`).join("")}</div>`}
+        <div class="hint" style="text-align:center">Quelqu'un d'autre tenait la bombe ? Touche son nom.</div>
+        <div class="chips2 fixer">${S.players.map(n => `<button class="pchip ${n === g.victim ? "sel" : ""}" data-a="fix" data-v="${esc(n)}">${av(n)}<span>${esc(n)}</span>${g.loss[n] ? `<b>${g.loss[n]}</b>` : ""}</button>`).join("")}</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="next">${last ? "Voir le classement" : "Carte suivante"}</button>`;
+      break;
+    }
+    case "end": {
+      const r = S.players.slice().sort((a, b) => g.loss[a] - g.loss[b]), w = g.win;
+      h = `<div class="endhead main"><div class="label">Partie terminée</div>${w.length === 1 ? av(w[0], "xl") : ""}<h2>${w.length === 1 ? `${esc(w[0])} gagne !` : `${w.map(esc).join(", ").replace(/, ([^,]*)$/, " et $1")} gagnent !`}</h2><div class="label">${g.loss[w[0]] ? `Seulement ${plural(g.loss[w[0]], "carte")}` : "Aucune explosion"}</div></div>
+        <div class="box">${r.map((n, i) => `<div class="res"><span class="rank ${w.includes(n) ? "top" : ""}">${1 + r.filter(x => g.loss[x] < g.loss[n]).length}</span>${av(n)}<span class="t"><span>${esc(n)}</span></span>${cards(g.loss[n])}<span class="tot">${g.loss[n]}</span></div>`).join("")}</div>
+        <div class="spacer"></div>
+        <button class="btn" data-a="play">Rejouer</button>
+        <div class="links"><button class="link" data-a="board">Scores</button><button class="link" data-a="home">Accueil</button><a class="link" href="../" style="text-decoration:none">‹ Menu</a></div>`;
+      break;
+    }
+  }
+  app.innerHTML = h;
+}
+let addQ = "";
+const dlg = x => sheet.innerHTML = `<div class="sheet" data-a="bg"><div role="dialog" aria-modal="true">${x}</div></div>`;
+function openSheet(kind) {
+  if (!kind) { sheet.innerHTML = ""; return; }
+  if (kind === "rules") return dlg(`<h2>Les règles</h2><div class="rules">
+    <p>Chaque carte montre une <b>syllabe</b> et un dé. Il faut dire un mot qui la contient :</p>
+    <p><b>TIC</b> : la syllabe ne doit pas être au début du mot.<br><b>TAC</b> : elle ne doit pas être à la fin.<br><b>BOUM</b> : elle peut être n'importe où.</p>
+    <p>Avec CHE et le dé TIC, « gau<b>che</b> » marche, « <b>che</b>val » non. Les accents ne comptent pas. On regarde l'orthographe, pas le son.</p>
+    <p>Dès que tu as dit ton mot, <b>touche l'écran</b> et passe le téléphone à ton voisin. Les noms propres et les mots déjà dits sont interdits.</p>
+    <p>La bombe explose après un temps <b>secret</b>. Celui qui la tient garde la carte et commence la suivante.</p>
+    <p>À la fin, celui qui a <b>le moins de cartes</b> gagne. Si le groupe refuse un mot, touche « Mot refusé » : la bombe revient.</p></div><button class="btn" data-a="close">Compris</button>`);
+  if (kind === "board") { const list = Object.entries(S.people).filter(([, p]) => p.games).sort((a, b) => b[1].wins - a[1].wins || a[1].booms / a[1].games - b[1].booms / b[1].games);
+    return dlg(`<h2>Scores</h2><div class="box">${list.map(([n, p]) => `<div class="res">${av(n)}<span class="t"><span>${esc(n)}</span><small style="color:var(--muted)">${plural(p.wins, "victoire")} sur ${plural(p.games, "partie")} · ${plural(p.booms, "explosion")}</small></span><span class="tot">${p.wins}</span></div>`).join("") || `<div class="empty">Pas encore de partie.</div>`}</div><button class="btn" data-a="close">OK</button>`); }
+  if (kind === "order") return dlg(`<h2>Qui commence ?</h2><div class="chips2 fixer">${S.players.map((n, i) => `<button class="pchip" data-a="first" data-v="${i}">${av(n)}<span>${esc(n)}</span></button>`).join("")}</div><button class="btn alt" data-a="close">Annuler</button>`);
+  dlg(`<h2>Ajouter des joueurs</h2><input id="aq" type="text" maxlength="16" placeholder="Cherche ou écris un prénom" value="${esc(addQ)}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    <div class="list" id="al">${nameList(addQ, S.players, S.people, "addName")}</div><button class="btn" data-a="close">OK</button>`);
+  const aq = document.getElementById("aq");
+  aq.oninput = () => { addQ = aq.value; document.getElementById("al").innerHTML = nameList(addQ, S.players, S.people, "addName"); };
+  aq.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (aq.value.trim()) addName(exactName(aq.value.trim(), S.people)); } };
+}
+function addName(n) { if (S.players.length >= 12 || S.players.includes(n)) return; S.players.push(n); person(n).last = Date.now(); addQ = ""; save(); render(); openSheet("add"); const aq = document.getElementById("aq"); if (aq) aq.focus(); }
+const setK = k => v => { S[k] = v; buzz(10); save(); render(); };
+const A = {
+  add: () => { addQ = ""; openSheet("add"); }, addName: v => addName(v),
+  rm: v => { S.players.splice(+v, 1); save(); render(); },
+  rounds: d => { S.rounds = Math.max(3, Math.min(30, S.rounds + +d)); save(); render(); },
+  mode: setK("mode"), level: setK("level"), fuse: setK("fuse"),
+  play: () => { if (S.players.length < 2) return; wake(); newGame(); },
+  light: () => light(),
+  pass: () => { const t = performance.now(); if (paused || t - passAt < 380) return; passAt = t; S.game.cur++; S.game.passes++; buzz(15); render(); },
+  back: () => { const g = S.game; if (!g.passes) return; passAt = performance.now(); g.cur--; g.passes--; buzz([60, 30, 60]); render(); },
+  pause: () => pause(true), resume: () => { passAt = performance.now(); pause(false); },
+  fix: v => { const g = S.game; if (v === g.victim) return; g.loss[g.victim]--; g.loss[v]++; g.victim = v; g.cur = S.players.indexOf(v); g.hist[g.hist.length - 1][1] = v; buzz(10); save(); render(); },
+  next: () => { const g = S.game; g.round++; if (g.round >= S.rounds) finish(); else { g.cur = S.players.indexOf(g.victim); nextCard(); } },
+  order: () => openSheet("order"), first: v => { S.game.cur = +v; openSheet(null); save(); render(); },
+  home: () => { if (S.game && S.game.ended) S.game = null; go("home"); },
+  board: () => openSheet("board"), rules: () => openSheet("rules"), close: () => openSheet(null),
+  bg: (v, e) => { if (e.target.classList.contains("sheet")) openSheet(null); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-a]"); if (!el || el.disabled) return; const f = A[el.dataset.a]; if (f) f(el.dataset.v, e); });
+load(); render();
+</script>
+<script>
+// une seule appli : un seul service worker à la racine
+if ("serviceWorker" in navigator) addEventListener("load", async () => {
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope !== new URL("../", location).href) r.unregister(); } catch (e) {}
+  navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+});
+</script>
+<!-- xq: bouton quitter commun -->
+<button id="xq" type="button" aria-label="Quitter la partie" hidden>✕</button>
+<style>
+#xq { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; height: 38px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface, #fff) 88%, transparent); color: var(--ink, #111); font: 600 1rem Fredoka, system-ui, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+#xq.sure { background: #ef4444; color: #fff; font-size: .9rem; }
+#xq[hidden] { display: none; }
+</style>
+<script>
+(() => {
+  const b = document.getElementById("xq"), app = document.getElementById("app");
+  const SKIP = ["home", "board", "stats", "rules", "playing", "count"];
+  let t;
+  const reset = () => { b.classList.remove("sure"); b.textContent = "✕"; };
+  function upd() {
+    const sc = typeof S !== "undefined" ? S.screen : "home";
+    const has = app.querySelector('[data-a="quit"], [data-a="home"], a[href="../"]');
+    b.hidden = SKIP.includes(sc) || !!has;
+    if (b.hidden) reset();
+  }
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Quitter la partie ?"; clearTimeout(t); t = setTimeout(reset, 3000); return; }
+    try { S.game = null; S.screen = "home"; save(); } catch (e) {}
+    location.reload();
+  });
+  new MutationObserver(upd).observe(app, { childList: true, subtree: true });
+  upd();
+})();
+</script>
+<script id="polish-js">
+(() => {
+  const app = document.getElementById("app"); if (!app) return;
+  const key = () => { try { const g = S.game; return S.screen + "|" + (g ? (g.turn ?? g.round ?? "") + "/" + (g.deal ?? g.gi ?? "") : ""); } catch (e) { return null; } };
+  const deco = () => { const b = app.querySelector(".brand"); if (!b || b.querySelector(".wm")) return; const s = b.querySelector(".mark svg"); if (!s) return;
+    for (const c of ["wm", "wm wl"]) { const x = s.cloneNode(true); x.setAttribute("class", c); x.setAttribute("aria-hidden", "true"); b.prepend(x); } };
+  let last = key(); deco();
+  new MutationObserver(() => { deco(); const k = key(); if (k === null || k === last) return; last = k;
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); }).observe(app, { childList: true });
+  app.addEventListener("animationend", e => { if (e.target === app) app.classList.remove("enter"); });
+})();
+addEventListener("pagereveal", e => { if (!e.viewTransition) return; const r = document.documentElement; r.classList.add("vt"); e.viewTransition.finished.finally(() => r.classList.remove("vt")); });
+addEventListener("pageswap", () => { try { sessionStorage.setItem("tablee_from", location.pathname.split("/").filter(Boolean).pop()); } catch (e) {} });
+// ---- mode soirée : un bouton pour revenir au classement depuis le jeu en cours
+(() => {
+  let so = null; try { so = JSON.parse(localStorage.getItem("tablee_soiree") || "null"); } catch (e) {}
+  const f = location.pathname.split("/").filter(Boolean).pop();
+  if (!so || !so.so || !so.so.active || !so.so.pending || so.so.pending.f !== f) return;
+  const a = document.createElement("a"); a.href = "../soiree/"; a.id = "sopill";
+  a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="13" width="3" height="4" fill="currentColor"/><rect x="7" y="17" width="10" height="3" rx="1" fill="currentColor"/></svg><span>Soirée · jeu ${so.so.i + 1}/${so.so.prog.length}</span><b>Terminer ›</b>`;
+  document.body.appendChild(a);
+})();
+</script>
+<script id="regjs">
+// ---- sons communs : les jeux « vibrent » déjà à chaque moment fort, on y associe un son (utile aussi sur iPhone, qui ne vibre pas)
+(() => {
+  const f = location.pathname.split("/").filter(Boolean).pop() || "";
+  const quiet = typeof SFX !== "undefined" || ["hitster", "blind", "tune"].includes(f);   // ces jeux ont déjà leurs sons ou de la musique
+  let ac = null;
+  const tone = (fr, t0, d, type, v, to) => {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) { return; }
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(fr, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .04);
+  };
+  const FX = {
+    tap: () => tone(620, 0, .05, "triangle", .07), pop: () => tone(420, 0, .09, "triangle", .12, 760),
+    good: () => [784, 988, 1319].forEach((x, i) => tone(x, i * .07, .32, "triangle", .15)),
+    bad: () => { tone(196, 0, .3, "sawtooth", .09); tone(147, .16, .42, "sawtooth", .09); },
+    drum: () => { tone(150, 0, .4, "sine", .3, 50); tone(98, .16, .7, "triangle", .2); },
+    gong: () => { tone(523, 0, .5, "triangle", .16); tone(392, .16, .5, "triangle", .16); tone(262, .32, .8, "triangle", .18); },
+    win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((x, i) => tone(x, i * .12, .5, "triangle", .16)),
+  };
+  const pick = p => {
+    if (!Array.isArray(p)) return p >= 100 ? "gong" : p >= 15 ? "pop" : "tap";
+    const a = p[0], z = p[p.length - 1];
+    return a >= 150 ? "gong" : a >= 60 ? "bad" : p.length > 1 && z >= 60 ? "drum" : a <= 20 ? "pop" : "good";
+  };
+  const native = navigator.vibrate ? navigator.vibrate.bind(navigator) : null;
+  const vib = p => { if (!quiet && REG.son && p) FX[pick(p)](); return REG.vib && native ? native(p) : true; };
+  try { Object.defineProperty(navigator, "vibrate", { value: vib, configurable: true }); } catch (e) {}
+  if (!quiet && typeof confetti === "function") { const c = window.confetti; window.confetti = function () { if (REG.son) setTimeout(FX.win, 120); return c.apply(this, arguments); }; }
+
+  // ---- panneau de réglages, le même dans le menu et dans chaque jeu
+  const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>';
+  const store = () => { try { localStorage.setItem("tablee_reglages", JSON.stringify(REG)); } catch (e) {} };
+  const mine = k => /^(tablee|aura)/.test(k);
+  let box = null, msg = "", sure = false;
+  const sw = (k, t, d) => `<button class="rl" role="switch" aria-checked="${!!REG[k]}" data-rg="${k}"><span class="rn">${t}<small>${d}</small></span><i class="rs"></i></button>`;
+  const seg = (k, t, o) => `<div class="rl col"><span class="rn">${t}</span><div class="rg">${o.map(([v, l]) => `<button class="${REG[k] === v ? "on" : ""}" data-rs="${k}:${v}">${l}</button>`).join("")}</div></div>`;
+  function paint() {
+    box.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Réglages"><h2>Réglages</h2>
+      <div class="rb">${sw("son", "Sons des jeux", "Buzzers, dings et fanfares. La musique des blind tests reste.")}${sw("vib", "Vibrations", native ? "Une petite secousse à chaque action" : "Pas disponibles sur ce téléphone")}</div>
+      <div class="rb">${seg("theme", "Apparence", [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]])}${seg("taille", "Taille du texte", [["m", "Normale"], ["l", "Grande"], ["xl", "Très grande"]])}
+        ${sw("calme", "Réduire les animations", "Pour un vieux téléphone ou plus de confort")}${sw("saison", "Décor de saison", "La neige en décembre dans le menu")}</div>
+      <div class="rd"><button class="rk" data-rx="save">Sauvegarder mes données</button><button class="rk" data-rx="load">Restaurer</button><button class="rk del" data-rx="wipe">${sure ? "Sûr ? Retouche pour tout effacer" : "Effacer tous les scores et joueurs"}</button></div>
+      ${msg ? `<div class="rm" role="status">${msg}</div>` : ""}
+      <button class="rk main" data-rx="close">OK</button></div>`;
+  }
+  window.openReglages = () => { if (box) return; msg = ""; sure = false; box = document.createElement("div"); box.className = "rgs"; document.body.appendChild(box); paint();
+    box.addEventListener("click", async e => {
+      e.stopPropagation();
+      const b = e.target.closest("button"); if (e.target === box) return close(); if (!b) return;
+      const top = box.firstChild.scrollTop; msg = "";
+      if (b.dataset.rg) { REG[b.dataset.rg] = REG[b.dataset.rg] ? 0 : 1; if (b.dataset.rg === "son" && REG.son) FX.good(); sure = false; }
+      else if (b.dataset.rs) { const [k, v] = b.dataset.rs.split(":"); REG[k] = v; sure = false; }
+      else switch (b.dataset.rx) {
+        case "close": return close();
+        case "save": await backup(); break;
+        case "load": inp.click(); return;
+        case "wipe": if (!sure) { sure = true; break; } Object.keys(localStorage).filter(k => mine(k) && k !== "tablee_reglages").forEach(k => localStorage.removeItem(k)); location.reload(); return;
+      }
+      store(); applyReg(); dispatchEvent(new Event("tablee:reglages")); if (box) { paint(); box.firstChild.style.animation = "none"; box.firstChild.scrollTop = top; }
+    }); };
+  const close = () => { if (box) box.remove(); box = null; };
+  async function backup() {
+    const d = {}; Object.keys(localStorage).filter(mine).forEach(k => d[k] = localStorage.getItem(k));
+    const file = new File([JSON.stringify({ app: "tablee", v: 1, date: new Date().toISOString(), data: d })], `tablee-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`, { type: "application/json" });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Sauvegarde Tablée" }); msg = "Sauvegarde prête. Garde bien ce fichier."; return; } } catch (e) { if (e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg = "Fichier de sauvegarde téléchargé.";
+  }
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json"; inp.hidden = true; document.body.appendChild(inp);
+  inp.onchange = async () => { const f = inp.files[0]; inp.value = ""; if (!f) return;
+    try { const j = JSON.parse(await f.text()), ks = Object.keys(j.data || {}).filter(k => mine(k) && typeof j.data[k] === "string"); if (j.app !== "tablee" || !ks.length) throw 0;
+      ks.forEach(k => { JSON.parse(j.data[k]); }); ks.forEach(k => localStorage.setItem(k, j.data[k])); location.reload();
+    } catch (e) { msg = "Ce fichier n'est pas une sauvegarde Tablée."; if (box) paint(); } };
+  // bouton en haut à droite de l'accueil de chaque jeu
+  const app = document.getElementById("app");
+  if (app) { const b = document.createElement("button"); b.id = "regb"; b.type = "button"; b.setAttribute("aria-label", "Réglages"); b.innerHTML = GEAR; b.onclick = e => { e.stopPropagation(); openReglages(); }; document.body.appendChild(b);
+    const sync = () => { b.hidden = !app.querySelector(".backmenu") || !!document.getElementById("sopill"); }; sync(); new MutationObserver(sync).observe(app, { childList: true }); }
+})();
+</script>
+</body>
+</html>

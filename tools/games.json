@@ -350,5 +350,38 @@
   "star": 2,
   "i0": 3,
   "i1": 6
+ },
+ "boum": {
+  "name": "Tic Tac Boum",
+  "desc": "Trouve un mot, passe la bombe, et prie pour qu'elle n'explose pas chez toi.",
+  "g1": "#dc2626",
+  "g2": "#f97316",
+  "mn": 2,
+  "mx": 12,
+  "star": 3,
+  "i0": 3,
+  "i1": 8
+ },
+ "dessin": {
+  "name": "Pictionary",
+  "desc": "Dessine sur l'écran, ton équipe devine avant la fin du chrono.",
+  "g1": "#2563eb",
+  "g2": "#f59e0b",
+  "mn": 4,
+  "mx": 99,
+  "star": 3,
+  "i0": 4,
+  "i1": 10
+ },
+ "gartic": {
+  "name": "Gartic Phone",
+  "desc": "Le téléphone arabe dessiné : écris, dessine, devine, et rigole devant l'album.",
+  "g1": "#7c3aed",
+  "g2": "#06b6d4",
+  "mn": 3,
+  "mx": 10,
+  "star": 3,
+  "i0": 4,
+  "i1": 8
  }
 }
