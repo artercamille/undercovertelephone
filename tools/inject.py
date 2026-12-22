@@ -12,6 +12,7 @@ BASE = "https://artercamille.github.io/undercovertelephone/"
 def og(folder):
     e = lambda t: html.escape(t, quote=True); g = GAMES.get(folder)
     if g: t, d, img, url = f"{g['name']} · Tablée", f"{g['desc']} Jouable avec un seul téléphone pour toute la table, gratuit.", folder, f"{BASE}{folder}/"
+    elif folder == "palmares": t, d, img, url = "Palmarès · Tablée", "Niveaux, trophées et statistiques de chaque joueur, tous jeux confondus.", "tablee", f"{BASE}palmares/"
     else: t, d, img, url = f"Tablée · {len(GAMES)} jeux de soirée sur un seul téléphone", "Une famille en or, Undercover, Loup-garou, Time's Up, Blind test… Un téléphone pour toute la table, gratuit, sans compte.", "tablee", BASE
     gc = f'<!-- gc --><script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /gc -->\n' if GC else ""
     return (f'<!-- og -->\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Tablée">\n<meta property="og:locale" content="fr_FR">\n<meta property="og:title" content="{e(t)}">\n<meta property="og:description" content="{e(d)}">\n'
@@ -26,6 +27,11 @@ for f in sorted(glob.glob(f"{R}/*/index.html")) + [f"{R}/index.html"]:
     folder = os.path.basename(os.path.dirname(f)); menu = os.path.dirname(f) == R
     s = cut(open(f, encoding="utf-8").read())
     s = re.sub(r'\["auracover_poche5", "auraspy1"(?:, "[a-z_0-9]+")*\]', lambda m: json.dumps(KEYS), s)
+    # catalogue des jeux embarqué dans le mode soirée et le palmarès
+    if "const GAMES = " in s:
+        i = s.index("const GAMES = ") + 14; e = json.JSONDecoder().raw_decode(s[i:])[1]
+        s = s[:i] + json.dumps({k: {x: v[x] for x in ("name", "desc", "g1", "g2", "svg", "mn", "mx", "key", "mode")} for k, v in GAMES.items()}, ensure_ascii=False) + s[i + e:]
+    if menu: s = re.sub(r"<b>\d+ jeux de soirée</b>", f"<b>{len(GAMES)} jeux de soirée</b>", s)
     s = s.replace("<title>", og("" if menu else folder) + f'<script id="avph">{HEAD}</script>\n<title>', 1)
     s = s.replace("</head>", (f'<style id="polish">\n{CSS}</style>\n' if not menu else "") + f'<style id="regcss">\n{RCSS}</style>\n</head>', 1)
     i = s.rindex("</body>")
